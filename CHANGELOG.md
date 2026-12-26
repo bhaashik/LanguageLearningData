@@ -1,5 +1,13 @@
 # Changelog
 
+## Gemini speech generation and persistent queue
+
+- Added Generate and Generate missing beside recording, with a gateway check, prompt confirmation, voice and range selection, and request estimates.
+- Adapted the learning app’s speech pacing and rate-limit retry. Saved requests survive reloads. Added pause, resume, cancellation, failed-job retry, history and a cross-tab lock.
+- Saved generated takes separately from active recordings. Added comparison, explicit activation, previous-take retention and Studio ZIP restore.
+- Added authenticated gateway status and model checks. Restart the updated gateway before generating.
+- Added simulated speech and interruption checks to Pages verification and refreshed the downloadable preview.
+
 ## Pages deployment
 - Run Chrome against the published site after deployment, including simulated capture, saved playback and offline reload.
 - Added a self-contained [recording studio preview](downloads/Bhaasa-Studio.zip) with bundled test clips.

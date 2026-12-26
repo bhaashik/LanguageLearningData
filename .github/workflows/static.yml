@@ -61,3 +61,4 @@ jobs:
           python -m pip install --quiet playwright==1.56.0
           export STUDIO_BROWSER="$(command -v google-chrome)"
           python -u tests/browser.py
+          python -u tests/generation.py

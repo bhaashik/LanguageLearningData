@@ -22,9 +22,14 @@ export function gateway({token,key,origin,send=fetch,rpm=2}){
   res.setHeader('Access-Control-Expose-Headers','Retry-After')
   res.setHeader('Cache-Control','no-store')
   if(req.method==='OPTIONS')return fail(204,'')
-  if(req.method!=='POST'||req.url!=='/generate')return fail(404,'Use POST /generate')
+  if(req.method!=='POST'||!['/generate','/status'].includes(req.url))return fail(404,'Use POST /generate')
   if(req.headers.authorization!=='Bearer '+token)return fail(401,'Check the temporary access token.')
   if(!key)return fail(503,'Set GEMINI_API_KEY locally.')
+  const tts=process.env.TTS_MODEL||'gemini-2.5-flash-preview-tts'
+  if(req.url==='/status'){
+   res.setHeader('Content-Type','application/json')
+   return res.end(JSON.stringify({model:tts,rpm}))
+  }
   let body=''
   try{
    req.setEncoding('utf8')
@@ -32,11 +37,12 @@ export function gateway({token,key,origin,send=fetch,rpm=2}){
     body+=chunk
     if(body.length>5800000)return fail(413,'Request too large')
    }
-   const {prompt,kind,voice,media}=JSON.parse(body)
+   const {prompt,kind,voice,media,expectedModel}=JSON.parse(body)
    if(!['audio','practice','asr','ocr','mt'].includes(kind)||typeof prompt!=='string'||!prompt.trim())return fail(400,'Invalid task')
    if(['asr','ocr'].includes(kind)&&(!media||!['audio/wav','image/png','image/jpeg'].includes(media.mimeType)||typeof media.data!=='string'))return fail(400,'Missing media')
    const audio=kind==='audio'
-   const model=audio?process.env.TTS_MODEL||'gemini-2.5-flash-preview-tts':process.env.TEXT_MODEL||'gemini-2.5-flash'
+   if(audio&&expectedModel&&expectedModel!==tts)return fail(409,'Model changed')
+   const model=audio?tts:process.env.TEXT_MODEL||'gemini-2.5-flash'
    const generationConfig=audio?{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice==='male'?'Charon':'Kore'}}}}:kind==='practice'?{responseMimeType:'application/json'}:{}
    if(busy||Date.now()<next){
     res.setHeader('Retry-After',Math.max(2,Math.ceil((next-Date.now())/1000)))

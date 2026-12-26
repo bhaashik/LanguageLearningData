@@ -60,3 +60,31 @@ try{
  assert.equal((await send('test')).status,429)
 }finally{server.close()}
 console.log('7,094 unique tasks, gateway access and throttling checked.')
+
+for(const [gender,voice] of [['male','Charon'],['female','Kore']]){
+ let calls=0
+ const tts=gateway({origin,key:'fixture',token:'test',send:async(url,options)=>{
+  calls++
+  const config=JSON.parse(options.body).generationConfig
+  assert.equal(config.speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName,voice)
+  const inlineData={mimeType:'audio/L16',data:Buffer.alloc(4800).toString('base64')}
+  return Response.json({candidates:[{content:{parts:[{inlineData}]}}]})
+ }})
+ await new Promise(resolve=>tts.listen(0,'127.0.0.1',resolve))
+ try{
+  const post=(path,body={},token='test')=>fetch('http://127.0.0.1:'+tts.address().port+'/'+path,{
+   method:'POST',headers:{Origin:origin,Authorization:'Bearer '+token},body:JSON.stringify(body)
+  })
+  assert.equal((await post('status',{},'bad')).status,401)
+  const status=await (await post('status')).json()
+  assert.deepEqual(Object.keys(status).sort(),['model','rpm'])
+  const body={kind:'audio',prompt:'One clip',voice:gender,expectedModel:status.model}
+  assert.equal((await post('generate',{...body,expectedModel:'changed-'+status.model})).status,409)
+  assert.equal(calls,0)
+  const clip=await (await post('generate',body)).json()
+  assert.equal(clip.model,status.model)
+  assert.equal(Buffer.from(clip.wav,'base64').toString('ascii',0,4),'RIFF')
+  assert.equal(calls,1)
+ }finally{tts.close()}
+}
+console.log('Gateway connection, model guard and both synthetic speech profiles passed.')

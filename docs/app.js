@@ -1,3 +1,4 @@
+import {speechQueue} from './generation.js'
 import {playlist,matches} from './playlist.js'
 import {checkWav,toWav,clipMetadata} from './media.js'
 import {units,validate} from './tasks.js'
@@ -82,6 +83,7 @@ async function show(i){
  deck?.stop()
  index=i
  const task=current=jobs[i]
+ $('generate').disabled=$('missing').disabled=true
  recorded=takes.get(task.key)?.blob||null
  $("microphone").hidden=$("bhaasa").hidden=!audio
  $("json").hidden=audio
@@ -138,6 +140,8 @@ async function show(i){
    if($('auto').checked&&!controller)$('player').play().catch(()=>{})
   }
  }
+ $('generate').disabled=$('missing').disabled=false
+ speech?.update()
  if(record&&!audio)$('response').value=mode==='practice'?JSON.stringify(record.value,null,2):record.value
 }
 function clearPlayer(){
@@ -163,8 +167,8 @@ function takeState(){
  $('pendingTakes').textContent='Unsaved takes ('+takes.size+')'
  $('status').textContent=recorded?'Unsaved':state(current)
 }
-$('pendingTakes').onclick=()=>{
- const key=takes.keys().next().value
+$('pendingTakes').onclick=()=>jump(takes.keys().next().value)
+function jump(key){
  if(!key)return
  const id=Object.keys(data.plans).find(id=>key.startsWith(data.plans[id].key+'/'))
  ;[lang,section]=id.split('-')
@@ -209,6 +213,7 @@ function filter(){
  $('empty').hidden=!!list.length
  $('deck').hidden=!list.length
  if(!list.length){
+  $('generation').hidden=true
   clearPlayer()
   deck?.stop()
   $('job').replaceChildren()
@@ -222,17 +227,24 @@ function filter(){
 }
 $('find').oninput=filter
 $('filter').onchange=filter
-async function commit(rows,addOnly=false){
+async function commit(rows,addOnly=false,guard=null){
  const tx=db.transaction('work','readwrite')
  const dbStore=tx.objectStore('work')
- for(const [name,row] of rows){
-  if(!row)dbStore.delete(prefix+name)
-  else if(addOnly)dbStore.add(row,prefix+name)
-  else dbStore.put(row,prefix+name)
- }
  await new Promise((resolve,reject)=>{
   tx.oncomplete=resolve
-  tx.onabort=()=>reject(tx.error||Error('Storage unavailable'))
+  tx.onabort=()=>reject(tx.error||Error('Work changed in another tab. Refresh and try again.'))
+  function write(){
+   for(const [name,row] of rows){
+    const id=prefix+name
+    if(!row)dbStore.delete(id)
+    else if(addOnly&&name!=='speech/jobs')dbStore.add(row,id)
+    else dbStore.put(row,id)
+   }
+  }
+  if(guard){
+   const check=dbStore.get(prefix+guard.key)
+   check.onsuccess=()=>check.result?.updated===guard.updated?write():tx.abort()
+  }else write()
  })
  for(const [name,row] of rows){
   saved[row?'add':'delete'](prefix+name)
@@ -314,6 +326,8 @@ $('record').onclick=async()=>{
   close()
   recording=null
   $('record').textContent='● Record'
+  $('activity').inert=false
+  $('compare').inert=false
   $('player').inert=false
   takeState()
   document.querySelectorAll('[data-rec]').forEach(el=>{el.inert=false;delete el.dataset.rec})
@@ -334,6 +348,9 @@ $('record').onclick=async()=>{
   $('player').pause()
   $('player').inert=true
   recording.start()
+  $('activity').inert=true
+  $('compare').pause()
+  $('compare').inert=true
   for(const el of document.querySelectorAll('button,input,select')){
    if(el.id!=='record'){el.inert=true;el.dataset.rec='1'}
   }
@@ -354,11 +371,19 @@ function download(entries,name){
  setTimeout(()=>URL.revokeObjectURL(link.href),60000)
 }
 async function exportWork(list,bhaasa=false){
- const entries=[],files=[],clips=[],inputs=[]
+ const entries=[],files=[],clips=[],inputs=[],versions=[]
  let size=0
  const language=lang
  for(const task of list){
   const name=task.key
+  if(!bhaasa&&task.clip){
+   for(const {info,value} of await speech.backup(task)){
+    size+=value.size
+    if(size>116*1024*1024||entries.length>=1999)throw Error('Use smaller filtered exports.')
+    versions.push(info)
+    entries.push({name:'versions/'+info.id+'.wav',data:new Uint8Array(await value.arrayBuffer())})
+   }
+  }
   if(!bhaasa&&(saved.has(drafts+name)||saved.has(prefix+name))){
    const draft=await request(store().get(drafts+name))||{prompt:task.prompt}
    const path=draft.input?'inputs/'+name+'.bin':null
@@ -380,7 +405,7 @@ async function exportWork(list,bhaasa=false){
  }
  if(!entries.length&&!inputs.length)return notify('No saved tasks to export')
  if(bhaasa)entries.push({name:'manifest.json',data:bytes({format:'bhaasa-audio-v1',clips})})
- else entries.push({name:'work.json',data:bytes({revision:data.revision,source:'en',files,inputs})})
+ else entries.push({name:'work.json',data:bytes({revision:data.revision,source:'en',files,inputs,versions})})
  if(entries.reduce((n,e)=>n+e.data.length,0)>119*1024*1024)throw Error('Use smaller filtered exports.')
  download(entries,bhaasa?'bhaasa-audio-'+language:'bhaasa-work')
 }
@@ -448,6 +473,17 @@ $('archive').onchange=async()=>{
   const value=task.clip?await checkWav(new Blob([zip.get(task.key)],{type:'audio/wav'})):parse(task,task.batch?JSON.stringify(read(task.key)):read(task.key))
   rows.push([task.key,{value,reviewed:item.reviewed,updated:item.updated,model:typeof item.model==='string'?item.model.slice(0,150):'manual'}])
  }
+ if(manifest.versions?.length){
+  const records=[]
+  for(const {id,key,model,created,prompt,voice} of manifest.versions){
+   const task=all.get(key),path='versions/'+id+'.wav'
+   if(!task?.clip||typeof id!=='string'||!/^[-a-f0-9]{36}$/.test(id)||!zip.has(path)||!Number.isFinite(created)||typeof model!=='string'||model.length>250||typeof (prompt??'')!=='string'||prompt?.length>90000)throw Error('Invalid saved take')
+   const value=await checkWav(new Blob([zip.get(path)],{type:'audio/wav'}))
+   records.push({job:{id,key,model,created,prompt,voice:String(voice||'').slice(0,100),label:task.label,state:'saved',batch:'restored'},
+    row:{value,model,updated:new Date().toISOString(),reviewed:false}})
+  }
+  return speech.restore(records,rows)
+ }
  if(rows.length)await commit(rows,true)
  render()
  notify(rows.length+' tasks restored. Existing work preserved.')
@@ -461,13 +497,14 @@ function pause(ms,signal){
  })
 }
 async function generate(single){
+ if(audio)return speech.start(single)
+ if(speech.busy())return notify('Pause the speech queue before running other model requests.')
  if(controller)return
  const url=new URL($('url').value)
  if(url.username||url.password||url.search||url.hash||!(url.protocol==='https:'||url.protocol==='http:'&&['localhost','127.0.0.1'].includes(url.hostname)))throw Error('Use HTTPS or a local gateway.')
  const token=$('token').value.trim()
  if(!token||!$('rpm').value||!$('limit').value||!$('rpm').checkValidity()||!$('limit').checkValidity())throw Error('Check token, rate and run limit.')
- const range=audio?jobs.filter(t=>t.clip.order>=+$('from').value&&t.clip.order<=+$('to').value):jobs
- const list=(single?[current]:range).filter(t=>state(t)==='Pending'&&!takes.has(t.key)).slice(0,Number($('limit').value))
+ const list=(single?[current]:jobs).filter(t=>state(t)==='Pending'&&!takes.has(t.key)).slice(0,Number($('limit').value))
  if(!list.length)return notify('No pending tasks selected. Saved work is protected.')
  if(($('response').value&&!record)||recorded||$('file').files.length)return notify('Save or clear unsaved input first.')
  await keep()
@@ -501,7 +538,7 @@ async function generate(single){
     result=await response.json()
     break
    }
-   const value=audio?await checkWav(new Blob([Uint8Array.from(atob(result.wav),c=>c.charCodeAt(0))],{type:'audio/wav'})):parse(task,result.text)
+   const value=parse(task,result.text)
    signal.throwIfAborted()
    if(media)await keep()
    await commit([[task.key,{value,reviewed:false,updated:new Date().toISOString(),model:String(result.model||'gateway').slice(0,150)}]],true)
@@ -568,5 +605,11 @@ $('reset').onclick=()=>{$('prompt').value=current.prompt}
 $('one').onclick=()=>generate(true)
 $('run').onclick=()=>generate(false)
 $('stop').onclick=()=>controller?.abort()
+let speech
 render()
+speech=await speechQueue({
+ prefix,read:key=>request(store().get(prefix+key)),commit,jump,pause,notify,
+ view:()=>({audio,current,jobs,takes}),
+ refresh:async key=>{if(!key)render();else if(current.key===key)await show(index)}
+})
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js')

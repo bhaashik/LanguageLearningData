@@ -19,9 +19,23 @@
 </div>
 <div class="row transport"><button id="first" aria-label="First">|‹</button><button id="prev" aria-label="Previous">←</button><button id="record">● Record</button><button id="next" aria-label="Next">→</button><button id="last" aria-label="Last">›|</button></div>
 <div id="pos"></div><input id="seek" type="range" min="0" aria-label="Jump to clip">
-<div id="actions" class="row"><button id="upload">Load WAV</button><input hidden type="file" id="file" accept=".wav"><button id="discard">Discard take</button><button id="advance">Save &amp; next →</button></div>
+<div id="actions" class="row"><button id="generate">✦ Generate</button><button id="upload">Load WAV</button><input hidden type="file" id="file" accept=".wav"><button id="discard">Discard take</button><button id="advance">Save &amp; next →</button></div>
 </div>
-<div id="audioSave"></div><div id="tools" hidden>
+<div id="audioSave"></div>
+<section id="generation" hidden>
+<div class="row"><button id="missing">Generate missing</button><button id="connect">Connect Gemini</button><small id="connection">Disconnected</small></div>
+<p id="scope"></p>
+<details id="versions" hidden><summary id="versionTitle"></summary>
+<select id="version" aria-label="Saved takes"></select><p id="description"></p>
+<audio id="compare" controls></audio><p id="generatedHelp"></p>
+<div class="row"><button id="choose" class="primary">Use this take</button><button id="drop">Discard version</button></div>
+</details></section>
+<section id="activity" hidden>
+<strong>Speech queue</strong><p id="report" role="status"></p>
+<progress id="meter"></progress>
+<div class="row"><button id="suspend">Pause</button><button id="resume">Resume</button><button id="cancel">Cancel pending</button><button id="retry">Retry failed</button></div>
+<details><summary>Queue history</summary><div id="historyList"></div></details>
+</section><div id="tools" hidden>
 <details><summary>Playlist &amp; voice settings</summary>
 <div class="fields">
 <label>Audio source<select id="origin"><option value="saved">Saved clips</option><option value="manual">Supplied only</option><option value="device">Device speech</option><option value="demo">Test recordings</option></select></label>
@@ -43,9 +57,9 @@
 <input type="file" id="json" accept=".json,.txt"><textarea id="response" placeholder="Paste the JSON array from Gemini here" aria-label="Gemini response"></textarea>
 <div id="textSave"><div class="row" id="saving"><button class="primary" id="save">Validate &amp; save</button><button id="review">Mark reviewed</button><button id="individual">Export task ↓</button><button id="remove">Clear saved</button></div>
 </div></article></div><details id="settings"><summary>Model connection &amp; generation queue</summary>
-<p>Use a trusted temporary gateway. Requests send the prompt and any selected image, audio or voice setting. Keep this tab open while generating.</p>
+<p>Use a trusted temporary gateway. Requests send the prompt and any selected image, audio or voice setting. Use a session token, never a Gemini API key. Keep the tab open. Speech runs in the background while you edit. Other modes use the foreground queue.</p>
 <div class="row"><label>Gateway URL<input id="url" type="url" placeholder="https://…"></label><label>Session token<input id="token" type="password" autocomplete="off"></label><label>Minimum wait (seconds)<select id="wait"><option value="0">RPM only</option><option>5</option><option>12</option><option selected>22</option><option>65</option></select></label><label>Requests/min<input id="rpm" type="number" min="1" max="60" value="2"></label><label>Run limit<input id="limit" type="number" min="1" max="500" value="5"></label></div>
-<div class="row"><button id="one">Generate selected</button><button id="run" class="primary">Run pending</button><button id="stop" disabled>Pause</button><a href="https://github.com/bhaashik/LanguageLearningData#local-gateway" target="_blank" rel="noopener">Setup guide ↗</a></div></details>
+<div class="row"><button id="check">Check connection</button><strong id="checkResult" role="status"></strong><button id="one">Generate selected</button><button id="run" class="primary">Run pending</button><button id="stop" disabled>Pause</button><a href="https://github.com/bhaashik/LanguageLearningData#local-gateway" target="_blank" rel="noopener">Setup guide ↗</a></div></details>
 <div id="queue" role="status"></div>
 <footer>Saved on this device · Export regularly to keep a backup. &nbsp; <a href="https://github.com/bhaashik/LanguageLearning">Bhaasa source ↗</a></footer></main>
 <div id="notice" role="status"></div><script type="module" src="app.js"></script></html>

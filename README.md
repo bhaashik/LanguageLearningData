@@ -1,10 +1,10 @@
 # Bhaasa Data Studio
 
-[Download the standalone studio preview](https://raw.githubusercontent.com/bhaashik/LanguageLearningData/main/downloads/Bhaasa-Studio.zip). Extract the ZIP and open Bhaasa-Studio.html in desktop Chrome. Allow microphone access when asked. If local files are restricted, serve the extracted folder on localhost. Export work before switching browsers or moving to Pages. This snapshot bundles the studio at 74e14f1.
+[Download the standalone studio preview](https://raw.githubusercontent.com/bhaashik/LanguageLearningData/main/downloads/Bhaasa-Studio.zip). Extract the ZIP and open Bhaasa-Studio.html in desktop Chrome. Allow microphone access when asked. If local files are restricted, serve the extracted folder on localhost. Export work before switching browsers or moving to Pages. Use the [live Studio](https://bhaashik.github.io/LanguageLearningData/) or localhost for gateway access. The ZIP includes the gateway script.
 
 An installable web app for preparing English → Malayalam and English → French data with Gemini in Google AI Studio. The mobile and desktop versions use the browser's Install app or Add to Home Screen option. Use HTTPS or localhost. After the first complete load the studio works offline. Gemini still needs a connection.
 
-Serve the checked-in build with `python3 -m http.server 8080 --directory docs`. For GitHub Pages, select main and /docs in LanguageLearningData. All URLs are relative to the app. Review redistribution rights before public deployment. The source project's [provenance notes](https://github.com/bhaashik/LanguageLearning/blob/1fadf4f5384a69368f0a1a5593bf7a885808aa8c/docs/CONTENT.md) describe the two Malayalam guides and uncertainty around rights. No PDFs are included.
+Serve the checked-in build with `python3 -m http.server 8080 --directory docs`. The Pages workflow deploys docs from main and verifies the live site. All URLs are relative to the app. Review redistribution rights before public deployment. The source project's [provenance notes](https://github.com/bhaashik/LanguageLearning/blob/1fadf4f5384a69368f0a1a5593bf7a885808aa8c/docs/CONTENT.md) describe the two Malayalam guides and uncertainty around rights. No PDFs are included.
 
 ## Recording studio
 
@@ -16,6 +16,16 @@ Choose a collection and a voice, then use **Record**, **Stop**, the playback bar
 - **Model connection & generation queue** is below the editor. Run pending uses the filtered list and audio range. Review the request limits before starting. Local recording needs no key.
 
 Run `python3 tests/browser.py` with the server above running, Python Playwright and system Chromium. The test uses isolated browser profiles and a simulated microphone.
+
+## Generate speech while editing
+
+1. Start the updated [local gateway](#local-gateway). In **Record & TTS**, choose **Connect Gemini**, enter its URL and temporary session token, then **Check connection**. This checks gateway configuration without contacting Gemini. A successful check does not guarantee provider quota or model availability.
+2. Choose a collection, language and voice. Edit the Gemini prompt if needed. **Generate** previews the current prompt and asks for confirmation before sending. Charon and Kore are the male and female tracks. Recorded audio is never included in speech generation.
+3. **Generate missing** respects search, voice, status, playlist bounds and the run limit. It skips active clips, saved versions and unsaved takes in this tab. Each job captures the prompt at confirmation. Start with one voice and a small range. The learner's request pacing and single short rate-limit retry apply. Long quota waits and errors pause the queue.
+4. Keep this tab open. Browse, record and play while speech runs. **Pause** finishes the current request. **Cancel pending** aborts it and cancels remaining work. After reload, reconnect and **Resume** queued work. A request interrupted in flight may already have been billed. Check the provider before choosing **Retry failed** or dismissing the failure. Only one tab per course revision can run speech at a time.
+5. **Queue history** opens a task. Compare **Saved takes** with the active player. Pause a running queue before changing versions. **Use this take** preserves the previous clip and makes the selected version active for playback and learner export. Listen and mark reviewed separately. Collection counts track active clips. Studio backups include completed versions and their prompts. Credentials and unfinished requests stay out of exports.
+
+Run `node test.mjs` and `python3 tests/generation.py` for gateway and browser tests. The browser fixture simulates the service without paid requests. Close older Studio tabs and reopen the site if an earlier offline version is still active.
 
 ## Production workflow
 
@@ -45,9 +55,9 @@ With Node 24, set GEMINI_API_KEY in the local environment or an untracked .env f
 
 For a local Studio running on port 8080 use http://127.0.0.1:8787. For Pages, use a trusted temporary HTTPS tunnel pointing only to this gateway. For example, with cloudflared installed, run `cloudflared tunnel --url http://127.0.0.1:8787`. Enter the temporary base URL and session token under Model connection. Never enter the Gemini API key in the page. Keep the URL and token private. Stop the tunnel and server when done. The tunnel provider handles request traffic. Only send material you have permission to process.
 
-Generate selected processes one pending task. Run pending processes the filtered list up to the run limit. Leave the tab active. Each success is saved immediately. HTTP 429 triggers up to two retries. Pause cancels the browser request, though a provider may already have received it. Resume with Run pending. Check provider quotas and billing independently.
+For non-speech modes, Generate selected processes one pending task. Run pending processes the filtered list up to the run limit. Leave the tab active. Each success is saved immediately. HTTP 429 triggers up to two retries. Pause cancels the browser request, though a provider may already have received it. Resume with Run pending. Check provider quotas and billing independently.
 
-A replacement gateway must support bearer-authenticated POST /generate with kind, prompt and optional voice or media (mimeType and base64 data). Return JSON with model and text or base64 wav. Allow the Studio origin through CORS. The default gateway uses Gemini and does not implement Firebase.
+Speech also requires authenticated POST /status returning JSON with model and numeric rpm. Reject a changed expectedModel before calling the provider. A replacement gateway must support bearer-authenticated POST /generate with kind, prompt and optional voice or media (mimeType and base64 data). Return JSON with model and text or base64 wav. Allow the Studio origin through CORS. The default gateway uses Gemini and does not implement Firebase.
 
 ## Source inventory
 
