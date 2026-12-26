@@ -1,6 +1,7 @@
 # Changelog
 
 ## Pages deployment
+- Run Chrome against the published site after deployment, including simulated capture, saved playback and offline reload.
 - Added a self-contained [recording studio preview](downloads/Bhaasa-Studio.zip) with bundled test clips.
 
 - Publish only the built studio from docs with pinned GitHub Actions. Keep the Jekyll template manual to avoid competing deployments.
