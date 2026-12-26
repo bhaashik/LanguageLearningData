@@ -1,5 +1,7 @@
 # Bhaasa Data Studio
 
+[Download the standalone studio preview](https://raw.githubusercontent.com/bhaashik/LanguageLearningData/main/downloads/Bhaasa-Studio.zip). Extract the ZIP and open Bhaasa-Studio.html in desktop Chrome. Allow microphone access when asked. If local files are restricted, serve the extracted folder on localhost. Export work before switching browsers or moving to Pages. This snapshot bundles the studio at 74e14f1.
+
 An installable web app for preparing English → Malayalam and English → French data with Gemini in Google AI Studio. The mobile and desktop versions use the browser's Install app or Add to Home Screen option. Use HTTPS or localhost. After the first complete load the studio works offline. Gemini still needs a connection.
 
 Serve the checked-in build with `python3 -m http.server 8080 --directory docs`. For GitHub Pages, select main and /docs in LanguageLearningData. All URLs are relative to the app. Review redistribution rights before public deployment. The source project's [provenance notes](https://github.com/bhaashik/LanguageLearning/blob/1fadf4f5384a69368f0a1a5593bf7a885808aa8c/docs/CONTENT.md) describe the two Malayalam guides and uncertainty around rights. No PDFs are included.
