@@ -1,6 +1,6 @@
 export function tasks(data,lang,section,audio){
  const plan=data.plans[lang+'-'+section]
- if(audio)return plan.clips.map(c=>({key:plan.key+'/'+c.file,label:c.voice+' · '+c.text,prompt:c.prompt}))
+ if(audio)return plan.clips.map(c=>({clip:c,key:plan.key+'/'+c.file,label:c.voice+' · '+c.text,prompt:c.prompt}))
  const items=data.courses[lang].items.filter(i=>i.section===section||section==='words'&&i.section==='phrases')
  const jobs=[]
  for(let n=0;n<items.length;n+=8){
@@ -22,4 +22,20 @@ export function validate(batch,raw){
    !r.choices.includes(r.answer))throw Error('Check fields, answer and choices for '+card.id)
  })
  return rows
+}
+
+export function units(data,lang,section,mode){
+ const base=tasks(data,lang,section,mode==='audio'||mode==='asr')
+ if(mode==='audio'||mode==='practice')return base
+ const language=lang==='ml'?'Malayalam':'French'
+ if(mode==='asr')return base.map(({clip,label,key})=>({
+  key:'asr/'+key+'.json',label,source:key,reference:clip.spoken,
+  prompt:'Transcribe this single '+(clip.language.startsWith('en')?'English':language)+' recording verbatim. Return plain text only. Do not translate.'
+ }))
+ return base.flatMap(t=>t.batch.map(item=>({
+  key:mode+'/'+lang+'/'+section+'/'+item.id+'.json',label:item.ml+' · '+item.meaning,
+  reference:item.ml,item,
+  prompt:mode==='ocr'?'Transcribe only the '+language+' text visible in this image. Preserve spelling and accents. Return plain text only.':
+  'Translate this English gloss into '+language+' for a beginner. Return just one translation in native script.\n'+item.meaning
+ })))
 }

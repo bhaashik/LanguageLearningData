@@ -10,7 +10,31 @@ Serve the checked-in build with `python3 -m http.server 8080 --directory docs`. 
 2. For practice, copy a prompt into a Gemini text chat in AI Studio. Paste the resulting array back and validate. The studio checks IDs, order, exact targets, required text, and four distinct options. All 182 prompts are also in docs/practice.zip.
 3. For speech, download the selected recording plan. Use AI Studio speech generation with the indicated language and voice gender. Copy the exact upstream prompt and attach the resulting WAV. Listen before marking reviewed. A decoded file can still be silent or mispronounced.
 4. Have a proficient speaker check glosses, ambiguity, script, sounds, and distractors. Saving again replaces that task and clears its review flag. Save before switching tasks. Unsaved edits are discarded.
-5. Export work regularly. IndexedDB is local to this browser and origin. The ZIP contains all saved drafts and reviews for this revision. Keep work.json with the files for revision, timestamps, and review status. Extract into a separate version-controlled data folder after review. WAV paths follow the recording plans. JSON under language/collection/batch.json is a new practice format. Bhaasa would need an adapter to consume it. This archive is not a Bhaasa learner backup. There is no cloud sync or archive restore yet.
+5. Export work regularly. IndexedDB is local to this browser and origin. The ZIP contains all saved drafts and reviews for this revision. Keep work.json with the files for revision, timestamps, and review status. Extract into a separate version-controlled data folder after review. WAV paths follow the recording plans. JSON under language/collection/batch.json is a new practice format. Bhaasa would need an adapter to consume it. This archive is not a Bhaasa learner backup. Import work restores a Studio ZIP from the same revision, preserving existing records. There is no cloud sync. Use filtered exports for large collections. The ZIP reader supports up to 120 MB and 2,000 entries.
+
+## Developer tasks
+
+Choose a language, collection and mode. Search by text or ID, filter by status and download the task manifest. Save prompt edits and input changes before switching tasks. Export task or Export current list includes saved prompts, attached inputs, outputs and review history flags. Clear saved removes the output so it can be regenerated. The source catalog stays unchanged.
+
+| Mode | Unit |
+| --- | --- |
+| TTS | One manifest clip. Record up to two minutes or attach a WAV. Bhaasa audio ZIP exports the current list in bhaasa-audio-v1 format for the corresponding learning language. |
+| ASR | One linked TTS recording or attached WAV. The transcription prompt omits the expected answer. |
+| Images | One PNG or JPEG for OCR. |
+| Translation | One English gloss for translation into the target language. Sound units and ambiguous glosses need developer review. |
+| Practice | Up to eight related cards per structured JSON request. |
+
+ASR and OCR requests accept up to 4 MB per input. Manual collection and editing work without a gateway. Import work accepts Studio archives. A Bhaasa audio ZIP is intended for the learning app.
+
+## Local gateway
+
+With Node 24, set GEMINI_API_KEY in the local environment or an untracked .env file. Run `node --env-file=.env gateway.mjs` for the file option or `node gateway.mjs` for an existing environment variable. Optional variables are TEXT_MODEL, TTS_MODEL and RPM (default 2). The server listens only on 127.0.0.1 port 8787 and prints a fresh temporary token at startup.
+
+For a local Studio running on port 8080 use http://127.0.0.1:8787. For Pages, use a trusted temporary HTTPS tunnel pointing only to this gateway. For example, with cloudflared installed, run `cloudflared tunnel --url http://127.0.0.1:8787`. Enter the temporary base URL and session token under Model connection. Never enter the Gemini API key in the page. Keep the URL and token private. Stop the tunnel and server when done. The tunnel provider handles request traffic. Only send material you have permission to process.
+
+Generate selected processes one pending task. Run pending processes the filtered list up to the run limit. Leave the tab active. Each success is saved immediately. HTTP 429 triggers up to two retries. Pause cancels the browser request, though a provider may already have received it. Resume with Run pending. Check provider quotas and billing independently.
+
+A replacement gateway must support bearer-authenticated POST /generate with kind, prompt and optional voice or media (mimeType and base64 data). Return JSON with model and text or base64 wav. Allow the Studio origin through CORS. The default gateway uses Gemini and does not implement Firebase.
 
 ## Source inventory
 

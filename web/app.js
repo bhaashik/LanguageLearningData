@@ -1,5 +1,6 @@
-import {tasks,validate} from './tasks.js'
-import {packZip} from './zip.js'
+import {checkWav,toWav,clipMetadata} from './media.js'
+import {units,validate} from './tasks.js'
+import {packZip,unpackZip} from './zip.js'
 const $=id=>document.getElementById(id)
 const request=req=>new Promise((ok,fail)=>{
  req.onsuccess=()=>ok(req.result)
@@ -12,6 +13,13 @@ const db=await request(open)
 const store=()=>db.transaction('work').objectStore('work')
 const prefix=data.revision+'/'
 const saved=new Set(await request(store().getAllKeys()))
+const reviewed=new Set()
+let mode='practice',input=null,sourceUrl='',recording=null, recorded=null, controller=null, collection=[]
+const drafts=prefix+'inputs/'
+const modes=['practice','audio','asr','ocr','mt']
+const all=new Map()
+for(const id in data.plans)for(const mode of modes)for(const task of units(data,...id.split("-"),mode))all.set(task.key,task)
+await new Promise(resolve=>{const cursor=store().openCursor();cursor.onsuccess=()=>{const c=cursor.result;if(!c)return resolve();if(c.value.reviewed)reviewed.add(c.key);c.continue()}})
 let lang='ml',section='words',audio=false,index=0,jobs,current,record,timer
 function notify(msg){
  $('notice').textContent=msg
@@ -20,12 +28,13 @@ function notify(msg){
 }
 window.onunhandledrejection=e=>notify(e.reason.message)
 function render(reset=true){
+ for(const id of ['one','run','bundle','bhaasa'])$(id).disabled=false
  const groups=$('groups')
  groups.replaceChildren()
  for(const [id,name] of Object.entries(data.sections)){
   const plan=data.plans[lang+'-'+id]
   if(!plan)continue
-  const list=tasks(data,lang,id,audio)
+  const list=units(data,lang,id,mode)
   const button=document.createElement('button')
   button.textContent=name
   const count=document.createElement('b')
@@ -35,22 +44,36 @@ function render(reset=true){
   groups.append(button)
   if(section!==id)continue
   button.className='active'
+  collection=list
   jobs=list
+  $("find").value=""
+  $("filter").selectedIndex=0
   $('title').textContent=name
   $('plan').href=plan.key+'.zip'
   $('job').replaceChildren(...jobs.map((j,i)=>new Option(j.label,i)))
  }
- $('practice').className=audio?'':'active'
- $('speech').className=audio?'active':''
+ for(const id of modes)$(id==='audio'?'speech':id).className=id===mode?'active':''
  show(reset?0:index)
 }
 async function show(i){
  index=i
  const task=current=jobs[i]
+ recorded=null
+ $("microphone").hidden=$("bhaasa").hidden=!audio
+ $("json").hidden=audio
+ $("json").value=""
+ $("spoken").textContent=task.clip?.spoken||""
+ $("recState").textContent="or attach WAV"
  $('job').value=i
  $('pos').textContent=(i+1)+' / '+jobs.length
  $('prev').disabled=i===0
  $('next').disabled=i===jobs.length-1
+ $('identifier').textContent=task.key+(task.reference?' · Reference '+task.reference:'')
+ $('source').hidden=!['ocr','asr'].includes(mode)
+ $('attachment').accept=mode==='ocr'?'image/png,image/jpeg':'audio/wav'
+ $('attachment').value=''
+ $('sourceLabel').textContent=mode==='ocr'?'One PNG or JPEG · up to 4 MB':'Use saved TTS or attach one WAV · up to 4 MB'
+ $('response').placeholder=mode==='practice'?'Paste the JSON array from Gemini here':'Enter or paste plain text'
  $('prompt').value=task.prompt
  $('prompt').scrollTop=0
  $('response').hidden=audio
@@ -60,17 +83,21 @@ async function show(i){
  $('response').value=''
  $('save').disabled=$('review').disabled=true
  const done=jobs.filter(j=>saved.has(prefix+j.key)).length
- $('count').textContent=done+' OF '+jobs.length+(audio?' CLIPS':' BATCHES')+' SAVED'
+ $('count').textContent=done+' OF '+jobs.length+(audio?' CLIPS':' TASKS')+' SAVED'
  $('progress').max=jobs.length
  $('progress').value=done
- const result=await request(store().get(prefix+task.key))
+ const [result,draft,linked]=await Promise.all([request(store().get(prefix+task.key)),request(store().get(drafts+task.key)),task.source?request(store().get(prefix+task.source)):null])
  if(current!==task)return
+ $('prompt').value=draft?.prompt||task.prompt
+ input=draft?.input||linked?.value||null
+ preview()
  record=result
+ $("remove").disabled=!record
  $('status').textContent=record?.reviewed?'Reviewed':record?'Saved':'Pending'
  $('save').disabled=false
  $('review').disabled=!record||record.reviewed
  if(record&&audio)play(record.value)
- if(record&&!audio)$('response').value=JSON.stringify(record.value,null,2)
+ if(record&&!audio)$('response').value=mode==='practice'?JSON.stringify(record.value,null,2):record.value
 }
 function clearPlayer(){
  const player=$('player')
@@ -88,66 +115,328 @@ $('file').onchange=()=>{
  if($('file').files.length)play($('file').files[0])
 }
 $('response').oninput=()=>{$('review').disabled=true}
-async function save(reviewed){
- const task=current
- let value=record?.value
- if(!reviewed){
-  if(audio){
-   value=$('file').files[0]
-   if(!value||value.size<=44||await value.slice(0,4).text()!=='RIFF'||await value.slice(8,12).text()!=='WAVE')throw Error('Select a WAV recording.')
-   await new OfflineAudioContext(1,1,44100).decodeAudioData(await value.arrayBuffer())
-  }else value=validate(task.batch,$('response').value)
- }
- if(current!==task)return
+function state(task){
+ const key=prefix+task.key
+ return reviewed.has(key)?'Reviewed':saved.has(key)?'Saved':'Pending'
+}
+function filter(){
+ const term=$('find').value.trim().toLowerCase()
+ const list=collection.filter(t=>(!$('filter').selectedIndex||state(t)===$('filter').value)&&
+  (t.key+' '+JSON.stringify(t.clip||t.batch||t.item||t.label)).toLowerCase().includes(term))
+ for(const id of ['one','run','bundle','bhaasa'])$(id).disabled=!list.length
+ if(!list.length){notify('No matches. Change the filter.');return}
+ jobs=list
+ $('job').replaceChildren(...jobs.map((t,i)=>new Option(t.label,i)))
+ show(0)
+}
+$('find').oninput=filter
+$('filter').onchange=filter
+async function commit(rows,addOnly=false){
  const tx=db.transaction('work','readwrite')
- tx.objectStore('work').put({value,reviewed,updated:new Date().toISOString()},prefix+task.key)
- tx.onabort=()=>notify('Save failed. Check device storage.')
- tx.oncomplete=()=>{
-  saved.add(prefix+task.key)
-  if(current===task)show(index)
-  notify(reviewed?'Marked reviewed':'Saved locally')
+ const dbStore=tx.objectStore('work')
+ for(const [name,row] of rows){
+  if(!row)dbStore.delete(prefix+name)
+  else if(addOnly)dbStore.add(row,prefix+name)
+  else dbStore.put(row,prefix+name)
  }
+ await new Promise((resolve,reject)=>{
+  tx.oncomplete=resolve
+  tx.onabort=()=>reject(tx.error||Error('Storage unavailable'))
+ })
+ for(const [name,row] of rows){
+  saved[row?'add':'delete'](prefix+name)
+  reviewed[row?.reviewed?'add':'delete'](prefix+name)
+ }
+}
+async function save(mark){
+ const task=current
+ const value=mark?record.value:audio?await checkWav(recorded||$('file').files[0]):parse(task,$('response').value)
+ if(task!==current)return
+ await keep()
+ const row={value,reviewed:mark,updated:new Date().toISOString(),model:mark?record.model:recorded?'microphone':'manual'}
+ await commit([[task.key,row]])
+ if(task===current)await show(index)
+ notify(mark?'Marked reviewed':'Saved locally')
 }
 $('save').onclick=()=>save(false)
 $('review').onclick=()=>save(true)
+$('remove').onclick=async()=>{
+ if(!confirm('Remove this saved task from this device?'))return
+ await commit([[current.key,null]])
+ show(index)
+}
+$('json').onchange=async()=>{
+ const task=current,file=$('json').files[0]
+ if(!file)return
+ const rows=parse(task,await file.text())
+ if(current===task){
+  $('response').value=typeof rows==='string'?rows:JSON.stringify(rows,null,2)
+  $('review').disabled=true
+ }
+}
 $('lang').onchange=()=>{
  lang=$('lang').value
  if(section==='numbers'&&lang==='fr')section='words'
  render()
 }
-$('practice').onclick=()=>{audio=false;render()}
-$('speech').onclick=()=>{audio=true;render()}
+for(const id of modes)$(id==='audio'?'speech':id).onclick=()=>{mode=id;audio=id==='audio';render()}
 $('job').onchange=()=>show(Number($('job').value))
 $('prev').onclick=()=>show(index-1)
 $('next').onclick=()=>show(index+1)
 $('pending').onclick=()=>{
  for(let n=1;n<=jobs.length;n++){
   const i=(index+n)%jobs.length
-  if(!saved.has(prefix+jobs[i].key))return show(i)
+  if(state(jobs[i])==='Pending')return show(i)
  }
- notify('Collection complete')
+ notify('No pending tasks in this list')
 }
 $('copy').onclick=async()=>{
- await navigator.clipboard.writeText(current.prompt)
+ await navigator.clipboard.writeText($('prompt').value)
  notify('Prompt copied')
 }
-$('export').onclick=async()=>{
- const entries=[],files=[]
- const bytes=obj=>new TextEncoder().encode(JSON.stringify(obj,null,2))
- for(const key of [...saved].sort()){
-  if(!key.startsWith(prefix))continue
-  const {value,...meta}=await request(store().get(key))
-  const name=key.slice(prefix.length)
-  files.push({name,...meta})
-  entries.push({name,data:value instanceof Blob?new Uint8Array(await value.arrayBuffer()):bytes(value)})
+function lock(on){
+ for(const el of document.querySelectorAll('main,header')){
+  if(el.tagName==='HEADER')el.inert=on
+  else for(const child of el.children)if(child.id!=='settings')child.inert=on
  }
- if(!files.length)return notify('Save a response or recording first.')
- entries.push({name:'work.json',data:bytes({revision:data.revision,source:'en',files})})
+ for(const el of document.querySelectorAll('#settings input,#settings button'))el.disabled=on
+ $('stop').disabled=!on
+}
+$('record').onclick=async()=>{
+ if(recording){recording.stop();return}
+ const task=current
+ const stream=await navigator.mediaDevices.getUserMedia({audio:true})
+ const close=()=>stream.getTracks().forEach(t=>t.stop())
+ if(task!==current||recording||controller){close();return}
+ const chunks=[]
+ let timer
+ const finish=()=>{
+  clearTimeout(timer)
+  close()
+  recording=null
+  $('record').textContent='● Record'
+  $('recState').textContent='Listen, then save'
+  document.querySelectorAll('[data-rec]').forEach(el=>{el.inert=false;delete el.dataset.rec})
+ }
+ try{
+  recording=new MediaRecorder(stream)
+  recording.ondataavailable=e=>chunks.push(e.data)
+  recording.onstop=async()=>{
+   close()
+   try{
+    recorded=await toWav(new Blob(chunks,{type:chunks[0].type}))
+    $('file').value=''
+    $('review').disabled=true
+    play(recorded)
+   }finally{finish()}
+  }
+  recording.start()
+  for(const el of document.querySelectorAll('button,input,select')){
+   if(el.id!=='record'){el.inert=true;el.dataset.rec='1'}
+  }
+  $('record').textContent='■ Stop'
+  $('recState').textContent='Recording · 2 minute maximum'
+  timer=setTimeout(()=>recording?.stop(),120000)
+ }catch(e){finish();throw e}
+}
+const bytes=obj=>new TextEncoder().encode(JSON.stringify(obj,null,2))
+function download(entries,name){
  const link=document.createElement('a')
  link.href=URL.createObjectURL(packZip(entries))
- link.download='bhaasa-work.zip'
+ link.download=name+'.zip'
  link.click()
  setTimeout(()=>URL.revokeObjectURL(link.href),60000)
 }
+async function exportWork(list,bhaasa=false){
+ const entries=[],files=[],clips=[],inputs=[]
+ let size=0
+ const language=lang
+ for(const task of list){
+  const name=task.key
+  if(!bhaasa&&(saved.has(drafts+name)||saved.has(prefix+name))){
+   const draft=await request(store().get(drafts+name))||{prompt:task.prompt}
+   const path=draft.input?'inputs/'+name+'.bin':null
+   inputs.push({name,prompt:draft.prompt,path,type:draft.input?.type,reference:task.reference||task.clip?.text,source:task.source})
+   if(path){
+    size+=draft.input.size
+    entries.push({name:path,data:new Uint8Array(await draft.input.arrayBuffer())})
+   }
+  }
+  if(size>116*1024*1024||entries.length>=1999)throw Error('Use smaller filtered exports.')
+  if(!saved.has(prefix+name))continue
+  const {value,...meta}=await request(store().get(prefix+name))
+  if(bhaasa)clips.push(clipMetadata(data,language,task,meta))
+  files.push({name,...meta})
+  const payload=value instanceof Blob?new Uint8Array(await value.arrayBuffer()):bytes(value)
+  size+=payload.length
+  if(size>118*1024*1024||files.length>1999)throw Error('Archive too large. Export smaller collections or filtered lists.')
+  entries.push({name,data:payload})
+ }
+ if(!entries.length&&!inputs.length)return notify('No saved tasks to export')
+ if(bhaasa)entries.push({name:'manifest.json',data:bytes({format:'bhaasa-audio-v1',clips})})
+ else entries.push({name:'work.json',data:bytes({revision:data.revision,source:'en',files,inputs})})
+ if(entries.reduce((n,e)=>n+e.data.length,0)>119*1024*1024)throw Error('Use smaller filtered exports.')
+ download(entries,bhaasa?'bhaasa-audio-'+language:'bhaasa-work')
+}
+$('individual').onclick=()=>exportWork([current])
+$('manifest').onclick=async()=>{
+ const list=jobs
+ const records=await Promise.all(list.map(async t=>({
+  id:t.key,label:t.label,status:state(t),source:t.source,reference:t.reference||t.clip?.text,
+  prompt:(await request(store().get(drafts+t.key)))?.prompt||t.prompt
+ })))
+ download([{name:'tasks.json',data:bytes({revision:data.revision,records})}],'task-manifest')
+}
+$('export').onclick=()=>exportWork(all.values())
+$('bundle').textContent='Export current list ↓'
+$('bundle').onclick=()=>exportWork(jobs)
+$('bhaasa').onclick=()=>exportWork(jobs,true)
+$('import').onclick=()=>$('archive').click()
+$('archive').onchange=async()=>{
+ const file=$('archive').files[0]
+ $('archive').value=''
+ if(!file)return
+ const zip=await unpackZip(file)
+ const read=name=>JSON.parse(new TextDecoder().decode(zip.get(name)))
+ if(!zip.has('work.json'))throw Error('Select a studio work ZIP.')
+ const manifest=read('work.json')
+ if(manifest.revision!==data.revision||manifest.source!=='en'||!Array.isArray(manifest.files))throw Error('Different course revision or invalid backup')
+ const rows=[]
+ for(const d of manifest.inputs||[]){
+  if(!all.has(d.name)||typeof d.prompt!=='string'||d.prompt.length>90000)throw Error('Invalid input')
+  if(saved.has(drafts+d.name))continue
+  let blob=null
+  if(d.path){
+   if(!zip.has(d.path))throw Error('Missing input')
+   blob=await checkInput(new Blob([zip.get(d.path)],{type:d.type}),d.name.split('/')[0])
+  }
+  rows.push(['inputs/'+d.name,{prompt:d.prompt,input:blob}])
+ }
+ for(const item of manifest.files){
+  const task=all.get(item.name)
+  if(!task||!zip.has(task.key)||typeof item.reviewed!=='boolean')throw Error('Invalid backup task')
+  if(saved.has(prefix+task.key))continue
+  const value=task.clip?await checkWav(new Blob([zip.get(task.key)],{type:'audio/wav'})):parse(task,task.batch?JSON.stringify(read(task.key)):read(task.key))
+  rows.push([task.key,{value,reviewed:item.reviewed,updated:item.updated,model:typeof item.model==='string'?item.model.slice(0,150):'manual'}])
+ }
+ if(rows.length)await commit(rows,true)
+ render()
+ notify(rows.length+' tasks restored. Existing work preserved.')
+}
+function pause(ms,signal){
+ return new Promise((resolve,reject)=>{
+  signal.throwIfAborted()
+  const abort=()=>{clearTimeout(timer);reject(signal.reason)}
+  const timer=setTimeout(()=>{signal.removeEventListener('abort',abort);resolve()},ms)
+  signal.addEventListener('abort',abort,{once:true})
+ })
+}
+async function generate(single){
+ if(controller)return
+ const url=new URL($('url').value)
+ if(url.username||url.password||url.search||url.hash||!(url.protocol==='https:'||url.protocol==='http:'&&['localhost','127.0.0.1'].includes(url.hostname)))throw Error('Use HTTPS or a local gateway.')
+ const token=$('token').value.trim()
+ if(!token||!$('rpm').value||!$('limit').value||!$('rpm').checkValidity()||!$('limit').checkValidity())throw Error('Check token, rate and run limit.')
+ const list=(single?[current]:jobs).filter(t=>state(t)==='Pending').slice(0,Number($('limit').value))
+ if(!list.length)return notify('No pending tasks selected. Saved work is protected.')
+ if(($('response').value&&!record)||recorded||$('file').files.length)return notify('Save or clear unsaved input first.')
+ await keep()
+ const interval=60000/Number($('rpm').value)
+ controller=new AbortController()
+ const {signal}=controller
+ lock(true)
+ const report=msg=>$('queue').textContent=msg
+ let done=0
+ try{
+  for(const task of list){
+   signal.throwIfAborted()
+   await show(jobs.indexOf(task))
+   const prompt=$('prompt').value
+   const media=['asr','ocr'].includes(mode)?await encodeInput(input):undefined
+   let result
+   for(let attempt=0;attempt<3;attempt++){
+    report('Generating '+task.key+' · '+done+' of '+list.length+' saved')
+    const response=await fetch(url.href.replace(/\/$/,'')+'/generate',{
+     method:'POST',redirect:'error',credentials:'omit',signal:AbortSignal.any([signal,AbortSignal.timeout(180000)]),
+     headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+     body:JSON.stringify({kind:mode,voice:task.clip?.gender,prompt,media})
+    })
+    if(response.status===429&&attempt<2){
+     const delay=Math.max(interval,(Number(response.headers.get('Retry-After'))||60)*1000)
+     report('Rate limited · retry in '+Math.ceil(delay/1000)+' seconds')
+     await pause(delay,signal)
+     continue
+    }
+    if(!response.ok)throw Error('Gateway '+response.status+' · '+(await response.text()).slice(0,140))
+    result=await response.json()
+    break
+   }
+   const value=audio?await checkWav(new Blob([Uint8Array.from(atob(result.wav),c=>c.charCodeAt(0))],{type:'audio/wav'})):parse(task,result.text)
+   signal.throwIfAborted()
+   if(media)await keep()
+   await commit([[task.key,{value,reviewed:false,updated:new Date().toISOString(),model:String(result.model||'gateway').slice(0,150)}]],true)
+   done++
+   await show(index)
+   if(done<list.length){
+    report(done+' saved · waiting '+Math.ceil(interval/1000)+' seconds')
+    await pause(interval,signal)
+   }
+  }
+  report('Run complete · '+done+' saved for review')
+ }catch(e){report((signal.aborted?'Paused':e.message)+' · '+done+' saved. Run pending to resume.')}
+ finally{controller=null;lock(false)}
+}
+function parse(task,text){
+ if(task.batch)return validate(task.batch,text)
+ if(typeof text!=='string'||!text.trim()||text.length>20000)throw Error('Enter a short plain text response.')
+ return text.trim()
+}
+function preview(){
+ if(sourceUrl)URL.revokeObjectURL(sourceUrl)
+ for(const id of ['picture','sample']){
+  $(id).hidden=true
+  $(id).removeAttribute('src')
+ }
+ if(input){
+  sourceUrl=URL.createObjectURL(input)
+  const el=$(mode==='ocr'?'picture':'sample')
+  el.src=sourceUrl
+  el.hidden=false
+ }
+}
+async function checkInput(blob,kind){
+ if(!blob||blob.size>4194304)throw Error('Supply one input up to 4 MB.')
+ if(kind==='asr')return checkWav(blob)
+ if(kind!=='ocr'||!['image/png','image/jpeg'].includes(blob.type))throw Error('Use PNG or JPEG.')
+ const bitmap=await createImageBitmap(blob)
+ bitmap.close()
+ return blob
+}
+async function encodeInput(blob){
+ await checkInput(blob,mode)
+ const data=await new Promise((ok,fail)=>{
+  const reader=new FileReader()
+  reader.onload=()=>ok(reader.result.split(',')[1])
+  reader.onerror=fail
+  reader.readAsDataURL(blob)
+ })
+ return {mimeType:mode==='asr'?'audio/wav':blob.type,data}
+}
+async function keep(){
+ const prompt=$('prompt').value.trim()
+ if(!prompt||prompt.length>90000)throw Error('Enter a prompt under 90,000 characters.')
+ if(prompt!==current.prompt.trim()||input||saved.has(drafts+current.key))
+  await commit([['inputs/'+current.key,{prompt,input}]])
+}
+$('attachment').onchange=async()=>{
+ const task=current
+ const blob=await checkInput($('attachment').files[0],mode)
+ if(task===current){input=blob;preview()}
+}
+$('attach').onclick=$('keep').onclick=async()=>{await keep();notify('Saved input and prompt locally')}
+$('reset').onclick=()=>{$('prompt').value=current.prompt}
+$('one').onclick=()=>generate(true)
+$('run').onclick=()=>generate(false)
+$('stop').onclick=()=>controller?.abort()
 render()
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js')
