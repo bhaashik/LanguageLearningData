@@ -35,6 +35,12 @@ with sync_playwright() as p:
  t.select_option("#origin","demo")
  with t.expect_download() as demo:t.click("#oneMix")
  assert demo.value.path().stat().st_size>100000
+ t.click('#single')
+ t.click('#hold')
+ t.click('#playlistOptions summary')
+ t.click('#halt')
+ t.wait_for_selector('#playing',state='hidden')
+ t.click('#playlistOptions summary')
  t.select_option("#origin","saved")
  t.click('aside summary')
  with t.expect_download() as z:

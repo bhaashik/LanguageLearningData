@@ -142,10 +142,11 @@ export function playlist(plan,load,write,refresh,current){
   }
   if(token!==run)return
   if(!parts.length)throw Error('No matching recordings. Record a clip or choose another source.')
+  $('hold').disabled=source!=='device'
   $('playing').hidden=download
   $('now').textContent=parts.length+' of '+list.length+' clips · '+source
   if(source==='device'){
-   if(!window.speechSynthesis)throw Error('Device speech unavailable.')
+   if(!window.speechSynthesis){stop();throw Error('Device speech unavailable.')}
    speaking=true
    for(const part of parts){
     if(token!==run)return
@@ -155,7 +156,11 @@ export function playlist(plan,load,write,refresh,current){
     u.rate=+$('speed').value
     await new Promise((resolve,reject)=>{
      u.onend=resolve
-     u.onerror=()=>token===run?reject(Error('Speech unavailable for '+u.lang)):resolve()
+     u.onerror=()=>{
+      if(token!==run)return resolve()
+      stop()
+      reject(Error('Speech unavailable for '+u.lang))
+     }
      speechSynthesis.speak(u)
     })
     await new Promise(resolve=>setTimeout(resolve,part.pauseAfter*1000))
@@ -168,7 +173,14 @@ export function playlist(plan,load,write,refresh,current){
   player=new Audio(URL.createObjectURL(blob))
   player.playbackRate=+$('speed').value
   player.onended=()=>{if(token===run)stop()}
-  try{await player.play()}catch(e){if(token===run){stop();throw e}}
+  await resume(player,token)
+ }
+ async function resume(track,token){
+  $('hold').disabled=true
+  try{
+   await track.play()
+   if(token===run)$('hold').disabled=false
+  }catch(e){if(token===run){stop();throw e}}
  }
  $('single').onclick=()=>play(true,false)
  $('range').onclick=()=>play(false,false)
@@ -176,7 +188,7 @@ export function playlist(plan,load,write,refresh,current){
  $('mix').onclick=()=>play(false,true)
  $('halt').onclick=stop
  $('hold').onclick=()=>{
-  if(player)return player.paused?player.play():player.pause()
+  if(player)return player.paused?resume(player,run):player.pause()
   if(speaking)speechSynthesis.paused?speechSynthesis.resume():speechSynthesis.pause()
  }
  return {stop(){stop();editor.stop()},cleanup(){alive=false;window.speechSynthesis?.removeEventListener('voiceschanged',devices);stop();editor.cleanup()}}
