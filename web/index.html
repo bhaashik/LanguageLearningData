@@ -57,9 +57,22 @@
 <input type="file" id="json" accept=".json,.txt"><textarea id="response" placeholder="Paste the JSON array from Gemini here" aria-label="Gemini response"></textarea>
 <div id="textSave"><div class="row" id="saving"><button class="primary" id="save">Validate &amp; save</button><button id="review">Mark reviewed</button><button id="individual">Export task ↓</button><button id="remove">Clear saved</button></div>
 </div></article></div><details id="settings"><summary>Model connection &amp; generation queue</summary>
-<p>Use a trusted temporary gateway. Requests send the prompt and any selected image, audio or voice setting. Use a session token, never a Gemini API key. Keep the tab open. Speech runs in the background while you edit. Other modes use the foreground queue.</p>
-<div class="row"><label>Gateway URL<input id="url" type="url" placeholder="https://…"></label><label>Session token<input id="token" type="password" autocomplete="off"></label><label>Minimum wait (seconds)<select id="wait"><option value="0">RPM only</option><option>5</option><option>12</option><option selected>22</option><option>65</option></select></label><label>Requests/min<input id="rpm" type="number" min="1" max="60" value="2"></label><label>Run limit<input id="limit" type="number" min="1" max="500" value="5"></label></div>
-<div class="row"><button id="check">Check connection</button><strong id="checkResult" role="status"></strong><button id="one">Generate selected</button><button id="run" class="primary">Run pending</button><button id="stop" disabled>Pause</button><a href="https://github.com/bhaashik/LanguageLearningData#local-gateway" target="_blank" rel="noopener">Setup guide ↗</a></div></details>
+<div id="speechSetup">
+<label>Speech provider <select id="provider"><option value="gateway">Gemini gateway</option><option value="firebase">Firebase AI Logic · direct</option></select></label>
+<div id="firebaseSetup" hidden>
+<p>Direct speech for <b id="project"></b> uses Firebase App Check. Enter only the two public web settings. Never paste a Gemini key, service account or reCAPTCHA secret.</p>
+<div class="fields">
+<label>Firebase web API key<input id="webKey" autocomplete="off" type="password" maxlength="200"></label>
+<label>reCAPTCHA Enterprise website Key ID<input id="siteKey" autocomplete="off" maxlength="200"></label>
+<label>Speech model<input id="ttsModel" maxlength="150"></label>
+</div>
+<div class="row"><button id="saveFirebase">Save on this browser</button><button id="clearFirebase">Clear settings</button>
+<a href="https://github.com/bhaashik/LanguageLearningData#firebase-ai-logic" target="_blank" rel="noopener">Firebase setup ↗</a></div>
+<p>Check connection requests an App Check token without generating audio. Generate sends the confirmed prompts directly through Firebase. Keep this tab open.</p>
+</div></div>
+<div id="gatewaySetup"><p>Use a trusted temporary gateway. Requests send the prompt and any selected image, audio or voice setting. Use a session token, never a Gemini API key. Keep the tab open. Speech runs in the background while you edit. Other modes use the foreground queue.</p>
+<div class="row"><label>Gateway URL<input id="url" type="url" placeholder="https://…"></label><label>Session token<input id="token" type="password" autocomplete="off"></label></div></div><div class="row"><label>Minimum wait (seconds)<select id="wait"><option value="0">RPM only</option><option>5</option><option>12</option><option selected>22</option><option>65</option></select></label><label>Requests/min<input id="rpm" type="number" min="1" max="60" value="2"></label><label>Run limit<input id="limit" type="number" min="1" max="500" value="5"></label></div>
+<div class="row"><button id="check">Check connection</button><strong id="checkResult" role="status"></strong><button id="one">Generate selected</button><button id="run" class="primary">Run pending</button><button id="stop" disabled>Pause</button><a id="gatewayHelp" href="https://github.com/bhaashik/LanguageLearningData#local-gateway" target="_blank" rel="noopener">Setup guide ↗</a></div></details>
 <div id="queue" role="status"></div>
 <footer>Saved on this device · Export regularly to keep a backup. &nbsp; <a href="https://github.com/bhaashik/LanguageLearning">Bhaasa source ↗</a></footer></main>
 <div id="notice" role="status"></div><script type="module" src="app.js"></script></html>

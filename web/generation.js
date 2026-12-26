@@ -1,3 +1,6 @@
+import {firebaseClient, FIREBASE_PROJECT, FIREBASE_MODELS, firebaseModel,
+ loadFirebaseSettings, saveFirebaseSettings, clearFirebaseSettings,
+ completedResponse, pcmToWav} from './firebase-client.js'
 import {checkWav} from './media.js'
 const $=id=>document.getElementById(id)
 const hash=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value))),b=>b.toString(16).padStart(2,'0')).join('')
@@ -6,6 +9,9 @@ const failed=j=>['failed','interrupted'].includes(j.state)
 const voice=c=>c.gender==='male'?'Charon':'Kore'
 
 export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,notify}){
+ const preferences='bhaasa.studio.speech.v1'
+ const direct=()=>$('provider').value==='firebase'
+ const compatible=(job,c)=>(job.provider||'gateway')===c.provider&&job.model===c.model
  const name='studio-speech-'+prefix
  const channel=typeof BroadcastChannel==='function'?new BroadcastChannel(name):null
  const key='speech/jobs'
@@ -19,6 +25,7 @@ export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,no
   const {current,audio}=view()
   const list=items()
   $('activity').hidden=!list.length
+  for(const id of ['provider','saveFirebase','clearFirebase','check','ttsModel','webKey','siteKey'])$(id).disabled=!!runner
   $('suspend').disabled=!runner||paused
   $('resume').disabled=!!runner||!list.some(pending)
   $('cancel').disabled=!list.some(pending)
@@ -79,7 +86,7 @@ export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,no
   if(!job)return
   const row=await read(file(id))
   if(!row||id!==selected)return
-  $('description').textContent=job.label+' · '+(job.voice||'Previous take')+'\n'+(job.prompt||'')
+  $('description').textContent=job.label+(job.provider==='firebase'?' · Firebase':'')+' · '+(job.voice||'Previous take')+'\n'+(job.prompt||'')
   player.src=previewUrl=URL.createObjectURL(row.value)
   $('choose').disabled=$('drop').disabled=false
  }
@@ -88,6 +95,7 @@ export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,no
  $('player').addEventListener('play',()=>$('compare').pause())
  function update(){
   const {audio,current}=view()
+  providerUI()
   $('generation').hidden=!audio
   $('stop').hidden=audio
   $('compare').pause()
@@ -106,14 +114,82 @@ export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,no
  function setup(){
   $('settings').open=true
   $('settings').scrollIntoView({block:'center'})
-  $('url').focus({preventScroll:true})
+  $(direct()?'webKey':'url').focus({preventScroll:true})
  }
  $('connect').onclick=setup
  function status(text){
   $('checkResult').textContent=$('connection').textContent=text
  }
- for(const id of ['url','token'])$(id).oninput=()=>{connection=null;status('Disconnected')}
+ function providerUI(){
+  const audio=view().audio
+  $('speechSetup').hidden=!audio
+  $('firebaseSetup').hidden=!direct()
+  $('gatewaySetup').hidden=$('gatewayHelp').hidden=audio&&direct()
+  $('check').hidden=$('checkResult').hidden=!audio
+  $('connect').textContent=direct()?'Firebase settings':'Connect Gemini'
+ }
+ function disconnect(){connection=null;status('Disconnected')}
+ const settings=loadFirebaseSettings()
+ $('project').textContent=FIREBASE_PROJECT.projectId
+ $('webKey').value=settings.apiKey
+ $('siteKey').value=settings.siteKey
+ $('ttsModel').value=FIREBASE_MODELS.tts
+ try{
+  const prefs=JSON.parse(localStorage.getItem(preferences))
+  if(prefs?.model)$('ttsModel').value=firebaseModel('tts',prefs.model)
+  if(prefs?.direct&&settings.apiKey&&settings.siteKey)$('provider').value='firebase'
+ }catch{}
+ for(const id of ['url','token','webKey','siteKey','ttsModel'])$(id).oninput=disconnect
+ $('provider').onchange=()=>{
+  disconnect()
+  providerUI()
+  if(!direct()){
+   localStorage.setItem(preferences,JSON.stringify({direct:false}))
+   firebaseClient.reset()
+  }
+ }
+ $('saveFirebase').onclick=async()=>{
+  const model=firebaseModel('tts',$('ttsModel').value)
+  saveFirebaseSettings({apiKey:$('webKey').value,siteKey:$('siteKey').value})
+  $('ttsModel').value=model
+  localStorage.setItem(preferences,JSON.stringify({direct:true,model}))
+  disconnect()
+  await firebaseClient.reset()
+  status('Saved locally · check connection when ready')
+ }
+ $('clearFirebase').onclick=async()=>{
+  clearFirebaseSettings()
+  localStorage.removeItem(preferences)
+  $('webKey').value=$('siteKey').value=''
+  $('ttsModel').value=FIREBASE_MODELS.tts
+  disconnect()
+  await firebaseClient.reset()
+  status('Firebase settings cleared')
+ }
+ async function checkFirebase(){
+  const config=loadFirebaseSettings()
+  if(!config.apiKey||!config.siteKey||config.apiKey!==$('webKey').value.trim()||config.siteKey!==$('siteKey').value.trim()){
+   setup()
+   throw Error('Save both public Firebase settings first.')
+  }
+  const model=firebaseModel('tts',$('ttsModel').value)
+  status('Checking Firebase App Check…')
+  connection=null
+  try{
+   await firebaseClient.check()
+   if(!direct()||model!==firebaseModel('tts',$('ttsModel').value)||config.apiKey!==$('webKey').value.trim()||config.siteKey!==$('siteKey').value.trim())return
+   // Studio prompts already include speaking instructions. Avoid wrapping them twice.
+   connection={provider:'firebase',host:'Firebase AI Logic · '+FIREBASE_PROJECT.projectId,model,rpm:60,
+    async synthesize(job,signal){
+     const {response}=await firebaseClient.generate('tts',[{text:job.prompt}],{model,voice:job.voice,signal})
+     return pcmToWav(completedResponse(response))
+    }}
+   status('App Check passed · '+model)
+   return connection
+  }catch(e){status('Firebase check failed');throw e}
+ }
  async function check(){
+  if(direct())return checkFirebase()
   const raw=$('url').value.trim(),token=$('token').value.trim()
   if(!raw||!token){setup();throw Error('Enter the gateway URL and session token, then check the connection.')}
   const u=new URL(raw)
@@ -127,8 +203,8 @@ export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,no
    if(!response.ok)throw Error('Gateway '+response.status+' · check the token and gateway version.')
    const {model,rpm}=await response.json()
    if(!model||!Number.isFinite(rpm)||rpm<=0)throw Error('Invalid gateway configuration.')
-   if(raw!==$('url').value.trim()||token!==$('token').value.trim())return
-   connection={post,model,rpm,host:u.host}
+   if(direct()||raw!==$('url').value.trim()||token!==$('token').value.trim())return
+   connection={provider:'gateway',post,model,rpm,host:u.host}
    status('Connected · '+model)
    return connection
   }catch(e){status('Connection failed');throw e}
@@ -180,14 +256,14 @@ export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,no
     if(entries.length>=limit)continue
     const text=task===current?prompt:(await read('inputs/'+key))?.prompt||task.prompt
     if(!text.trim()||text.length>90000)throw Error('Check the prompt for '+key)
-    const fingerprint=await hash(JSON.stringify([prefix,key,clip.spoken,text,c.model,clip.gender]))
+    const fingerprint=await hash(JSON.stringify([prefix,key,clip.spoken,text,c.provider,c.model,clip.gender]))
     const previous=items().find(j=>j.fingerprint===fingerprint&&['interrupted','failed'].includes(j.state))
     if(previous){
      if(single)throw Error('Review this job in queue history and retry or dismiss it first.')
      skipped++
      continue
     }
-    entries.push({batch,id:crypto.randomUUID(),key,label:clip.voice+' #'+clip.order+' · '+clip.spoken,voice:voice(clip),gender:clip.gender,prompt:text,fingerprint,model:c.model,gap,state:'queued',attempts:0,created:Date.now()})
+    entries.push({batch,id:crypto.randomUUID(),key,label:clip.voice+' #'+clip.order+' · '+clip.spoken,voice:voice(clip),gender:clip.gender,prompt:text,fingerprint,provider:c.provider,model:c.model,gap,state:'queued',attempts:0,created:Date.now()})
    }
    if(!entries.length)return notify('No missing clips in the selected range.')
    const tracks=new Map()
@@ -196,7 +272,7 @@ export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,no
     tracks.set(track,(tracks.get(track)||0)+1)
    }
    const summary=Array.from(tracks,([track,n])=>track+' × '+n).join(', ')
-   if(!confirm(['Generate '+entries.length+' clip(s) with '+c.model+' at '+c.host+'?',summary,single?entries[0].prompt:skipped+' skipped · '+(range.length-skipped-entries.length)+' beyond limit '+limit+' · minimum '+Math.ceil((entries.length-1)*gap/1000)+' seconds','Sends text to Gemini. Charges may apply. One rate-limit retry per clip.'].join('\n')))return
+   if(!confirm(['Generate '+entries.length+' clip(s) with '+c.model+' at '+c.host+'?',summary,single?entries[0].prompt:skipped+' skipped · '+(range.length-skipped-entries.length)+' beyond limit '+limit+' · minimum '+Math.ceil((entries.length-1)*gap/1000)+' seconds','Sends text to Gemini. Charges may apply.'+(c.provider==='gateway'?' One rate-limit retry per clip.':'')].join('\n')))return
    queue.items.push(...entries)
    await save()
    await run(c)
@@ -206,7 +282,7 @@ export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,no
  // short 429 and stop on longer quota delays. Persist the deadline across reloads.
  async function run(c){
   const gap=interval(c)
-  if(items().some(j=>pending(j)&&j.model!==c.model))throw Error('Reconnect to the original model or cancel pending jobs.')
+  if(items().some(j=>pending(j)&&!compatible(j,c)))throw Error('Reconnect to the original model or cancel pending jobs.')
   runner=new AbortController()
   paused=false
   const signal=runner.signal
@@ -228,16 +304,21 @@ export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,no
      await save()
      signal.throwIfAborted()
      setStatus('Generating '+j.label)
-     const response=await c.post('/generate',{kind:'audio',voice:j.gender,prompt:j.prompt,expectedModel:j.model},AbortSignal.any([signal,AbortSignal.timeout(180000)]))
-     if(response.status===429){
-      const delay=(Number(response.headers.get('Retry-After'))||60)*1000
-      queue.next=Math.max(queue.next,Date.now()+delay)
-      if(j.attempts===1&&delay<=120000)continue
+     let value
+     if(c.synthesize){
+      value=await checkWav(await c.synthesize(j,signal))
+     }else{
+      const response=await c.post('/generate',{kind:'audio',voice:j.gender,prompt:j.prompt,expectedModel:j.model},AbortSignal.any([signal,AbortSignal.timeout(180000)]))
+      if(response.status===429){
+       const delay=(Number(response.headers.get('Retry-After'))||60)*1000
+       queue.next=Math.max(queue.next,Date.now()+delay)
+       if(j.attempts===1&&delay<=120000)continue
+      }
+      if(!response.ok)throw Error('Gateway '+response.status+' · check access, model and quota.')
+      const result=await response.json()
+      if(result.model!==j.model||typeof result.wav!=='string')throw Error('Unexpected speech response')
+      value=await checkWav(new Blob([Uint8Array.from(atob(result.wav),c=>c.charCodeAt(0))],{type:'audio/wav'}))
      }
-     if(!response.ok)throw Error('Gateway '+response.status+' · check access, model and quota.')
-     const result=await response.json()
-     if(result.model!==j.model||typeof result.wav!=='string')throw Error('Unexpected speech response')
-     const value=await checkWav(new Blob([Uint8Array.from(atob(result.wav),c=>c.charCodeAt(0))],{type:'audio/wav'}))
      signal.throwIfAborted()
      j.state='saved'
      await save([[file(j.id),{value,model:j.model,updated:new Date().toISOString(),reviewed:false}]])
@@ -246,7 +327,7 @@ export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,no
     }
    }catch(e){
     if(signal.aborted)break
-    j.state=['TimeoutError','TypeError','QuotaExceededError'].includes(e.name)?'interrupted':'failed'
+    j.state=['AbortError','TimeoutError','TypeError','QuotaExceededError'].includes(e.name)?'interrupted':'failed'
     j.error=e.message
     paused=true
     await save()
@@ -277,7 +358,7 @@ export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,no
    if(!list.length)return
    interval(c)
    if(list.length>+$('limit').value)throw Error('Raise the run limit to '+list.length+' or cancel pending work.')
-   if(list.some(j=>j.model!==c.model))throw Error('Check the original gateway model.')
+   if(list.some(j=>!compatible(j,c)))throw Error('Reconnect to the original speech provider and model.')
    if(!confirm('Send '+list.length+' stored prompts to '+c.host+' · '+c.model+'? Interrupted requests may have been billed.'))return
    for(const j of list)if(failed(j)){j.state='queued';j.attempts=0;delete j.error}
    await save()
@@ -329,8 +410,8 @@ export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,no
   return Promise.all(versions(task).map(async j=>{
    const row=await read(file(j.id))
    if(!row)throw Error('Saved takes changed. Export again.')
-   const {id,key,model,created,prompt,voice}=j
-   return {info:{id,key,model,created,prompt,voice},value:row.value}
+   const {id,key,model,created,prompt,voice,provider}=j
+   return {info:{id,key,model,created,prompt,voice,provider},value:row.value}
   }))
  }
  async function restore(records,rows){

@@ -1,5 +1,11 @@
 # Changelog
 
+## Direct Firebase AI Logic speech
+
+- Added an optional direct speech provider for GitHub Pages using the learner’s Firebase web client, App Check, PCM conversion and bundled SDK. Gateway mode remains the default.
+- Added browser-local setup, connection checks and a model override. Jobs remember the original provider and model. Firebase quota failures pause for explicit retry.
+- Added a browser test with intercepted Google services. Live Firebase access remains unverified.
+
 ## Gemini speech generation and persistent queue
 
 - Added Generate and Generate missing beside recording, with a gateway check, prompt confirmation, voice and range selection, and request estimates.

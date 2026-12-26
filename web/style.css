@@ -71,3 +71,8 @@ nav button{font-size:12px;padding:8px}
 #activity progress{margin:0 0 10px}
 #versions summary{color:#22614b}
 #settings{scroll-margin:20px}
+#speechSetup{margin:16px 0}
+#speechSetup select{max-width:100%}
+#firebaseSetup{padding:12px;background:#f5f9f4;border-radius:12px;margin-top:12px}
+#firebaseSetup .fields label{flex-basis:230px}
+#settings>.row{margin-top:14px}

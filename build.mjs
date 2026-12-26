@@ -1,4 +1,4 @@
-import {cp,mkdir,writeFile} from 'node:fs/promises'
+import {cp,mkdir,writeFile,readFile} from 'node:fs/promises'
 import {execFileSync} from 'node:child_process'
 import {resolve} from 'node:path'
 import assert from 'node:assert/strict'
@@ -12,6 +12,12 @@ const {emptyProgress}=await import(root+'/learning.js')
 await mkdir('docs',{recursive:true})
 await cp('web','docs',{recursive:true})
 await cp(root+'/zip.js','docs/zip.js')
+// Both Pages apps share an origin. Keep Studio settings independent.
+const client=await readFile(root+'/firebase-client.js','utf8')
+assert.ok(client.includes("const KEY='bhaasa.firebase.web.v1'"))
+await writeFile('docs/firebase-client.js',client.replace("const KEY='bhaasa.firebase.web.v1'","const KEY='bhaasa.studio.firebase.web.v1'"))
+await mkdir('docs/vendor',{recursive:true})
+for(const file of ['firebase-ai.js','firebase-ai.js.LEGAL.txt'])await cp(root+'/vendor/'+file,'docs/vendor/'+file)
 const data={revision,sections,numbers,plans:{},courses:{}}
 for(const lang of ['ml','fr']){
  const c=getCatalog(lang)

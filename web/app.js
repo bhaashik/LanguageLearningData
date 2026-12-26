@@ -475,11 +475,11 @@ $('archive').onchange=async()=>{
  }
  if(manifest.versions?.length){
   const records=[]
-  for(const {id,key,model,created,prompt,voice} of manifest.versions){
+  for(const {id,key,model,created,prompt,voice,provider} of manifest.versions){
    const task=all.get(key),path='versions/'+id+'.wav'
    if(!task?.clip||typeof id!=='string'||!/^[-a-f0-9]{36}$/.test(id)||!zip.has(path)||!Number.isFinite(created)||typeof model!=='string'||model.length>250||typeof (prompt??'')!=='string'||prompt?.length>90000)throw Error('Invalid saved take')
    const value=await checkWav(new Blob([zip.get(path)],{type:'audio/wav'}))
-   records.push({job:{id,key,model,created,prompt,voice:String(voice||'').slice(0,100),label:task.label,state:'saved',batch:'restored'},
+   records.push({job:{id,key,model,created,prompt,provider:provider==='firebase'?'firebase':'gateway',voice:String(voice||'').slice(0,100),label:task.label,state:'saved',batch:'restored'},
     row:{value,model,updated:new Date().toISOString(),reviewed:false}})
   }
   return speech.restore(records,rows)

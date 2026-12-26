@@ -1,6 +1,6 @@
 # Bhaasa Data Studio
 
-[Download the standalone studio preview](https://raw.githubusercontent.com/bhaashik/LanguageLearningData/main/downloads/Bhaasa-Studio.zip). Extract the ZIP and open Bhaasa-Studio.html in desktop Chrome. Allow microphone access when asked. If local files are restricted, serve the extracted folder on localhost. Export work before switching browsers or moving to Pages. Use the [live Studio](https://bhaashik.github.io/LanguageLearningData/) or localhost for gateway access. The ZIP includes the gateway script.
+[Download the standalone studio preview](https://raw.githubusercontent.com/bhaashik/LanguageLearningData/main/downloads/Bhaasa-Studio.zip). Extract the ZIP and open Bhaasa-Studio.html in desktop Chrome. Allow microphone access when asked. If local files are restricted, serve the extracted folder on localhost. Export work before switching browsers or moving to Pages. Use the [live Studio](https://bhaashik.github.io/LanguageLearningData/) for direct Firebase speech. The standalone preview primarily supports offline recording. The ZIP includes the gateway script.
 
 An installable web app for preparing English → Malayalam and English → French data with Gemini in Google AI Studio. The mobile and desktop versions use the browser's Install app or Add to Home Screen option. Use HTTPS or localhost. After the first complete load the studio works offline. Gemini still needs a connection.
 
@@ -19,9 +19,9 @@ Run `python3 tests/browser.py` with the server above running, Python Playwright 
 
 ## Generate speech while editing
 
-1. Start the updated [local gateway](#local-gateway). In **Record & TTS**, choose **Connect Gemini**, enter its URL and temporary session token, then **Check connection**. This checks gateway configuration without contacting Gemini. A successful check does not guarantee provider quota or model availability.
+1. In **Record & TTS**, choose **Connect Gemini**. Choose [Firebase AI Logic](#firebase-ai-logic) for direct speech from Pages, or start the [local gateway](#local-gateway) and enter its URL and temporary session token. **Check connection** verifies App Check or gateway configuration without generating audio. Model access and quota still depend on the provider.
 2. Choose a collection, language and voice. Edit the Gemini prompt if needed. **Generate** previews the current prompt and asks for confirmation before sending. Charon and Kore are the male and female tracks. Recorded audio is never included in speech generation.
-3. **Generate missing** respects search, voice, status, playlist bounds and the run limit. It skips active clips, saved versions and unsaved takes in this tab. Each job captures the prompt at confirmation. Start with one voice and a small range. The learner's request pacing and single short rate-limit retry apply. Long quota waits and errors pause the queue.
+3. **Generate missing** respects search, voice, status, playlist bounds and the run limit. It skips active clips, saved versions and unsaved takes in this tab. Each job captures the prompt at confirmation. Start with one voice and a small range. Both providers use the learner’s request pacing. The gateway retries one short rate limit. For Firebase quota errors, check the quota before an explicit retry. Long quota waits and errors pause the queue.
 4. Keep this tab open. Browse, record and play while speech runs. **Pause** finishes the current request. **Cancel pending** aborts it and cancels remaining work. After reload, reconnect and **Resume** queued work. A request interrupted in flight may already have been billed. Check the provider before choosing **Retry failed** or dismissing the failure. Only one tab per course revision can run speech at a time.
 5. **Queue history** opens a task. Compare **Saved takes** with the active player. Pause a running queue before changing versions. **Use this take** preserves the previous clip and makes the selected version active for playback and learner export. Listen and mark reviewed separately. Collection counts track active clips. Studio backups include completed versions and their prompts. Credentials and unfinished requests stay out of exports.
 
@@ -49,6 +49,25 @@ Choose a language, collection and mode. Search by text or ID, filter by status a
 
 ASR and OCR requests accept up to 4 MB per input. Manual collection and editing work without a gateway. Import work accepts Studio archives. A Bhaasa audio ZIP is intended for the learning app.
 
+## Firebase AI Logic
+
+Direct speech is optional. It uses the learning app’s Firebase project `bhaashik-apps` and web app `1:1017562072235:web:e1ce9a61407ed034a263ee`. The gateway remains the default. Only speech uses the direct connection. Other generation modes still require the gateway.
+
+**One-time project setup when access is available**
+
+- In Firebase Console, enable AI Logic with the Gemini Developer API backend. Confirm the project can access the speech model, review quota and billing, and keep the provider key in the Firebase-managed backend.
+- Register this web app for App Check using reCAPTCHA Enterprise. Allow `bhaashik.github.io` on the website key. Restrict the Firebase web API key to intended referrers including `https://bhaashik.github.io/*` and required Firebase APIs. Check App Check metrics and enforcement before wider use. See the [learner setup guide](https://github.com/bhaashik/LanguageLearning/blob/1fadf4f5384a69368f0a1a5593bf7a885808aa8c/docs/FIREBASE.html).
+- The build and deployment do not change Firebase services, permissions, restrictions or billing.
+
+**In the Studio browser**
+
+1. Open **Record & TTS → Connect Gemini → Speech provider → Firebase AI Logic · direct**.
+2. Enter the **Firebase web API key** from the web app configuration and **public reCAPTCHA Enterprise website Key ID**. Never enter a Gemini API key, service account or reCAPTCHA secret. Leave the model preset unless the project requires a different supported TTS model.
+3. Choose **Save on this browser**. This stores the public configuration in a Studio-specific local storage entry. No request runs on save or reload. **Clear settings** removes Studio configuration. Backups exclude it.
+4. Choose **Check connection** to request an App Check token. Then try **Generate** on one clip when ready for a potentially billable request. No gateway, tunnel or Cloud Function is required. Reconnect to the original provider and model to resume a batch.
+
+The build reuses the pinned learner client with a distinct storage key and copies the SDK bundle and license. The browser loads the SDK on demand. Run `python3 tests/firebase.py` against the local Studio on port 8080. The test intercepts Google requests and verifies the real SDK without project access.
+
 ## Local gateway
 
 With Node 24, set GEMINI_API_KEY in the local environment or an untracked .env file. Run `node --env-file=.env gateway.mjs` for the file option or `node gateway.mjs` for an existing environment variable. Optional variables are TEXT_MODEL, TTS_MODEL and RPM (default 2). The server listens only on 127.0.0.1 port 8787 and prints a fresh temporary token at startup.
@@ -66,11 +85,11 @@ Speech also requires authenticated POST /status returning JSON with model and nu
 | catalog.js, content.js, french.js, course-content.js, sounds, phonetics, linguistics | data.json preserves 1,328 cards, lesson references, topics, units, original IDs, glosses and teaching notes. The ml field holds target text in both languages. |
 | numbers.js and tracing | 100 Malayalam numbers, digit forms, glosses, English, playback defaults and a separate tracing-guides.json with suggested paths. French has no upstream numbers plan. |
 | recording-plan.js | 11 ZIPs with original scripts, CSV, JSON, JSONL, prompts and review sheets. Repeated items across plans retain separate file paths. |
-| Configuration | data.json includes provider lists, Firebase model and voice defaults, playback and review defaults. No API calls or Firebase initialization. |
+| Configuration | data.json includes provider lists, Firebase model and voice defaults, playback and review defaults. No Firebase initialization on page load. |
 | learning.js, repetition.js, merge.js | Empty progress templates only. Real attempts, stages, due dates, lessons, sessions, writing paths, OCR results and speaking scores arise from use. |
 | backup.js, audio-store.js, feedback and settings | Personal recordings, device voices, saved ranges, gateway access, Firebase keys, model profiles, endpoints, feedback and save times stay with the learner. No access to Bhaasa browser storage or synthetic learner identities. |
 
-The speech prompts come directly from Bhaasa. Written practice prompts are authored here. A future Firebase AI Logic client can consume the same tasks and pass responses through the same checks. Never put provider secrets into the static build.
+The speech prompts come directly from Bhaasa. Written practice prompts are authored here. Direct Firebase speech uses the same task prompts and WAV checks as the gateway. Never put provider secrets into the static build.
 
 ## Rebuild and verify
 

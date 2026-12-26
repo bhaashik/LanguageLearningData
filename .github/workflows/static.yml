@@ -62,3 +62,4 @@ jobs:
           export STUDIO_BROWSER="$(command -v google-chrome)"
           python -u tests/browser.py
           python -u tests/generation.py
+          python -u tests/firebase.py
