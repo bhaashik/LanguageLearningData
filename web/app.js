@@ -1,3 +1,4 @@
+import {playlist,matches} from './playlist.js'
 import {checkWav,toWav,clipMetadata} from './media.js'
 import {units,validate} from './tasks.js'
 import {packZip,unpackZip} from './zip.js'
@@ -14,20 +15,38 @@ const store=()=>db.transaction('work').objectStore('work')
 const prefix=data.revision+'/'
 const saved=new Set(await request(store().getAllKeys()))
 const reviewed=new Set()
-let mode='practice',input=null,sourceUrl='',recording=null, recorded=null, controller=null, collection=[]
+let mode='audio',input=null,sourceUrl='',recording=null, recorded=null, controller=null, collection=[]
 const drafts=prefix+'inputs/'
 const modes=['practice','audio','asr','ocr','mt']
 const all=new Map()
 for(const id in data.plans)for(const mode of modes)for(const task of units(data,...id.split("-"),mode))all.set(task.key,task)
 await new Promise(resolve=>{const cursor=store().openCursor();cursor.onsuccess=()=>{const c=cursor.result;if(!c)return resolve();if(c.value.reviewed)reviewed.add(c.key);c.continue()}})
-let lang='ml',section='words',audio=false,index=0,jobs,current,record,timer
+let lang='ml',section='words',audio=true,index=0,jobs,current,record,timer
 function notify(msg){
  $('notice').textContent=msg
  clearTimeout(timer)
  timer=setTimeout(()=>$('notice').textContent='',5000)
 }
 window.onunhandledrejection=e=>notify(e.reason.message)
+let deck
+const takes=new Map()
+window.onbeforeunload=e=>{
+ if(takes.size||recording){e.preventDefault();e.returnValue=true}
+}
 function render(reset=true){
+ for(const id of ['deck','saving','job','pending','tools','instructions','response','json','source','identifier','responseTitle','status'])$(id).inert=false
+ $('empty').hidden=true
+ $('deck').hidden=false
+ deck?.cleanup()
+ deck=null
+ $(audio?'audioSave':'textSave').append($('saving'))
+ $('instructions').open=!audio
+ $('responseTitle').hidden=audio
+ for(const id of ['actions','voices','tools','record'])$(id).hidden=!audio
+ $('deck').classList.toggle('audio',audio)
+ $('save').textContent=audio?'Save take':'Validate & save'
+ $('heroTitle').textContent=audio?'Recording studio':'Generation studio'
+
  for(const id of ['one','run','bundle','bhaasa'])$(id).disabled=false
  const groups=$('groups')
  groups.replaceChildren()
@@ -45,6 +64,10 @@ function render(reset=true){
   if(section!==id)continue
   button.className='active'
   collection=list
+  if(audio)deck=playlist(plan,key=>request(store().get(prefix+key)),async rows=>{
+   if(rows.some(([key])=>takes.has(key)))throw Error('Save or discard pending takes in this range first.')
+   await commit(rows.map(([key,value])=>[key,{value,model:'supplied',reviewed:false,updated:new Date().toISOString()}]))
+  },()=>show(index),()=>current.clip)
   jobs=list
   $("find").value=""
   $("filter").selectedIndex=0
@@ -56,14 +79,26 @@ function render(reset=true){
  show(reset?0:index)
 }
 async function show(i){
+ deck?.stop()
  index=i
  const task=current=jobs[i]
- recorded=null
+ recorded=takes.get(task.key)?.blob||null
  $("microphone").hidden=$("bhaasa").hidden=!audio
  $("json").hidden=audio
  $("json").value=""
  $("spoken").textContent=task.clip?.spoken||""
- $("recState").textContent="or attach WAV"
+ $('first').disabled=i===0
+ $('last').disabled=i===jobs.length-1
+ if(audio){
+  const c=task.clip,entry=data.plans[lang+'-'+section].entries[c.order-1]
+  $('voice').textContent='#'+c.order+' · '+(c.voice.startsWith('en')?'English':$('lang').selectedOptions[0].text)+' · '+c.gender
+  $('meaning').textContent=[entry.text,entry.roman,entry.english].filter(t=>t&&t!==c.spoken).join('  ·  ')
+  $('spoken').lang=c.language
+  $('advance').disabled=true
+  $('discard').disabled=true
+ }
+ $('seek').max=jobs.length-1
+ $('seek').value=i
  $('job').value=i
  $('pos').textContent=(i+1)+' / '+jobs.length
  $('prev').disabled=i===0
@@ -81,7 +116,7 @@ async function show(i){
  $('file').value=''
  clearPlayer()
  $('response').value=''
- $('save').disabled=$('review').disabled=true
+ $('advance').disabled=$('save').disabled=$('review').disabled=true
  const done=jobs.filter(j=>saved.has(prefix+j.key)).length
  $('count').textContent=done+' OF '+jobs.length+(audio?' CLIPS':' TASKS')+' SAVED'
  $('progress').max=jobs.length
@@ -96,24 +131,70 @@ async function show(i){
  $('status').textContent=record?.reviewed?'Reviewed':record?'Saved':'Pending'
  $('save').disabled=false
  $('review').disabled=!record||record.reviewed
- if(record&&audio)play(record.value)
+ if(audio){
+  takeState()
+  if(recorded||record){
+   play(recorded||record.value)
+   if($('auto').checked&&!controller)$('player').play().catch(()=>{})
+  }
+ }
  if(record&&!audio)$('response').value=mode==='practice'?JSON.stringify(record.value,null,2):record.value
 }
 function clearPlayer(){
  const player=$('player')
  if(player.src)URL.revokeObjectURL(player.src)
+ player.pause()
  player.removeAttribute('src')
+ player.load()
  player.hidden=true
 }
 function play(blob){
  clearPlayer()
  $('player').src=URL.createObjectURL(blob)
+ $('player').playbackRate=+$('speed').value
  $('player').hidden=false
 }
-$('file').onchange=()=>{
- $('review').disabled=true
- if($('file').files.length)play($('file').files[0])
+function takeState(){
+ $('save').disabled=$('advance').disabled=$('discard').disabled=!recorded
+ $('review').disabled=!!recorded||!record||record.reviewed
+ $('recState').textContent=recorded?'Unsaved take':record?'Saved on device':'Ready to record'
+ $('advance').textContent=index===jobs.length-1?'Save & finish':'Save & next →'
+ $('pendingTakes').hidden=!takes.size
+ $('pendingTakes').textContent='Unsaved takes ('+takes.size+')'
+ $('status').textContent=recorded?'Unsaved':state(current)
 }
+$('pendingTakes').onclick=()=>{
+ const key=takes.keys().next().value
+ if(!key)return
+ const id=Object.keys(data.plans).find(id=>key.startsWith(data.plans[id].key+'/'))
+ ;[lang,section]=id.split('-')
+ $('lang').value=lang
+ mode='audio'
+ audio=true
+ render()
+ show(jobs.findIndex(t=>t.key===key))
+}
+function take(blob,model){
+ recorded=blob
+ takes.set(current.key,{blob,model})
+ play(blob)
+ takeState()
+}
+$('upload').onclick=()=>$('file').click()
+$('file').onchange=async()=>{
+ const task=current,file=$('file').files[0]
+ $('file').value=''
+ if(!file)return
+ const blob=await checkWav(file)
+ if(task===current&&(!recorded||confirm('Replace the unsaved take for this clip?')))take(blob,'manual')
+}
+$('discard').onclick=()=>{takes.delete(current.key);show(index)}
+$('seek').oninput=()=>show(+$('seek').value)
+$('first').onclick=()=>show(0)
+$('last').onclick=()=>show(jobs.length-1)
+$('voices').onchange=filter
+$('speed').onchange=()=>$('player').playbackRate=+$('speed').value
+$('player').onplay=()=>deck?.stop()
 $('response').oninput=()=>{$('review').disabled=true}
 function state(task){
  const key=prefix+task.key
@@ -121,10 +202,20 @@ function state(task){
 }
 function filter(){
  const term=$('find').value.trim().toLowerCase()
- const list=collection.filter(t=>(!$('filter').selectedIndex||state(t)===$('filter').value)&&
+ const list=collection.filter(t=>(!audio||matches(t.clip,$("voices").value))&&(!$('filter').selectedIndex||state(t)===$('filter').value)&&
   (t.key+' '+JSON.stringify(t.clip||t.batch||t.item||t.label)).toLowerCase().includes(term))
  for(const id of ['one','run','bundle','bhaasa'])$(id).disabled=!list.length
- if(!list.length){notify('No matches. Change the filter.');return}
+ for(const id of ['deck','saving','job','pending','tools','instructions','response','json','source','identifier','responseTitle','status'])$(id).inert=!list.length
+ $('empty').hidden=!!list.length
+ $('deck').hidden=!list.length
+ if(!list.length){
+  clearPlayer()
+  deck?.stop()
+  $('job').replaceChildren()
+  $('count').textContent='NO MATCHES'
+  $('progress').value=0
+  return
+ }
  jobs=list
  $('job').replaceChildren(...jobs.map((t,i)=>new Option(t.label,i)))
  show(0)
@@ -148,16 +239,18 @@ async function commit(rows,addOnly=false){
   reviewed[row?.reviewed?'add':'delete'](prefix+name)
  }
 }
-async function save(mark){
+async function save(mark,advance=false){
  const task=current
  const value=mark?record.value:audio?await checkWav(recorded||$('file').files[0]):parse(task,$('response').value)
  if(task!==current)return
  await keep()
- const row={value,reviewed:mark,updated:new Date().toISOString(),model:mark?record.model:recorded?'microphone':'manual'}
+ const row={value,reviewed:mark,updated:new Date().toISOString(),model:mark?record.model:takes.get(task.key)?.model||'manual'}
  await commit([[task.key,row]])
- if(task===current)await show(index)
+ if(takes.get(task.key)?.blob===value)takes.delete(task.key)
+ if(task===current)await show(advance?Math.min(index+1,jobs.length-1):index)
  notify(mark?'Marked reviewed':'Saved locally')
 }
+$('advance').onclick=()=>save(false,true)
 $('save').onclick=()=>save(false)
 $('review').onclick=()=>save(true)
 $('remove').onclick=async()=>{
@@ -199,23 +292,30 @@ function lock(on){
   if(el.tagName==='HEADER')el.inert=on
   else for(const child of el.children)if(child.id!=='settings')child.inert=on
  }
- for(const el of document.querySelectorAll('#settings input,#settings button'))el.disabled=on
+ for(const el of document.querySelectorAll('#settings input,#settings select,#settings button'))el.disabled=on
  $('stop').disabled=!on
 }
 $('record').onclick=async()=>{
- if(recording){recording.stop();return}
+ if(recording){if(recording.state!=='inactive')recording.stop();return}
+ if(recorded&&!confirm('Replace the unsaved take for this clip?'))return
  const task=current
+ deck?.stop()
+ $('player').pause()
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('Use HTTPS or localhost for recording, or load a WAV.')
  const stream=await navigator.mediaDevices.getUserMedia({audio:true})
  const close=()=>stream.getTracks().forEach(t=>t.stop())
  if(task!==current||recording||controller){close();return}
+ deck?.stop()
  const chunks=[]
- let timer
+ let timer,clock
  const finish=()=>{
+  clearInterval(clock)
   clearTimeout(timer)
   close()
   recording=null
   $('record').textContent='● Record'
-  $('recState').textContent='Listen, then save'
+  $('player').inert=false
+  takeState()
   document.querySelectorAll('[data-rec]').forEach(el=>{el.inert=false;delete el.dataset.rec})
  }
  try{
@@ -224,18 +324,24 @@ $('record').onclick=async()=>{
   recording.onstop=async()=>{
    close()
    try{
-    recorded=await toWav(new Blob(chunks,{type:chunks[0].type}))
+    if(!chunks.length)throw Error('No audio captured. Try again.')
+    take(await toWav(new Blob(chunks,{type:chunks[0].type})),'microphone')
     $('file').value=''
     $('review').disabled=true
-    play(recorded)
+
    }finally{finish()}
   }
+  $('player').pause()
+  $('player').inert=true
   recording.start()
   for(const el of document.querySelectorAll('button,input,select')){
    if(el.id!=='record'){el.inert=true;el.dataset.rec='1'}
   }
   $('record').textContent='■ Stop'
-  $('recState').textContent='Recording · 2 minute maximum'
+  const start=Date.now()
+  const tick=()=>$('recState').textContent='Recording · '+Math.floor((Date.now()-start)/1000)+' / 120 s'
+  tick()
+  clock=setInterval(tick,250)
   timer=setTimeout(()=>recording?.stop(),120000)
  }catch(e){finish();throw e}
 }
@@ -298,6 +404,29 @@ $('archive').onchange=async()=>{
  if(!file)return
  const zip=await unpackZip(file)
  const read=name=>JSON.parse(new TextDecoder().decode(zip.get(name)))
+ if(zip.has('manifest.json')&&!zip.has('work.json')){
+  const {format,clips}=read('manifest.json')
+  if(format!=='bhaasa-audio-v1'||!Array.isArray(clips))throw Error('Invalid Bhaasa archive.')
+  const targets=new Map(),rows=new Map()
+  const identity=c=>JSON.stringify([c.itemId,c.language,c.text,c.section,c.scope,c.gender])
+  for(const [id,plan] of Object.entries(data.plans)){
+   for(const clip of plan.clips){
+    const key=plan.key+'/'+clip.file
+    targets.set(identity(clipMetadata(data,id.split('-')[0],all.get(key),{})),key)
+   }
+  }
+  for(const c of clips){
+   const key=targets.get(identity(c))
+   if(!key||saved.has(prefix+key)||takes.has(key)||rows.has(key))continue
+   const bytes=zip.get(c.path)
+   if(!bytes||bytes.length>20*1024*1024)throw Error('Missing or oversized recording.')
+   const value=await checkWav(await toWav(new Blob([bytes])))
+   rows.set(key,{value,reviewed:false,updated:new Date().toISOString(),model:'supplied'})
+  }
+  if(rows.size)await commit([...rows],true)
+  render()
+  return notify(rows.size+' clips imported · '+(clips.length-rows.size)+' existing, duplicate or unmatched clips skipped')
+ }
  if(!zip.has('work.json'))throw Error('Select a studio work ZIP.')
  const manifest=read('work.json')
  if(manifest.revision!==data.revision||manifest.source!=='en'||!Array.isArray(manifest.files))throw Error('Different course revision or invalid backup')
@@ -337,11 +466,12 @@ async function generate(single){
  if(url.username||url.password||url.search||url.hash||!(url.protocol==='https:'||url.protocol==='http:'&&['localhost','127.0.0.1'].includes(url.hostname)))throw Error('Use HTTPS or a local gateway.')
  const token=$('token').value.trim()
  if(!token||!$('rpm').value||!$('limit').value||!$('rpm').checkValidity()||!$('limit').checkValidity())throw Error('Check token, rate and run limit.')
- const list=(single?[current]:jobs).filter(t=>state(t)==='Pending').slice(0,Number($('limit').value))
+ const range=audio?jobs.filter(t=>t.clip.order>=+$('from').value&&t.clip.order<=+$('to').value):jobs
+ const list=(single?[current]:range).filter(t=>state(t)==='Pending'&&!takes.has(t.key)).slice(0,Number($('limit').value))
  if(!list.length)return notify('No pending tasks selected. Saved work is protected.')
  if(($('response').value&&!record)||recorded||$('file').files.length)return notify('Save or clear unsaved input first.')
  await keep()
- const interval=60000/Number($('rpm').value)
+ const interval=Math.max(60000/Number($('rpm').value),1000*Number($('wait').value))
  controller=new AbortController()
  const {signal}=controller
  lock(true)

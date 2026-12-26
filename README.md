@@ -4,13 +4,24 @@ An installable web app for preparing English → Malayalam and English → Frenc
 
 Serve the checked-in build with `python3 -m http.server 8080 --directory docs`. For GitHub Pages, select main and /docs in LanguageLearningData. All URLs are relative to the app. Review redistribution rights before public deployment. The source project's [provenance notes](https://github.com/bhaashik/LanguageLearning/blob/1fadf4f5384a69368f0a1a5593bf7a885808aa8c/docs/CONTENT.md) describe the two Malayalam guides and uncertainty around rights. No PDFs are included.
 
+## Recording studio
+
+Choose a collection and a voice, then use **Record**, **Stop**, the playback bar and **Save & next**. The arrows move between clips. Drag the position slider to jump through a list. **Unsaved takes** returns to recordings held in this tab. Save before closing or reloading. **Mark reviewed** applies to the saved take.
+
+- **Playlist & voice settings** plays an entry or range using the voice filter. Search and status filters apply to the task list, while playback uses the numbered range. Save speed, repeats, timing, source and device voice preferences per collection. Device speech depends on installed voices and cannot be exported. Test recordings are unreviewed eSpeak NG examples from the pinned learner build. They stay separate from your work.
+- **Load WAV** previews a single file. For multiple files choose a single voice and a range, then select files in playlist settings. For one long file use **Split a continuous recording**. Verify assignments before replacing any saved clips. Switching collections or modes clears unsaved split edits.
+- **Import ZIP** accepts Studio work and Bhaasa audio archives. Matching clips fill empty slots. When several profiles match a slot, only the first is imported. **Downloads & exports** includes the recording plan and learner-compatible audio ZIP. Export work separately to preserve prompts and reviews.
+- **Model connection & generation queue** is below the editor. Run pending uses the filtered list and audio range. Review the request limits before starting. Local recording needs no key.
+
+Run `python3 tests/browser.py` with the server above running, Python Playwright and system Chromium. The test uses isolated browser profiles and a simulated microphone.
+
 ## Production workflow
 
 1. Select a language and collection. Collections count batches or clips. Use Next pending to resume.
 2. For practice, copy a prompt into a Gemini text chat in AI Studio. Paste the resulting array back and validate. The studio checks IDs, order, exact targets, required text, and four distinct options. All 182 prompts are also in docs/practice.zip.
 3. For speech, download the selected recording plan. Use AI Studio speech generation with the indicated language and voice gender. Copy the exact upstream prompt and attach the resulting WAV. Listen before marking reviewed. A decoded file can still be silent or mispronounced.
-4. Have a proficient speaker check glosses, ambiguity, script, sounds, and distractors. Saving again replaces that task and clears its review flag. Save before switching tasks. Unsaved edits are discarded.
-5. Export work regularly. IndexedDB is local to this browser and origin. The ZIP contains all saved drafts and reviews for this revision. Keep work.json with the files for revision, timestamps, and review status. Extract into a separate version-controlled data folder after review. WAV paths follow the recording plans. JSON under language/collection/batch.json is a new practice format. Bhaasa would need an adapter to consume it. This archive is not a Bhaasa learner backup. Import work restores a Studio ZIP from the same revision, preserving existing records. There is no cloud sync. Use filtered exports for large collections. The ZIP reader supports up to 120 MB and 2,000 entries.
+4. Have a proficient speaker check glosses, ambiguity, script, sounds, and distractors. Saving again replaces that task and clears its review flag. Save before switching tasks. Unsaved text edits are discarded.
+5. Export work regularly. IndexedDB is local to this browser and origin. The ZIP contains all saved drafts and reviews for this revision. Keep work.json with the files for revision, timestamps, and review status. Extract into a separate version-controlled data folder after review. WAV paths follow the recording plans. JSON under language/collection/batch.json is a new practice format. Bhaasa would need an adapter to consume it. This archive is not a Bhaasa learner backup. Import ZIP restores a Studio ZIP from the same revision, preserving existing records. There is no cloud sync. Use filtered exports for large collections. The ZIP reader supports up to 120 MB and 2,000 entries.
 
 ## Developer tasks
 

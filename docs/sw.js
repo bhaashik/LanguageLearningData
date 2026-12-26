@@ -1,9 +1,9 @@
-const cache='language-learning-data-2'
-const assets=['./','index.html','style.css','app.js','tasks.js','media.js','zip.js','data.json','app.webmanifest','192.png','512.png','tracing-guides.json','practice.zip']
+const cache='language-learning-data-3'
+const assets=['./','index.html','style.css','app.js','studio.js','split.js','playlist.js','tasks.js','media.js','zip.js','data.json','app.webmanifest','192.png','512.png','tracing-guides.json','practice.zip']
 self.oninstall=e=>e.waitUntil((async()=>{
  const storage=await caches.open(cache)
  await storage.addAll(assets)
  const data=await (await storage.match('data.json')).json()
- await storage.addAll(Object.values(data.plans).map(p=>p.key+'.zip'))
+ await storage.addAll(Object.values(data.plans).flatMap(p=>[p.key+'.zip','test-audio/'+p.key+'.zip']))
 })())
 self.onfetch=e=>e.request.method==="GET"&&e.request.url.startsWith(self.registration.scope)&&e.respondWith(caches.open(cache).then(async storage=>await storage.match(e.request)||fetch(e.request)))

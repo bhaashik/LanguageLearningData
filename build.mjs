@@ -44,3 +44,4 @@ for(const key in data.plans){
  for(const task of tasks(data,lang,section,false))prompts[task.key+'.txt']=task.prompt
 }
 await writeFile('docs/practice.zip',new Uint8Array(await planZip(prompts).arrayBuffer()))
+await cp(root+'/data/test-audio','docs/test-audio',{recursive:true})

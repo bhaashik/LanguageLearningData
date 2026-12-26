@@ -1,27 +1,51 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bhaasa · Data Studio</title><link rel="manifest" href="app.webmanifest"><link rel="icon" href="192.png"><link rel="stylesheet" href="style.css">
-<header><nav><img width="36" src="192.png" alt=""><strong>Bhaasa</strong> Data Studio<span></span><a href="data.json" download>Source data ↓</a><button id="import">Import work</button><input hidden type="file" id="archive" accept=".zip"><button id="export">Export work ↓</button></nav></header>
+<header><nav><img width="36" src="192.png" alt=""><strong>Bhaasa</strong> Data Studio<span></span><a href="data.json" download>Source data ↓</a><button id="pendingTakes" hidden></button><button id="import">Import ZIP</button><input hidden type="file" id="archive" accept=".zip"><button id="export">Export work ↓</button></nav></header>
 <main>
-<section class="hero"><small>LANGUAGE LEARNING DATA</small><h1>Generation studio</h1>
+<section class="hero"><small>LANGUAGE LEARNING DATA</small><h1 id="heroTitle">Recording studio</h1>
 <div class="row">English &nbsp; ⟶ <select id="lang" aria-label="Target language"><option value="ml">Malayalam</option><option value="fr">French</option></select></div>
 <svg viewBox="0 0 340 180" aria-hidden="true"><circle cx="195" cy="110" r="105" fill="#c5dfc7"/><g transform="rotate(-13 145 96)"><rect x="76" y="28" width="110" height="145" rx="13" fill="#24574d"/><text x="131" y="115" fill="#efffc0">മ</text></g><g transform="rotate(12 223 95)"><rect x="166" y="20" width="110" height="145" rx="13" fill="#eefba5"/><text x="221" y="112" fill="#24574d">é</text></g><path fill="#ec9267" d="M55 15Q55 43 83 43Q55 43 55 71Q55 43 27 43Q55 43 55 15"/></svg></section>
-<div class="row tabs"><button id="practice">Practice data</button><button id="speech">TTS audio</button><button id="asr">ASR</button><button id="ocr">Images</button><button id="mt">Translation</button><span></span><a href="tracing-guides.json" download>Tracing guides ↓</a></div>
-<details id="settings"><summary>Model connection &amp; generation queue</summary>
+<div class="row tabs"><button id="speech">Record &amp; TTS</button><button id="practice">Practice data</button><button id="asr">ASR</button><button id="ocr">Images</button><button id="mt">Translation</button><span></span><a href="tracing-guides.json" download>Tracing guides ↓</a></div>
+<div class="grid"><aside><h3>Collections</h3><div id="groups"></div><hr><small id="count"></small><progress id="progress"></progress><details><summary>Downloads &amp; exports</summary><p><a id="plan" download>Recording plan ↓</a></p><p><a href="practice.zip" download>All practice prompts ↓</a></p><button id="manifest">Task manifest ↓</button><p></p><button id="bundle">Export collection ↓</button><p><button id="bhaasa">Bhaasa audio ZIP ↓</button></p></details></aside>
+<article><div class="row"><h2 id="title"></h2><span></span><b id="status" role="status"></b></div>
+<div class="row search"><input id="find" type="search" placeholder="Find text, ID or translation" aria-label="Search collection"><select id="voices" aria-label="Voice filter"></select><select id="filter" aria-label="Filter tasks"><option>All tasks</option><option>Pending</option><option>Saved</option><option>Reviewed</option></select></div>
+<div class="row"><select id="job" aria-label="Task"></select><button id="pending">Next pending</button></div>
+<p id="empty" hidden>No matches. Change the search or voice filter.</p><div id="deck">
+<div id="microphone" hidden>
+<div class="row"><small id="voice"></small><span></span><small id="recState" role="status"></small></div>
+<p id="spoken"></p><div id="meaning"></div>
+<audio controls id="player" hidden></audio>
+</div>
+<div class="row transport"><button id="first" aria-label="First">|‹</button><button id="prev" aria-label="Previous">←</button><button id="record">● Record</button><button id="next" aria-label="Next">→</button><button id="last" aria-label="Last">›|</button></div>
+<div id="pos"></div><input id="seek" type="range" min="0" aria-label="Jump to clip">
+<div id="actions" class="row"><button id="upload">Load WAV</button><input hidden type="file" id="file" accept=".wav"><button id="discard">Discard take</button><button id="advance">Save &amp; next →</button></div>
+</div>
+<div id="audioSave"></div><div id="tools" hidden>
+<details><summary>Playlist &amp; voice settings</summary>
+<div class="fields">
+<label>Audio source<select id="origin"><option value="saved">Saved clips</option><option value="manual">Supplied only</option><option value="device">Device speech</option><option value="demo">Test recordings</option></select></label>
+<label>Speed<select id="speed"><option>0.75</option><option selected>1</option><option>1.25</option></select></label>
+<label>Repeats<select id="repeat"><option>1</option><option>2</option><option>3</option></select></label>
+<label>First entry<input type="number" min="1" id="from"></label><label>Last entry<input type="number" min="1" id="to"></label>
+<label>Voice gap (s)<input type="number" min="0" max="10" step=".1" id="vg" value=".7"></label>
+<label>Language gap (s)<input type="number" min="0" max="10" step=".1" id="lg" value="1"></label>
+<label>Entry gap (s)<input type="number" min="0" max="20" step=".1" id="eg" value="2"></label>
+</div>
+<div class="fields" id="devices" hidden></div><button id="prefs">Save playback settings</button> <label><input type="checkbox" id="auto"> Play saved clip on navigation</label>
+<p>Uses the voice filter above. Missing clips are skipped. Device speech uses available system voices. Test recordings use unreviewed eSpeak NG pronunciation. The Gemini queue below uses Charon and Kore.</p>
+<div class="row"><button id="single">Play entry</button><button id="range">▶ Play range</button><button id="hold">Pause / resume</button><button id="halt">■ Stop</button><button id="oneMix">Export entry WAV</button><button id="mix">Export range WAV</button></div><p id="now" role="status"></p>
+<label>Import one audio file per entry for a single voice, sorted by filename within the range<input id="batch" type="file" multiple accept="audio/*"></label>
+</details><div id="continuous"></div></div>
+<p id="identifier"></p><section id="source" hidden><label id="sourceLabel"></label><input id="attachment" type="file"><img id="picture" hidden alt="Source image"><audio id="sample" controls hidden></audio><button id="attach">Save input</button></section><details id="instructions"><summary>Gemini prompt &amp; generation instructions</summary><textarea id="prompt" aria-label="Prompt"></textarea>
+<div class="row"><button class="primary" id="copy">Copy prompt</button><button id="keep">Save prompt</button><button id="reset">Original</button><a target="_blank" rel="noopener" href="https://aistudio.google.com/">Open AI Studio ↗</a></div>
+</details><h3 id="responseTitle">Review response</h3>
+<input type="file" id="json" accept=".json,.txt"><textarea id="response" placeholder="Paste the JSON array from Gemini here" aria-label="Gemini response"></textarea>
+<div id="textSave"><div class="row" id="saving"><button class="primary" id="save">Validate &amp; save</button><button id="review">Mark reviewed</button><button id="individual">Export task ↓</button><button id="remove">Clear saved</button></div>
+</div></article></div><details id="settings"><summary>Model connection &amp; generation queue</summary>
 <p>Use a trusted temporary gateway. Requests send the prompt and any selected image, audio or voice setting. Keep this tab open while generating.</p>
-<div class="row"><label>Gateway URL<input id="url" type="url" placeholder="https://…"></label><label>Session token<input id="token" type="password" autocomplete="off"></label><label>Requests/min<input id="rpm" type="number" min="1" max="60" value="2"></label><label>Run limit<input id="limit" type="number" min="1" max="500" value="5"></label></div>
+<div class="row"><label>Gateway URL<input id="url" type="url" placeholder="https://…"></label><label>Session token<input id="token" type="password" autocomplete="off"></label><label>Minimum wait (seconds)<select id="wait"><option value="0">RPM only</option><option>5</option><option>12</option><option selected>22</option><option>65</option></select></label><label>Requests/min<input id="rpm" type="number" min="1" max="60" value="2"></label><label>Run limit<input id="limit" type="number" min="1" max="500" value="5"></label></div>
 <div class="row"><button id="one">Generate selected</button><button id="run" class="primary">Run pending</button><button id="stop" disabled>Pause</button><a href="https://github.com/bhaashik/LanguageLearningData#local-gateway" target="_blank" rel="noopener">Setup guide ↗</a></div></details>
 <div id="queue" role="status"></div>
-<div class="grid"><aside><h3>Collections</h3><div id="groups"></div><hr><small id="count"></small><progress id="progress"></progress><a id="plan" download>Recording plan ↓</a><p><a href="practice.zip" download>All practice prompts ↓</a></p><button id="manifest">Task manifest ↓</button><p></p><button id="bundle">Export collection ↓</button><p><button id="bhaasa">Bhaasa audio ZIP ↓</button></p></aside>
-<article><div class="row"><h2 id="title"></h2><span></span><button id="prev" aria-label="Previous">←</button><b id="pos"></b><button id="next" aria-label="Next">→</button></div>
-<div class="row search"><input id="find" type="search" placeholder="Find text, ID or translation" aria-label="Search collection"><select id="filter" aria-label="Filter tasks"><option>All tasks</option><option>Pending</option><option>Saved</option><option>Reviewed</option></select></div>
-<div class="row"><select id="job" aria-label="Task"></select><button id="pending">Next pending</button></div>
-<p id="identifier"></p><section id="source" hidden><label id="sourceLabel"></label><input id="attachment" type="file"><img id="picture" hidden alt="Source image"><audio id="sample" controls hidden></audio><button id="attach">Save input</button></section><h3>1 &nbsp; Gemini prompt</h3><textarea id="prompt" aria-label="Prompt"></textarea>
-<div class="row"><button class="primary" id="copy">Copy prompt</button><button id="keep">Save prompt</button><button id="reset">Original</button><a target="_blank" rel="noopener" href="https://aistudio.google.com/">Open AI Studio ↗</a></div>
-<h3>2 &nbsp; Review response</h3>
-<input type="file" id="json" accept=".json,.txt"><textarea id="response" placeholder="Paste the JSON array from Gemini here" aria-label="Gemini response"></textarea>
-<div id="microphone" hidden><button id="record">● Record</button> <small id="recState">or attach WAV</small><p id="spoken"></p></div>
-<input type="file" id="file" accept=".wav"><audio controls id="player"></audio>
-<div class="row"><button class="primary" id="save">Validate &amp; save</button><button id="review">Mark reviewed</button><button id="individual">Export task ↓</button><button id="remove">Clear saved</button><b id="status"></b></div>
-</article></div><footer>Saved on this device · Export regularly to keep a backup. &nbsp; <a href="https://github.com/bhaashik/LanguageLearning">Bhaasa source ↗</a></footer></main>
+<footer>Saved on this device · Export regularly to keep a backup. &nbsp; <a href="https://github.com/bhaashik/LanguageLearning">Bhaasa source ↗</a></footer></main>
 <div id="notice" role="status"></div><script type="module" src="app.js"></script></html>
