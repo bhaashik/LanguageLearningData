@@ -1,5 +1,9 @@
 # Changelog
 
+## Pages deployment
+
+- Publish only the built studio from docs with pinned GitHub Actions. Keep the Jekyll template manual to avoid competing deployments.
+
 ## Recording studio
 
 - Made recording the default view. Added clip navigation, unsaved take recovery within the tab, review and save-and-advance controls.
