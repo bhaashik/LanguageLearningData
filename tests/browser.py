@@ -12,6 +12,7 @@ with sync_playwright() as p:
  assert response.ok and t.url==url, (response.status,t.url)
 
  t.click('#record')
+ t.wait_for_selector('#stopRecording')
  t.wait_for_timeout(700)
  t.click('#record')
  t.wait_for_selector('#advance:enabled')

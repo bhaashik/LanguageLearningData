@@ -1,5 +1,12 @@
 # Changelog
 
+## Studio workspace · UI-1 through UI-3
+
+- Recover unfinished takes and task edits locally across navigation and reload. Preserve the existing database, approvals and ZIP formats. Refresh filtered lists after saves and offer a reset when search returns no matches.
+- Bring recording and saving into the first screen on phones, restore collection and file access at narrow widths, and improve keyboard focus, labels and task position feedback.
+- Add settings shortcuts, optional automatic advance, text size and contrast preferences, storage information and persistent recording, playback and generation controls.
+- Exercise desktop, tablet and two phone sizes on the deployed Pages site, including playback, draft recovery and review protection.
+
 ## Firebase AI Logic for all Studio tasks
 
 - Extended direct Firebase generation to practice cards, WAV transcription, PNG and JPEG text recognition, and translation. All modes share the existing App Check settings. Speech retains its own model.

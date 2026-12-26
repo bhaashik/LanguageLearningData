@@ -35,7 +35,7 @@ export function setupStudio(group,control,saveClips,exportFile){
   const editor=$('editor'),voice=$('track'),rows=$('segments'),history=[];
   let pcm,parts=[],preview,alive=true;
   const rate=24000,duration=()=>pcm.length/rate;
-  const stop=()=>{if(preview){preview.pause();URL.revokeObjectURL(preview.src);preview=null;}};
+  const stop=()=>{$('previewBar').hidden=true;if(preview){preview.pause();URL.revokeObjectURL(preview.src);preview=null;}};
   const target=i=>group.pairs[i]?.[Math.floor(voice.selectedIndex/2)];
   const clip=p=>numberWav([{samples:(p.samples||pcm).subarray(Math.round(p.start*rate),Math.round(p.end*rate)),pauseAfter:0}],rate);
   const remember=()=>{history.push(parts.map(p=>({...p})));if(history.length>50)history.shift();};
@@ -79,7 +79,9 @@ export function setupStudio(group,control,saveClips,exportFile){
           if(!(p.start>=0&&p.end>p.start&&p.end<=(p.samples?p.samples.length/rate:duration())))return say('Check start and end.');
           control.pause();
           preview=new Audio(URL.createObjectURL(clip(p)));
-          try{await preview.play();}catch{if(alive&&preview)say('Cannot preview this clip.');}
+          preview.onended=stop;
+          $('previewBar').hidden=false;
+          try{await preview.play();}catch{if(alive&&preview){stop();say('Cannot preview this clip.');}}
           return;
         }
         remember();
@@ -105,7 +107,7 @@ export function setupStudio(group,control,saveClips,exportFile){
   }
   voice.onchange=()=>{if(pcm)render();};
   $('undo').onclick=()=>{parts=history.pop();render();};
-  $('stop-preview').onclick=stop;
+  $('endPreview').onclick=$('stop-preview').onclick=stop;
   $('track-file').onchange=()=>{stop();pcm=null;parts=[];history.length=0;$('review-track').hidden=true;say('');};
   $('extra').onchange=async e=>{
     const file=e.target.files[0];

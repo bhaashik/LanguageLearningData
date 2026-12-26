@@ -32,12 +32,92 @@ function notify(msg){
 window.onunhandledrejection=e=>notify(e.reason.message)
 let deck
 const takes=new Map()
+const edits=new Map()
+const editPrefix='editor/'
+const takePrefix='takes/'
+let loading=false,revision=0,pendingWrites=0
+// Separate recovery records from committed outputs and portable backups.
+for(const key of saved){
+ const name=key.slice(prefix.length)
+ if(!key.startsWith(prefix))continue
+ if(name.startsWith(editPrefix))edits.set(name.slice(editPrefix.length),await request(store().get(key)))
+ if(name.startsWith(takePrefix))takes.set(name.slice(takePrefix.length),await request(store().get(key)))
+}
+function recovery(name,value){
+ pendingWrites++
+ return commit([[name,value]]).catch(e=>{
+  notify('Could not store draft. Keep this tab open. '+e.message)
+ }).finally(()=>pendingWrites--)
+}
+function draftStatus(){
+ const edited=edits.has(current.key)
+ $('draftBar').hidden=!edited
+ $('draftLabel').textContent=edited?'Local draft · not in exports':''
+ $('status').textContent=state(current)
+ $('pendingTakes').hidden=!takes.size
+ $('pendingTakes').textContent='Unsaved takes ('+takes.size+')'
+}
+function edit(){
+ if(loading||!current)return
+ const row={prompt:$('prompt').value,response:$('response').value,input}
+ edits.set(current.key,row)
+ recovery(editPrefix+current.key,row)
+ $('review').disabled=true
+ draftStatus()
+}
+function clearEdit(task){
+ edits.delete(task.key)
+ return recovery(editPrefix+task.key,null)
+}
+$('revert').onclick=async()=>{
+ const task=current
+ if(!confirm('Discard prompt, input and response edits for this task?'))return
+ await clearEdit(task)
+ if(current===task)show(index)
+}
+$('prompt').oninput=edit
+$('collection').onchange=()=>{section=$('collection').value;render()}
+$('clearFilter').onclick=()=>{
+ $('find').value=''
+ $('filter').selectedIndex=0
+ $('voices').selectedIndex=0
+ filter()
+ $('find').focus()
+}
+function reveal(el){
+ if(el.tagName==='DETAILS')el.open=true
+ const target=el.querySelector('summary')||el
+ target.focus({preventScroll:true})
+ el.scrollIntoView({block:'start'})
+}
+$('openSettings').onclick=()=>reveal($('settings'))
+$('backEditor').onclick=()=>reveal($('job'))
+$('goFiles').onclick=()=>reveal($('files'))
+$('goPlayback').onclick=()=>reveal($('playlistOptions'))
+$('inspectQueue').onclick=$('goQueue').onclick=()=>reveal($('activity'))
+for(const [button,action] of [['quickPause','suspend'],['quickStop','cancel'],['pauseTask','stop']]){
+ $(button).onclick=()=>$(action).click()
+}
+for(const id of ['large','contrast','autoAdvance']){
+ const key='studio.ui.'+id
+ const apply=()=>document.body.classList.toggle(id,$(id).checked)
+ try{$(id).checked=localStorage.getItem(key)==='true'}catch{}
+ apply()
+ $(id).onchange=()=>{apply();localStorage.setItem(key,$(id).checked)}
+}
+$('preferences').ontoggle=async()=>{
+ if(!$('preferences').open||!navigator.storage?.estimate)return
+ const {usage,quota}=await navigator.storage.estimate()
+ $('storage').textContent='Browser storage for this site · '+Math.ceil(usage/1048576)+' MB used of '+Math.floor(quota/1048576)+' MB. Export your saved work regularly.'
+}
 window.onbeforeunload=e=>{
- if(takes.size||recording){e.preventDefault();e.returnValue=true}
+ if(pendingWrites||recording||takes.size){e.preventDefault();e.returnValue=true}
 }
 function render(reset=true){
  for(const id of ['deck','saving','job','pending','tools','instructions','response','json','source','identifier','responseTitle','status'])$(id).inert=false
  $('empty').hidden=true
+ $('editorBody').hidden=$('status').hidden=false
+ $('goPlayback').hidden=!audio
  $('deck').hidden=false
  deck?.cleanup()
  deck=null
@@ -51,7 +131,9 @@ function render(reset=true){
 
  for(const id of ['one','run','bundle','bhaasa'])$(id).disabled=false
  const groups=$('groups')
+ const restoreFocus=groups.contains(document.activeElement)
  groups.replaceChildren()
+ $('collection').replaceChildren()
  for(const [id,name] of Object.entries(data.sections)){
   const plan=data.plans[lang+'-'+id]
   if(!plan)continue
@@ -62,14 +144,16 @@ function render(reset=true){
   count.textContent=list.length
   button.append(count)
   button.onclick=()=>{section=id;render()}
+  button.setAttribute('aria-pressed',String(section===id))
   groups.append(button)
+  $('collection').add(new Option(name,id,false,section===id))
   if(section!==id)continue
   button.className='active'
   collection=list
   if(audio)deck=playlist(plan,key=>request(store().get(prefix+key)),async rows=>{
    if(rows.some(([key])=>takes.has(key)))throw Error('Save or discard pending takes in this range first.')
    await commit(rows.map(([key,value])=>[key,{value,model:'supplied',reviewed:false,updated:new Date().toISOString()}]))
-  },()=>show(index),()=>current.clip)
+  },()=>refreshView(),()=>current.clip)
   jobs=list
   $("find").value=""
   $("filter").selectedIndex=0
@@ -78,9 +162,15 @@ function render(reset=true){
   $('job').replaceChildren(...jobs.map((j,i)=>new Option(j.label,i)))
  }
  for(const id of modes)$(id==='audio'?'speech':id).className=id===mode?'active':''
+ for(const tab of document.querySelectorAll('.tabs button'))tab.setAttribute('aria-pressed',String(tab.classList.contains('active')))
+ if(restoreFocus)groups.querySelector('.active')?.focus()
  show(reset?0:index)
 }
 async function show(i){
+ if(!jobs[i])return
+ const ticket=++revision
+ loading=true
+ $('prompt').readOnly=$('response').readOnly=true
  deck?.stop()
  index=i
  const task=current=jobs[i]
@@ -100,8 +190,9 @@ async function show(i){
   $('advance').disabled=true
   $('discard').disabled=true
  }
- $('seek').max=jobs.length-1
- $('seek').value=i
+ $('seek').max=jobs.length
+ $('seek').value=i+1
+ $('seek').setAttribute('aria-valuetext',(i+1)+' of '+jobs.length)
  $('job').value=i
  $('pos').textContent=(i+1)+' / '+jobs.length
  $('prev').disabled=i===0
@@ -116,7 +207,7 @@ async function show(i){
  $('prompt').scrollTop=0
  $('taskSetup').hidden=audio
  $('response').hidden=audio
- $('file').hidden=!audio
+ $('file').hidden=true
  $('file').value=''
  clearPlayer()
  $('response').value=''
@@ -126,9 +217,12 @@ async function show(i){
  $('progress').max=jobs.length
  $('progress').value=done
  const [result,draft,linked]=await Promise.all([request(store().get(prefix+task.key)),request(store().get(drafts+task.key)),task.source?request(store().get(prefix+task.source)):null])
- if(current!==task)return
- $('prompt').value=draft?.prompt||task.prompt
- input=draft?.input||linked?.value||null
+ if(ticket!==revision)return
+ loading=false
+ $('prompt').readOnly=$('response').readOnly=false
+ const local=edits.get(task.key)
+ $('prompt').value=local?.prompt??draft?.prompt??task.prompt
+ input=local?.input||draft?.input||linked?.value||null
  preview()
  record=result
  $("remove").disabled=!record
@@ -145,6 +239,10 @@ async function show(i){
  $('generate').disabled=$('missing').disabled=false
  speech?.update()
  if(record&&!audio)$('response').value=mode==='practice'?JSON.stringify(record.value,null,2):record.value
+ if(local&&!audio)$('response').value=local.response
+ draftStatus()
+ if(recorded)$('status').textContent='Unsaved take'
+ if(local)$('review').disabled=true
 }
 function clearPlayer(){
  const player=$('player')
@@ -183,6 +281,7 @@ function jump(key){
 function take(blob,model){
  recorded=blob
  takes.set(current.key,{blob,model})
+ recovery(takePrefix+current.key,{blob,model})
  play(blob)
  takeState()
 }
@@ -194,27 +293,36 @@ $('file').onchange=async()=>{
  const blob=await checkWav(file)
  if(task===current&&(!recorded||confirm('Replace the unsaved take for this clip?')))take(blob,'manual')
 }
-$('discard').onclick=()=>{takes.delete(current.key);show(index)}
-$('seek').oninput=()=>show(+$('seek').value)
+$('discard').onclick=()=>{takes.delete(current.key);recovery(takePrefix+current.key,null);show(index)}
+$('seek').oninput=()=>show(+$('seek').value-1)
 $('first').onclick=()=>show(0)
 $('last').onclick=()=>show(jobs.length-1)
 $('voices').onchange=filter
 $('speed').onchange=()=>$('player').playbackRate=+$('speed').value
 $('player').onplay=()=>deck?.stop()
-$('response').oninput=()=>{$('review').disabled=true}
+$('response').oninput=edit
 function state(task){
  const key=prefix+task.key
  return reviewed.has(key)?'Reviewed':saved.has(key)?'Saved':'Pending'
 }
-function filter(){
+function refreshView(next=index){
+ if($('filter').selectedIndex)return filter(next)
+ return show(Math.min(next,jobs.length-1))
+}
+function filter(preferred=0){
  const term=$('find').value.trim().toLowerCase()
  const list=collection.filter(t=>(!audio||matches(t.clip,$("voices").value))&&(!$('filter').selectedIndex||state(t)===$('filter').value)&&
   (t.key+' '+JSON.stringify(t.clip||t.batch||t.item||t.label)).toLowerCase().includes(term))
  for(const id of ['one','run','bundle','bhaasa'])$(id).disabled=!list.length
  for(const id of ['deck','saving','job','pending','tools','instructions','response','json','source','identifier','responseTitle','status'])$(id).inert=!list.length
  $('empty').hidden=!!list.length
+ $('editorBody').hidden=$('status').hidden=!list.length
+ $('goPlayback').hidden=!audio||!list.length
  $('deck').hidden=!list.length
  if(!list.length){
+  revision++
+  jobs=[]
+  $('compare').pause()
   $('generation').hidden=true
   clearPlayer()
   deck?.stop()
@@ -225,7 +333,7 @@ function filter(){
  }
  jobs=list
  $('job').replaceChildren(...jobs.map((t,i)=>new Option(t.label,i)))
- show(0)
+ return show(Math.min(Number.isInteger(preferred)?preferred:0,list.length-1))
 }
 $('find').oninput=filter
 $('filter').onchange=filter
@@ -259,18 +367,21 @@ async function save(mark,advance=false){
  if(task!==current)return
  await keep()
  const row={value,reviewed:mark,updated:new Date().toISOString(),model:mark?record.model:takes.get(task.key)?.model||'manual'}
- await commit([[task.key,row]])
+ const changes=[[task.key,row],[editPrefix+task.key,null]]
+ if(audio&&recorded===value)changes.push([takePrefix+task.key,null])
+ await commit(changes)
+ edits.delete(task.key)
  if(takes.get(task.key)?.blob===value)takes.delete(task.key)
- if(task===current)await show(advance?Math.min(index+1,jobs.length-1):index)
+ if(task===current)await refreshView(advance&&(!$('filter').selectedIndex||state(task)===$('filter').value)?index+1:index)
  notify(mark?'Marked reviewed':'Saved locally')
 }
 $('advance').onclick=()=>save(false,true)
-$('save').onclick=()=>save(false)
+$('save').onclick=()=>save(false,audio&&$('autoAdvance').checked)
 $('review').onclick=()=>save(true)
 $('remove').onclick=async()=>{
  if(!confirm('Remove this saved task from this device?'))return
  await commit([[current.key,null]])
- show(index)
+ refreshView()
 }
 $('json').onchange=async()=>{
  const task=current,file=$('json').files[0]
@@ -278,6 +389,7 @@ $('json').onchange=async()=>{
  const rows=parse(task,await file.text())
  if(current===task){
   $('response').value=typeof rows==='string'?rows:JSON.stringify(rows,null,2)
+  edit()
   $('review').disabled=true
  }
 }
@@ -304,10 +416,11 @@ $('copy').onclick=async()=>{
 function lock(on){
  for(const el of document.querySelectorAll('main,header')){
   if(el.tagName==='HEADER')el.inert=on
-  else for(const child of el.children)if(child.id!=='settings')child.inert=on
+  else for(const child of el.children)if(!['settings','dock'].includes(child.id))child.inert=on
  }
  for(const el of document.querySelectorAll('#settings input,#settings select,#settings button'))el.disabled=on
  $('stop').disabled=!on
+ $('foreground').hidden=!on
 }
 $('record').onclick=async()=>{
  if(recording){if(recording.state!=='inactive')recording.stop();return}
@@ -326,6 +439,7 @@ $('record').onclick=async()=>{
   clearInterval(clock)
   clearTimeout(timer)
   close()
+  $('recordBar').hidden=true
   recording=null
   $('record').textContent='● Record'
   $('activity').inert=false
@@ -350,11 +464,12 @@ $('record').onclick=async()=>{
   $('player').pause()
   $('player').inert=true
   recording.start()
+  $('recordBar').hidden=false
   $('activity').inert=true
   $('compare').pause()
   $('compare').inert=true
   for(const el of document.querySelectorAll('button,input,select')){
-   if(el.id!=='record'){el.inert=true;el.dataset.rec='1'}
+   if(!['record','stopRecording'].includes(el.id)){el.inert=true;el.dataset.rec='1'}
   }
   $('record').textContent='■ Stop'
   const start=Date.now()
@@ -501,7 +616,7 @@ function pause(ms,signal){
 async function generate(single){
  if(audio)return speech.start(single)
  if(speech.busy())return notify('Pause the speech queue before running other model requests.')
- if(controller)return
+ if(controller||loading)return
  const model=speech.firebaseTaskModel()
  let url,token
  if(!model){
@@ -515,13 +630,14 @@ async function generate(single){
  if(!list.length)return notify('No pending tasks selected. Saved work is protected.')
  const savedResponse=record?(mode==='practice'?JSON.stringify(record.value,null,2):record.value):''
  if($('response').value!==savedResponse)return notify('Save or revert your response edits first.')
+ if(list.some(t=>edits.get(t.key)?.response))return notify('Save or discard draft responses before generating this list.')
  const payload={asr:'prompts and WAV recordings',ocr:'prompts and images',practice:'practice prompts and card data',mt:'translation prompts'}[mode]
  if(model&&!confirm('Send '+payload+' for '+list.length+' task(s) to Firebase AI Logic using '+model+'? Charges may apply.'))return
  const interval=Math.max(60000/Number($('rpm').value),1000*Number($('wait').value))
  controller=new AbortController()
  const {signal}=controller
  lock(true)
- const report=msg=>$('queue').textContent=msg
+ const report=msg=>$('taskProgress').textContent=$('queue').textContent=msg
  let done=0
  try{
   await keep()
@@ -558,9 +674,10 @@ async function generate(single){
    }
    const value=parse(task,result.text)
    signal.throwIfAborted()
-   if(media)await keep()
+   await keep()
    signal.throwIfAborted()
    await commit([[task.key,{value,provider:model?'firebase':'gateway',reviewed:false,updated:new Date().toISOString(),model:String(result.model||'gateway').slice(0,150)}]],true)
+   await clearEdit(task)
    done++
    await show(index)
    if(done<list.length){
@@ -570,7 +687,7 @@ async function generate(single){
   }
   report('Run complete · '+done+' saved for review')
  }catch(e){report((signal.aborted?'Paused':e.message)+' · '+done+' saved. Run pending to resume.')}
- finally{controller=null;lock(false)}
+ finally{controller=null;lock(false);if($('filter').selectedIndex)refreshView()}
 }
 function parse(task,text){
  if(task.batch)return validate(task.batch,text)
@@ -617,10 +734,16 @@ async function keep(){
 $('attachment').onchange=async()=>{
  const task=current
  const blob=await checkInput($('attachment').files[0],mode)
- if(task===current){input=blob;preview()}
+ if(task===current){input=blob;preview();edit()}
 }
-$('attach').onclick=$('keep').onclick=async()=>{await keep();notify('Saved input and prompt locally')}
-$('reset').onclick=()=>{$('prompt').value=current.prompt}
+$('attach').onclick=$('keep').onclick=async()=>{
+ const task=current
+ const baseline=record?(mode==='practice'?JSON.stringify(record.value,null,2):record.value):''
+ await keep()
+ if(current===task&&$('response').value===baseline){await clearEdit(task);if(current===task)await show(index)}
+ notify('Saved input and prompt locally')
+}
+$('reset').onclick=()=>{$('prompt').value=current.prompt;edit()}
 $('one').onclick=()=>generate(true)
 $('run').onclick=()=>generate(false)
 $('stop').onclick=()=>controller?.abort()
@@ -629,6 +752,20 @@ render()
 speech=await speechQueue({
  prefix,read:key=>request(store().get(prefix+key)),commit,jump,pause,notify,
  view:()=>({audio,current,jobs,takes}),
- refresh:async key=>{if(!key)render();else if(current.key===key)await show(index)}
+ refresh:async key=>{if(!key)render();else if(jobs.length&&(current.key===key||$('filter').selectedIndex))await refreshView()}
 })
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js')
+
+$('stopRecording').onclick=()=>$('record').click()
+let listening
+document.addEventListener('play',e=>{
+ if(!(e.target instanceof HTMLAudioElement))return
+ if(listening!==e.target)listening?.pause()
+ listening=e.target
+ $('nativeBar').hidden=false
+},true)
+document.addEventListener('pause',e=>{
+ if(e.target===listening)$('nativeBar').hidden=true
+},true)
+$('pauseAudio').onclick=()=>listening.pause()
+$('stopAudio').onclick=()=>{listening.pause();listening.currentTime=0}

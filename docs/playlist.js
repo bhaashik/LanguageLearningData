@@ -21,6 +21,7 @@ export function playlist(plan,load,write,refresh,current){
  const count=plan.entries.length
  $('from').max=$('to').max=$('to').value=count
  $('from').value=1
+ $('prefsStatus').textContent=''
  const prefKey='studio.playback.'+plan.key
  const prefs=JSON.parse(localStorage.getItem(prefKey)||'{}')
  const controls=['origin','speed','repeat','from','to','vg','lg','eg']
@@ -49,7 +50,7 @@ export function playlist(plan,load,write,refresh,current){
  $('prefs').onclick=()=>{
   bounds()
   localStorage.setItem(prefKey,JSON.stringify({...Object.fromEntries(controls.map(id=>[id,$(id).value])),auto:$('auto').checked,devices:choices}))
-  $('now').textContent='Playback settings saved for this collection.'
+  $('prefsStatus').textContent='Playback settings saved for this collection.'
  }
  const tracks=voices.map(v=>plan.clips.filter(c=>c.voice===v))
  const pairs=plan.entries.map((_,i)=>[tracks[0][i],tracks[2][i]].map(c=>({id:c.id,ml:c.spoken})))
@@ -59,6 +60,7 @@ export function playlist(plan,load,write,refresh,current){
   run++
   if(player){player.pause();URL.revokeObjectURL(player.src);player=null}
   if(speaking){speechSynthesis.cancel();speaking=false}
+  $('playing').hidden=true
   $('now').textContent=''
  }
  const editor=setup()
@@ -140,6 +142,7 @@ export function playlist(plan,load,write,refresh,current){
   }
   if(token!==run)return
   if(!parts.length)throw Error('No matching recordings. Record a clip or choose another source.')
+  $('playing').hidden=download
   $('now').textContent=parts.length+' of '+list.length+' clips · '+source
   if(source==='device'){
    if(!window.speechSynthesis)throw Error('Device speech unavailable.')
@@ -157,7 +160,7 @@ export function playlist(plan,load,write,refresh,current){
     })
     await new Promise(resolve=>setTimeout(resolve,part.pauseAfter*1000))
    }
-   if(token===run)speaking=false
+   if(token===run)stop()
    return
   }
   const blob=numberWav(parts)
@@ -165,7 +168,7 @@ export function playlist(plan,load,write,refresh,current){
   player=new Audio(URL.createObjectURL(blob))
   player.playbackRate=+$('speed').value
   player.onended=()=>{if(token===run)stop()}
-  await player.play()
+  try{await player.play()}catch(e){if(token===run){stop();throw e}}
  }
  $('single').onclick=()=>play(true,false)
  $('range').onclick=()=>play(false,false)

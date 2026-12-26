@@ -30,6 +30,14 @@ export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,no
   $('suspend').disabled=!runner||paused
   $('resume').disabled=!!runner||!list.some(pending)
   $('cancel').disabled=!list.some(pending)
+  const waiting=list.filter(pending).length
+  $('goQueue').disabled=!list.length
+  $('queueBar').hidden=!waiting&&!runner
+  $('inspectQueue').textContent='Queue · '+waiting
+  $('quickPause').textContent=runner?'Pause':'Resume'
+  $('quickPause').disabled=runner?paused:!waiting
+  $('quickPause').onclick=()=>$(runner?'suspend':'resume').click()
+  $('quickStop').disabled=!waiting
   $('retry').disabled=!!runner||!list.some(failed)
   const batch=list.at(-1)?.batch
   const latest=list.filter(j=>j.batch===batch)
@@ -115,7 +123,7 @@ export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,no
  function setup(){
   $('settings').open=true
   $('settings').scrollIntoView({block:'center'})
-  $(direct()?'webKey':'url').focus({preventScroll:true})
+  $('provider').focus({preventScroll:true})
  }
  $('taskSetup').onclick=$('connect').onclick=setup
  function status(text){
