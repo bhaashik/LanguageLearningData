@@ -35,6 +35,27 @@ with sync_playwright() as p:
         data=request.post_data_json;calls.append({'url':request.url,'body':data})
         if mode['value']=='quota':route.fulfill(status=429,json={'error':{'message':'quota fixture','status':'RESOURCE_EXHAUSTED'}},headers={'Access-Control-Allow-Origin':'*'});return
         content=data['contents'][0]['parts']
+        if mode['value'] in ('practice','asr','ocr','mt'):
+            kind=mode['value']
+            assert 'gemini-2.5-flash:' in request.url
+            assert data['generationConfig']['responseMimeType']==('text/plain' if kind=='mt' else 'application/json')
+            assert len(content)==(2 if kind in ('asr','ocr') else 1)
+            prompt=content[0]['text']
+            if kind=='practice':
+                cards=json.loads(prompt.split('\n',1)[1])
+                rows=[dict(id=c['id'],target=c['ml'],answer=c['ml'],english='example',question='Choose',hint='hint',choices=[c['ml'],'A1','B2','C3']) for c in cards]
+                text=json.dumps(rows if valid else [])
+            elif kind=='mt':
+                text='bonjour'
+            else:
+                part=content[1]['inlineData']
+                assert part['mimeType']==('audio/wav' if kind=='asr' else 'image/png')
+                assert base64.b64decode(part['data'])==source
+                assert 'Transcribe' in prompt and 'French' in prompt
+                assert 'bonjour' not in prompt
+                text=json.dumps({'text':'bonjour'} if kind=='asr' else {'legible':valid,'text':'bonjour' if valid else None})
+            route.fulfill(json={'candidates':[{'finishReason':'STOP','content':{'role':'model','parts':[{'text':text}]}}]},headers={'Access-Control-Allow-Origin':'*'})
+            return
         assert len(content)==1 and content[0]['text']==expected_prompt
         assert data['generationConfig']['responseModalities']==['AUDIO']
         assert data['generationConfig']['speechConfig']['voiceConfig']['prebuiltVoiceConfig']['voiceName']=='Kore'
@@ -94,9 +115,49 @@ with sync_playwright() as p:
     page.click('#generate')
     expect(page.locator('#report')).to_contain_text('quota',timeout=10000)
     assert len(calls)==2 and page.locator('#version option').count()==1
+    import io, wave
+    buf=io.BytesIO()
+    with wave.open(buf,'wb') as wavefile:
+        wavefile.setparams((1,2,24000,0,'NONE','NONE'))
+        wavefile.writeframes(b'\0\0'*4800)
+    for kind in ['practice','asr','ocr','mt']:
+        mode['value']=kind
+        page.click('#'+kind)
+        page.wait_for_selector('#save:enabled')
+        page.click('#taskSetup')
+        assert page.input_value('#provider')=='firebase'
+        assert page.is_hidden('#gatewaySetup')
+        if kind in ('asr','ocr'):
+            wav=kind=='asr'
+            source=buf.getvalue() if wav else page.locator('nav img').screenshot()
+            page.set_input_files('#attachment',{'name':'clip.wav' if wav else 'image.png','mimeType':'audio/wav' if wav else 'image/png','buffer':source})
+            page.wait_for_selector('#sample' if wav else '#picture')
+        if kind in ('practice','ocr'):
+            valid=False
+            page.click('#one')
+            expect(page.locator('#queue')).to_contain_text('Expected' if kind=='practice' else 'Image unclear')
+            expect(page.locator('#status')).to_have_text('Pending')
+        valid=True
+        count=len(calls)
+        if kind=='mt':
+            page.fill('#limit','2')
+            page.click('#run')
+            expect(page.locator('#queue')).to_contain_text('2 saved for review',timeout=15000)
+            assert len(calls)==count+2
+        else:
+            page.click('#one')
+            expect(page.locator('#status')).to_have_text('Saved',timeout=15000)
+            assert len(calls)==count+1
+        if kind=='practice':
+            assert len(json.loads(page.input_value('#response')))==8
+        else:
+            assert page.input_value('#response')=='bonjour'
+        page.click('#one')
+        expect(page.locator('#notice')).to_contain_text('Saved work is protected')
+        print('Verified Firebase',kind)
     page.click('#clearFirebase')
     expect(page.locator('#checkResult')).to_contain_text('cleared')
     assert page.evaluate("localStorage.getItem('bhaasa.studio.firebase.web.v1')") is None
     assert not unexpected, unexpected
     assert not errors, errors
-    print('Direct Firebase speech passed using intercepted App Check and Gemini responses.')
+    print('All five Firebase modes passed using intercepted App Check and Gemini responses.')

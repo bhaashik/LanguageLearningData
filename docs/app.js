@@ -1,3 +1,4 @@
+import {firebaseTask} from './firebase-tasks.js'
 import {speechQueue} from './generation.js'
 import {playlist,matches} from './playlist.js'
 import {checkWav,toWav,clipMetadata} from './media.js'
@@ -113,6 +114,7 @@ async function show(i){
  $('response').placeholder=mode==='practice'?'Paste the JSON array from Gemini here':'Enter or paste plain text'
  $('prompt').value=task.prompt
  $('prompt').scrollTop=0
+ $('taskSetup').hidden=audio
  $('response').hidden=audio
  $('file').hidden=!audio
  $('file').value=''
@@ -500,14 +502,21 @@ async function generate(single){
  if(audio)return speech.start(single)
  if(speech.busy())return notify('Pause the speech queue before running other model requests.')
  if(controller)return
- const url=new URL($('url').value)
- if(url.username||url.password||url.search||url.hash||!(url.protocol==='https:'||url.protocol==='http:'&&['localhost','127.0.0.1'].includes(url.hostname)))throw Error('Use HTTPS or a local gateway.')
- const token=$('token').value.trim()
- if(!token||!$('rpm').value||!$('limit').value||!$('rpm').checkValidity()||!$('limit').checkValidity())throw Error('Check token, rate and run limit.')
+ const model=speech.firebaseTaskModel()
+ let url,token
+ if(!model){
+  url=new URL($('url').value)
+  if(url.username||url.password||url.search||url.hash||!(url.protocol==='https:'||url.protocol==='http:'&&['localhost','127.0.0.1'].includes(url.hostname)))throw Error('Use HTTPS or a local gateway.')
+  token=$('token').value.trim()
+  if(!token)throw Error('Enter the gateway session token.')
+ }
+ if(!['rpm','limit'].every(id=>$(id).value&&$(id).reportValidity()))throw Error('Check rate and run limit.')
  const list=(single?[current]:jobs).filter(t=>state(t)==='Pending'&&!takes.has(t.key)).slice(0,Number($('limit').value))
  if(!list.length)return notify('No pending tasks selected. Saved work is protected.')
- if(($('response').value&&!record)||recorded||$('file').files.length)return notify('Save or clear unsaved input first.')
- await keep()
+ const savedResponse=record?(mode==='practice'?JSON.stringify(record.value,null,2):record.value):''
+ if($('response').value!==savedResponse)return notify('Save or revert your response edits first.')
+ const payload={asr:'prompts and WAV recordings',ocr:'prompts and images',practice:'practice prompts and card data',mt:'translation prompts'}[mode]
+ if(model&&!confirm('Send '+payload+' for '+list.length+' task(s) to Firebase AI Logic using '+model+'? Charges may apply.'))return
  const interval=Math.max(60000/Number($('rpm').value),1000*Number($('wait').value))
  controller=new AbortController()
  const {signal}=controller
@@ -515,33 +524,43 @@ async function generate(single){
  const report=msg=>$('queue').textContent=msg
  let done=0
  try{
+  await keep()
   for(const task of list){
    signal.throwIfAborted()
    await show(jobs.indexOf(task))
+   signal.throwIfAborted()
+   if(record)continue
    const prompt=$('prompt').value
    const media=['asr','ocr'].includes(mode)?await encodeInput(input):undefined
    let result
-   for(let attempt=0;attempt<3;attempt++){
-    report('Generating '+task.key+' · '+done+' of '+list.length+' saved')
-    const response=await fetch(url.href.replace(/\/$/,'')+'/generate',{
-     method:'POST',redirect:'error',credentials:'omit',signal:AbortSignal.any([signal,AbortSignal.timeout(180000)]),
-     headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
-     body:JSON.stringify({kind:mode,voice:task.clip?.gender,prompt,media})
-    })
-    if(response.status===429&&attempt<2){
-     const delay=Math.max(interval,(Number(response.headers.get('Retry-After'))||60)*1000)
-     report('Rate limited · retry in '+Math.ceil(delay/1000)+' seconds')
-     await pause(delay,signal)
-     continue
+   if(model){
+    signal.throwIfAborted()
+    report('Firebase · '+task.key+' · '+done+' of '+list.length+' saved')
+    result=await firebaseTask({kind:mode,model,prompt,media,signal})
+   }else{
+    for(let attempt=0;attempt<3;attempt++){
+     report('Generating '+task.key+' · '+done+' of '+list.length+' saved')
+     const response=await fetch(url.href.replace(/\/$/,'')+'/generate',{
+      method:'POST',redirect:'error',credentials:'omit',signal:AbortSignal.any([signal,AbortSignal.timeout(180000)]),
+      headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+      body:JSON.stringify({kind:mode,voice:task.clip?.gender,prompt,media})
+     })
+     if(response.status===429&&attempt<2){
+      const delay=Math.max(interval,(Number(response.headers.get('Retry-After'))||60)*1000)
+      report('Rate limited · retry in '+Math.ceil(delay/1000)+' seconds')
+      await pause(delay,signal)
+      continue
+     }
+     if(!response.ok)throw Error('Gateway '+response.status+' · '+(await response.text()).slice(0,140))
+     result=await response.json()
+     break
     }
-    if(!response.ok)throw Error('Gateway '+response.status+' · '+(await response.text()).slice(0,140))
-    result=await response.json()
-    break
    }
    const value=parse(task,result.text)
    signal.throwIfAborted()
    if(media)await keep()
-   await commit([[task.key,{value,reviewed:false,updated:new Date().toISOString(),model:String(result.model||'gateway').slice(0,150)}]],true)
+   signal.throwIfAborted()
+   await commit([[task.key,{value,provider:model?'firebase':'gateway',reviewed:false,updated:new Date().toISOString(),model:String(result.model||'gateway').slice(0,150)}]],true)
    done++
    await show(index)
    if(done<list.length){

@@ -1,3 +1,4 @@
+import {defaultTaskModel,taskModel} from './firebase-tasks.js'
 import {firebaseClient, FIREBASE_PROJECT, FIREBASE_MODELS, firebaseModel,
  loadFirebaseSettings, saveFirebaseSettings, clearFirebaseSettings,
  completedResponse, pcmToWav} from './firebase-client.js'
@@ -25,7 +26,7 @@ export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,no
   const {current,audio}=view()
   const list=items()
   $('activity').hidden=!list.length
-  for(const id of ['provider','saveFirebase','clearFirebase','check','ttsModel','webKey','siteKey'])$(id).disabled=!!runner
+  for(const id of ['provider','saveFirebase','clearFirebase','check','ttsModel','taskModel','webKey','siteKey'])$(id).disabled=!!runner
   $('suspend').disabled=!runner||paused
   $('resume').disabled=!!runner||!list.some(pending)
   $('cancel').disabled=!list.some(pending)
@@ -116,16 +117,14 @@ export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,no
   $('settings').scrollIntoView({block:'center'})
   $(direct()?'webKey':'url').focus({preventScroll:true})
  }
- $('connect').onclick=setup
+ $('taskSetup').onclick=$('connect').onclick=setup
  function status(text){
   $('checkResult').textContent=$('connection').textContent=text
  }
  function providerUI(){
-  const audio=view().audio
-  $('speechSetup').hidden=!audio
   $('firebaseSetup').hidden=!direct()
-  $('gatewaySetup').hidden=$('gatewayHelp').hidden=audio&&direct()
-  $('check').hidden=$('checkResult').hidden=!audio
+  $('gatewaySetup').hidden=$('gatewayHelp').hidden=direct()
+  $('taskSetup').textContent=direct()?'Firebase settings & generation':'Gateway settings & generation'
   $('connect').textContent=direct()?'Firebase settings':'Connect Gemini'
  }
  function disconnect(){connection=null;status('Disconnected')}
@@ -134,12 +133,14 @@ export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,no
  $('webKey').value=settings.apiKey
  $('siteKey').value=settings.siteKey
  $('ttsModel').value=FIREBASE_MODELS.tts
+ $('taskModel').value=defaultTaskModel
  try{
   const prefs=JSON.parse(localStorage.getItem(preferences))
   if(prefs?.model)$('ttsModel').value=firebaseModel('tts',prefs.model)
+  if(prefs?.taskModel)$('taskModel').value=taskModel(prefs.taskModel)
   if(prefs?.direct&&settings.apiKey&&settings.siteKey)$('provider').value='firebase'
  }catch{}
- for(const id of ['url','token','webKey','siteKey','ttsModel'])$(id).oninput=disconnect
+ for(const id of ['url','token','webKey','siteKey','ttsModel','taskModel'])$(id).oninput=disconnect
  $('provider').onchange=()=>{
   disconnect()
   providerUI()
@@ -150,9 +151,11 @@ export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,no
  }
  $('saveFirebase').onclick=async()=>{
   const model=firebaseModel('tts',$('ttsModel').value)
+  const textModel=taskModel($('taskModel').value)
   saveFirebaseSettings({apiKey:$('webKey').value,siteKey:$('siteKey').value})
   $('ttsModel').value=model
-  localStorage.setItem(preferences,JSON.stringify({direct:true,model}))
+  $('taskModel').value=textModel
+  localStorage.setItem(preferences,JSON.stringify({direct:true,model,taskModel:textModel}))
   disconnect()
   await firebaseClient.reset()
   status('Saved locally · check connection when ready')
@@ -162,16 +165,21 @@ export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,no
   localStorage.removeItem(preferences)
   $('webKey').value=$('siteKey').value=''
   $('ttsModel').value=FIREBASE_MODELS.tts
+  $('taskModel').value=defaultTaskModel
   disconnect()
   await firebaseClient.reset()
   status('Firebase settings cleared')
  }
- async function checkFirebase(){
+ function requireConfig(){
   const config=loadFirebaseSettings()
   if(!config.apiKey||!config.siteKey||config.apiKey!==$('webKey').value.trim()||config.siteKey!==$('siteKey').value.trim()){
    setup()
    throw Error('Save both public Firebase settings first.')
   }
+  return config
+ }
+ async function checkFirebase(){
+  const config=requireConfig()
   const model=firebaseModel('tts',$('ttsModel').value)
   status('Checking Firebase App Check…')
   connection=null
@@ -184,7 +192,7 @@ export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,no
      const {response}=await firebaseClient.generate('tts',[{text:job.prompt}],{model,voice:job.voice,signal})
      return pcmToWav(completedResponse(response))
     }}
-   status('App Check passed · '+model)
+   status('App Check passed · '+FIREBASE_PROJECT.projectId)
    return connection
   }catch(e){status('Firebase check failed');throw e}
  }
@@ -430,5 +438,10 @@ export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,no
    notify('Work restored. Existing clips preserved.')
   })
  }
- return {start,update,backup,restore,busy:()=>!!runner}
+ function firebaseTaskModel(){
+  if(!direct())return null
+  requireConfig()
+  return taskModel($('taskModel').value)
+ }
+ return {start,update,backup,restore,firebaseTaskModel,busy:()=>!!runner}
 }

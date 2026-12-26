@@ -76,3 +76,5 @@ nav button{font-size:12px;padding:8px}
 #firebaseSetup{padding:12px;background:#f5f9f4;border-radius:12px;margin-top:12px}
 #firebaseSetup .fields label{flex-basis:230px}
 #settings>.row{margin-top:14px}
+
+#taskSetup{margin:0 0 12px}

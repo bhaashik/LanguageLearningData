@@ -10,7 +10,7 @@ Work only in LanguageLearningData. Treat [LanguageLearning](https://github.com/b
 
 - The developer prepares reusable datasets independently of the learner-facing app. English is the default source. Malayalam and French are the first targets.
 - Give each recording, transcription, image and translation a stable task ID, editable prompt and separately saved result. Keep requests small enough to retry individually on free-tier limits.
-- Manual Google AI Studio use comes first. The optional local Gemini gateway supports a temporary HTTPS endpoint. Direct Firebase AI Logic speech is optional and uses a browser-local configuration. See README.md for setup. Live project access has not been tested.
+- Manual Google AI Studio use comes first. The optional local Gemini gateway supports a temporary HTTPS endpoint. Direct Firebase AI Logic generation in all five modes is optional and uses a browser-local configuration. See README.md for setup. Live project access has not been tested.
 - Web, desktop and mobile currently share one installable PWA. There are no separate native builds. The site serves static assets. Developer work lives in browser IndexedDB.
 
 ## Verified baseline

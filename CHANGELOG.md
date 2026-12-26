@@ -1,5 +1,11 @@
 # Changelog
 
+## Firebase AI Logic for all Studio tasks
+
+- Extended direct Firebase generation to practice cards, WAV transcription, PNG and JPEG text recognition, and translation. All modes share the existing App Check settings. Speech retains its own model.
+- Added a shared multimodal model setting, generation confirmations, foreground batch processing and validation before local save. Invalid or unclear results remain pending.
+- Expanded the Pages browser check to exercise all five modes with the real SDK and simulated provider responses.
+
 ## Direct Firebase AI Logic speech
 
 - Added an optional direct speech provider for GitHub Pages using the learner’s Firebase web client, App Check, PCM conversion and bundled SDK. Gateway mode remains the default.
