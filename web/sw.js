@@ -1,4 +1,4 @@
-const cache='language-learning-data-11'
+const cache='language-learning-data-12'
 const assets=['sounds.html','sounds.js','publish.js','sounds-plan.json','approved-pack.js','./','index.html','style.css','app.js','generation.js','firebase-client.js','firebase-tasks.js','studio.js','split.js','playlist.js','tasks.js','review.js','waveform.js','media.js','zip.js','data.json','app.webmanifest','192.png','512.png','tracing-guides.json','practice.zip']
 self.oninstall=e=>e.waitUntil((async()=>{
  const storage=await caches.open(cache)
