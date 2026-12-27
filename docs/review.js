@@ -44,6 +44,7 @@ function draw(){
  message()
 }
 function close(){
+ $('responseLabel').hidden=false
  panel.hidden=true
  raw.hidden=false
  $('editCards').textContent='Edit cards'
@@ -68,6 +69,7 @@ function openCards(focus){
  $('cardNumber').replaceChildren(...rows.map((r,i)=>new Option((i+1)+' · '+r.target,i)))
  index=0
  draw()
+ $('responseLabel').hidden=true
  panel.hidden=false
  raw.hidden=true
  $('editCards').textContent='Edit JSON'
@@ -78,7 +80,29 @@ $('cardNumber').onchange=()=>{index=+$('cardNumber').value;draw()}
 $('cardBack').onclick=()=>{index--;draw()}
 $('cardNext').onclick=()=>{index++;draw()}
 
-export function reviewTask(task,mode,saved){
+function showReference(on){
+ $('reference').hidden=$('difference').hidden=!on
+ $('toggleReference').textContent=on?'Hide reference':'Show reference'
+ $('toggleReference').setAttribute('aria-expanded',String(on))
+}
+$('toggleReference').onclick=()=>showReference($('reference').hidden)
+$('useReference').onclick=()=>{
+ if(raw.value.trim()&&!confirm('Replace the current translation draft with the reference?'))return
+ raw.value=$('reference').textContent
+ raw.dispatchEvent(new Event('input'))
+ raw.focus()
+}
+export function reviewTask(task,mode,saved,lang){
+ const language=lang==='ml'?'Malayalam':'French'
+ const title={practice:'Practice cards',asr:'Transcribe the recording',ocr:'Read the image',mt:'Translate into '+language}
+ const label={practice:'Practice JSON',asr:'Transcript',ocr:'Text from image',mt:language+' translation'}
+ $('responseTitle').textContent=title[mode]||''
+ $('responseLabel').textContent=label[mode]||''
+ raw.setAttribute('aria-label',label[mode]||'Response')
+ raw.lang=$('reference').lang=mode==='practice'?'en':task.clip?.language||lang
+ raw.placeholder={asr:'Type exactly what you hear',ocr:'Preserve spelling, punctuation and line breaks',mt:'Translate the English phrase into '+language}[mode]||'Paste the JSON array here'
+ $('useReference').hidden=mode!=='mt'
+ showReference(!$('reference').hidden)
  close()
  batch=task.batch
  raw.hidden=mode==='audio'

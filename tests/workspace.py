@@ -57,6 +57,7 @@ with sync_playwright() as p:
         t.click('#review')
         expect(t.locator('#status')).to_have_text('Reviewed')
         t.fill('#response','draft translation')
+        t.click('#instructions summary')
         t.fill('#prompt','draft prompt')
         t.click('#next')
         t.fill('#find','zzzzzz_nomatches')

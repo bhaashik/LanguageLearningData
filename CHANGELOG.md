@@ -1,7 +1,9 @@
 # Changelog
 
-## Studio U4–U6 · Unreleased
+## Studio UI-4 through UI-6 · Unreleased
 
+- Added phrase replay and listening speed for ASR, zoom and contrast for OCR, and a bilingual editor with an editable reference copy for translation.
+- Added A/B listening for saved versus new recordings and for generated versions. Improved keyboard access with a skip link, language-specific response labels and focus styles.
 - Added a guided practice editor with per-card validation, a JSON fallback and batch progress. Added reference comparison and filtered review navigation.
 - Added microphone peak monitoring and seekable waveforms with one-second steps and looping for takes, ASR inputs and saved audio versions.
 - Added keyboard help and optional shortcuts for recording, playback, saving, navigation and search. Kept the existing storage and export formats.

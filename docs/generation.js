@@ -90,14 +90,14 @@ export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,no
   player.pause()
   if(previewUrl)URL.revokeObjectURL(previewUrl)
   player.removeAttribute('src')
-  $('choose').disabled=$('drop').disabled=true
+  $('listenVersion').disabled=$('choose').disabled=$('drop').disabled=true
   const job=items().find(j=>j.id===id)
   if(!job)return
   const row=await read(file(id))
   if(!row||id!==selected)return
   $('description').textContent=job.label+(job.provider==='firebase'?' · Firebase':'')+' · '+(job.voice||'Previous take')+'\n'+(job.prompt||'')
   player.src=previewUrl=URL.createObjectURL(row.value)
-  $('choose').disabled=$('drop').disabled=false
+  $('listenVersion').disabled=$('choose').disabled=$('drop').disabled=false
  }
  $('version').onchange=preview
  $('compare').onplay=()=>$('player').pause()

@@ -192,3 +192,23 @@ aside,article{padding:6px}
 #keyList{display:grid;grid-template-columns:auto 1fr;gap:10px}
 #keyList dt,kbd{font:bold 15px monospace;background:#e5efe5;text-align:center;padding:3px 8px;border-radius:4px}
 #keyList dd{margin:0}
+.skip{position:absolute;left:8px;top:-100px;background:white;padding:12px;z-index:10}
+.skip:focus{top:6px}
+#imageView{max-height:52vh;overflow:auto;margin:12px 0;background:#eef2eb}
+#imageView #picture{width:100%;max-width:none;max-height:none;display:block}
+#picture.ink{filter:grayscale(1) contrast(180%)}
+#imageTools select,#speechTools select{margin-left:6px}
+#source .row,#comparison .row,#versions .row{margin:10px 0}
+#responseLabel:not(:empty),#gloss:not(:empty){display:block;margin-bottom:8px;font-size:17px}
+#response{font:17px/1.6 system-ui}
+#comparison{white-space:normal}
+#reference,#previousText{white-space:pre-wrap}
+#previousText{max-height:10em;overflow:auto}
+#audition .row{justify-content:center}
+#audition button{color:#123e38}
+#ink[aria-pressed=true]{background:#16443b;color:white}
+#difference{margin-top:8px}
+.contrast :is(.tabs .active,.primary,#export){background:#111;color:white}
+.contrast #deck.audio{background:#000}
+.contrast :is(#audition,.wave) button{color:#000;background:white}
+.contrast :focus-visible{outline:3px solid #e37700;box-shadow:0 0 0 5px white}

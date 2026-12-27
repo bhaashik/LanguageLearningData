@@ -10,9 +10,15 @@ Serve the checked-in build with `python3 -m http.server 8080 --directory docs`. 
 
 **Practice** opens one card at a time. Edit the gloss, question, hint and four choices. Keep the displayed target among four distinct answers. The valid count covers the entire batch. Use **Edit JSON** to paste a model response or fix a malformed batch, then **Edit cards** to return. **Validate & save** commits the batch. Drafts stay local until saved.
 
-**ASR**, **OCR** and **Translate** show a reference and the previously saved answer when available. Differences are a prompt for human review. **Next to review** moves through saved, unreviewed items in the filtered list, skipping outstanding edits and takes.
+- **ASR** plays the linked take or an attached WAV. Use **Back 3 s & play** to repeat a phrase, or adjust the listening speed while transcribing.
+- **OCR** shows a scrollable image with zoom and contrast controls. Type the text with its original spelling and line breaks. Preview adjustments leave the uploaded file intact.
+- **Translate** pairs an English gloss with a Malayalam or French response. Start from scratch or use **Start from reference** to make an editable draft.
+
+Each editor shows a reference and the previously saved answer when available. Use **Hide reference** to collapse the reference panel. Differences are a prompt for human review. **Next to review** moves through saved, unreviewed items in the filtered list, skipping outstanding edits and takes.
 
 While recording, watch the peak meter. After recording or loading audio, drag the waveform to seek, step by one second or loop the clip. These controls only affect playback. The native player remains available.
+
+After recording over a saved clip, use **A · Saved** and **B · New take** to audition both from the start. **Discard take** returns to the saved audio. **Save take** replaces it. Under saved versions, use **A · Current** and **B · Selected version** to compare before choosing a version. Listening alone never commits a change.
 
 Press **?** for keyboard help. Outside editable fields and native controls, use **R** to start or stop recording, **P** for playback, **S** to save, **← / →** to navigate, **N** for the next pending task and **/** to search. Disable them under **Settings → Keyboard shortcuts**.
 

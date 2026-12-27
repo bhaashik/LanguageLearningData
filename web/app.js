@@ -125,7 +125,7 @@ function render(reset=true){
  deck?.cleanup()
  deck=null
  $(audio?'audioSave':'textSave').append($('saving'))
- $('instructions').open=!audio&&mode!=='practice'
+ $('instructions').open=false
  $('responseTitle').hidden=audio
  for(const id of ['actions','voices','tools','record'])$(id).hidden=!audio
  $('deck').classList.toggle('audio',audio)
@@ -201,7 +201,7 @@ async function show(i){
  $('pos').textContent=(i+1)+' / '+jobs.length
  $('prev').disabled=i===0
  $('next').disabled=i===jobs.length-1
- $('identifier').textContent=task.key+(task.reference?' · Reference '+task.reference:'')
+ $('identifier').textContent=task.key
  $('source').hidden=!['ocr','asr'].includes(mode)
  $('attachment').accept=mode==='ocr'?'image/png,image/jpeg':'audio/wav'
  $('attachment').value=''
@@ -246,11 +246,30 @@ async function show(i){
  if(local&&!audio)$('response').value=local.response
  draftStatus()
  if(recorded)$('status').textContent='Unsaved take'
- reviewTask(task,mode,record)
+ reviewTask(task,mode,record,lang)
  reviewProgress()
  if(local)$('review').disabled=true
 }
+function audition(id){
+ const player=$(id)
+ if(!player.src||recording)return
+ deck?.stop()
+ for(const name of ['baseline','compare','player'])$(name).pause()
+ player.playbackRate=+$('speed').value
+ player.currentTime=0
+ player.play().catch(e=>{if(e.name!=='AbortError')notify(e.message)})
+}
+$('listenSaved').onclick=()=>audition('baseline')
+$('listenNew').onclick=$('listenCurrent').onclick=()=>audition('player')
+$('listenVersion').onclick=()=>audition('compare')
 function clearPlayer(){
+ $('audition').hidden=true
+ $('listenCurrent').disabled=true
+ const baseline=$('baseline')
+ baseline.pause()
+ if(baseline.src)URL.revokeObjectURL(baseline.src)
+ baseline.removeAttribute('src')
+ baseline.load()
  const player=$('player')
  if(player.src)URL.revokeObjectURL(player.src)
  player.pause()
@@ -263,6 +282,11 @@ function play(blob){
  $('player').src=URL.createObjectURL(blob)
  $('player').playbackRate=+$('speed').value
  $('player').hidden=false
+ $('listenCurrent').disabled=false
+ if(recorded&&record){
+  $('baseline').src=URL.createObjectURL(record.value)
+  $('audition').hidden=false
+ }
 }
 function takeState(){
  reviewProgress()
@@ -327,6 +351,7 @@ function filter(preferred=0){
  $('goPlayback').hidden=!audio||!list.length
  $('deck').hidden=!list.length
  if(!list.length){
+  $('sample').pause()
   revision++
   jobs=[]
   $('compare').pause()
@@ -397,7 +422,7 @@ $('json').onchange=async()=>{
  if(current===task){
   $('response').value=typeof rows==='string'?rows:JSON.stringify(rows,null,2)
   edit()
-  reviewTask(task,mode,record)
+  reviewTask(task,mode,record,lang)
   $('review').disabled=true
  }
 }
@@ -455,6 +480,7 @@ $('record').onclick=async()=>{
  if(recorded&&!confirm('Replace the unsaved take for this clip?'))return
  const task=current
  deck?.stop()
+ $('baseline').pause()
  $('player').pause()
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('Use HTTPS or localhost for recording, or load a WAV.')
  const stream=await navigator.mediaDevices.getUserMedia({audio:true})
@@ -724,7 +750,20 @@ function parse(task,text){
  if(typeof text!=='string'||!text.trim()||text.length>20000)throw Error('Enter a short plain text response.')
  return text.trim()
 }
+$('repeatPhrase').onclick=()=>{
+ const sample=$('sample')
+ sample.currentTime=Math.max(0,sample.currentTime-3)
+ sample.play().catch(e=>notify(e.message))
+}
+$('asrRate').onchange=()=>$('sample').playbackRate=+$('asrRate').value
+$('magnify').onchange=()=>$('picture').style.width=$('magnify').value+'%'
+$('ink').onclick=()=>$('ink').setAttribute('aria-pressed',String($('picture').classList.toggle('ink')))
 function preview(){
+ $('sample').pause()
+ $('speechTools').hidden=mode!=='asr'||!input
+ $('imageTools').hidden=mode!=='ocr'||!input
+ $('imageView').scrollTo(0,0)
+ $('sample').defaultPlaybackRate=+$('asrRate').value
  if(sourceUrl)URL.revokeObjectURL(sourceUrl)
  for(const id of ['picture','sample']){
   $(id).hidden=true
@@ -734,6 +773,7 @@ function preview(){
   sourceUrl=URL.createObjectURL(input)
   const el=$(mode==='ocr'?'picture':'sample')
   el.src=sourceUrl
+  if(mode==='asr')el.playbackRate=+$('asrRate').value
   el.hidden=false
  }
 }

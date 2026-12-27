@@ -81,6 +81,14 @@ with sync_playwright() as p:
     assert t.evaluate('calls.length') == 2
     assert t.inner_text('#status') == 'Reviewed'
     t.click('#versions summary')
+    t.evaluate('''window.auditions=[];
+      document.addEventListener("playing", e=>auditions.push(e.target.id),true)''')
+    t.click('#listenCurrent')
+    t.wait_for_function("auditions.includes('player')")
+    t.click('#listenVersion')
+    t.wait_for_function("auditions.includes('compare')")
+    assert t.evaluate("document.querySelector('#player').paused")
+    assert t.inner_text('#status') == 'Reviewed'
     t.click('#choose')
     t.wait_for_selector('#review:enabled')
     t.click('#review')
