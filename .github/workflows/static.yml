@@ -46,22 +46,27 @@ jobs:
     needs: deploy
     runs-on: ubuntu-latest
     timeout-minutes: 6
+    env:
+      STUDIO_URL: https://bhaashik.github.io/LanguageLearningData/
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Exercise the published recording studio with a simulated microphone
-        env:
-          STUDIO_URL: https://bhaashik.github.io/LanguageLearningData/
+      - name: Prepare Chrome and Playwright
         run: |
           python3 -m venv "$RUNNER_TEMP/studio"
-          source "$RUNNER_TEMP/studio/bin/activate"
-          python -m pip install --quiet playwright==1.56.0
-          export STUDIO_BROWSER="$(command -v google-chrome)"
-          python -u tests/browser.py
-          python -u tests/generation.py
-          python -u tests/firebase.py
-          python -u tests/workspace.py
-          python -u tests/editors.py
+          "$RUNNER_TEMP/studio/bin/python" -m pip install --quiet playwright==1.56.0
+          echo "$RUNNER_TEMP/studio/bin" >> "$GITHUB_PATH"
+          echo "STUDIO_BROWSER=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - name: Verify published browser
+        run: bash tests/pages.sh browser
+      - name: Verify published generation
+        run: bash tests/pages.sh generation
+      - name: Verify published firebase
+        run: bash tests/pages.sh firebase
+      - name: Verify published workspace
+        run: bash tests/pages.sh workspace
+      - name: Verify published editors
+        run: bash tests/pages.sh editors
