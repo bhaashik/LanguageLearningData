@@ -25,7 +25,7 @@ const modes=['practice','audio','asr','ocr','mt']
 const all=new Map()
 for(const id in data.plans)for(const mode of modes)for(const task of units(data,...id.split("-"),mode))all.set(task.key,task)
 await new Promise(resolve=>{const cursor=store().openCursor();cursor.onsuccess=()=>{const c=cursor.result;if(!c)return resolve();if(c.value.reviewed)reviewed.add(c.key);c.continue()}})
-let lang='ml',section='words',audio=true,index=0,jobs,current,record,timer
+let lang='ml',section=location.hash==='#ml-phonetics'?'phonetics':'words',audio=true,index=0,jobs,current,record,timer
 function notify(msg){
  $('notice').textContent=msg
  clearTimeout(timer)
