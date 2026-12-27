@@ -1,6 +1,6 @@
 # Changelog
 
-## Studio UI-4 through UI-6 · Unreleased
+## Studio UI-4 through UI-6
 
 - Added phrase replay and listening speed for ASR, zoom and contrast for OCR, and a bilingual editor with an editable reference copy for translation.
 - Added A/B listening for saved versus new recordings and for generated versions. Improved keyboard access with a skip link, language-specific response labels and focus styles.

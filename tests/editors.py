@@ -3,10 +3,8 @@ import json
 import os
 from playwright.sync_api import expect, sync_playwright
 
-with sync_playwright() as p:
-    browser = p.chromium.launch(executable_path=os.getenv('STUDIO_BROWSER','/usr/bin/chromium'),
-        args=['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream'])
-    t = browser.new_page(viewport={'width':390,'height':844})
+def check_editors(browser,width,height):
+    t = browser.new_page(viewport=dict(width=width,height=height),has_touch=width<1000,is_mobile=width<600)
     errors = []
     t.on('pageerror',lambda error:errors.append(str(error)))
     t.goto(os.getenv('STUDIO_URL','http://127.0.0.1:3391/'),wait_until='networkidle',timeout=60000)
@@ -57,7 +55,7 @@ with sync_playwright() as p:
     t.click('#ink')
     expect(t.locator('#ink')).to_have_attribute('aria-pressed','true')
     assert t.locator('#imageView').evaluate('e=>e.scrollWidth>e.clientWidth')
-    assert t.evaluate('document.documentElement.scrollWidth')<=390
+    assert t.evaluate('document.documentElement.scrollWidth')<=width
     t.click('#speech')
     t.wait_for_selector('#review:enabled')
     t.keyboard.press('?')
@@ -95,7 +93,7 @@ with sync_playwright() as p:
     t.wait_for_selector('#review:enabled')
     rows[0]['hint']='Updated'
     assert json.loads(t.input_value('#response'))==rows
-    assert t.evaluate('document.documentElement.scrollWidth')<=390
+    assert t.evaluate('document.documentElement.scrollWidth')<=width
     t.click('#next')
     t.wait_for_selector('#nextReview:enabled')
     t.click('#nextReview')
@@ -116,5 +114,13 @@ with sync_playwright() as p:
     t.click('#practice')
     expect(t.locator('#status')).to_have_text('Reviewed')
     assert not errors,errors
-    print('Practice round trip, waveform, recording and shortcuts passed')
+    print(width,height,'Practice round trip, waveform, recording and shortcuts passed')
+    t.context.close()
+
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(executable_path=os.getenv('STUDIO_BROWSER','/usr/bin/chromium'),
+        args=['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream'])
+    for width,height in [(1280,800),(768,1024),(390,844)]:
+        check_editors(browser,width,height)
     browser.close()
