@@ -64,3 +64,4 @@ jobs:
           python -u tests/generation.py
           python -u tests/firebase.py
           python -u tests/workspace.py
+          python -u tests/editors.py

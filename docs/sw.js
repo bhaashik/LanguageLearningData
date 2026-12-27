@@ -1,5 +1,5 @@
-const cache='language-learning-data-8'
-const assets=['./','index.html','style.css','app.js','generation.js','firebase-client.js','firebase-tasks.js','studio.js','split.js','playlist.js','tasks.js','media.js','zip.js','data.json','app.webmanifest','192.png','512.png','tracing-guides.json','practice.zip']
+const cache='language-learning-data-9'
+const assets=['./','index.html','style.css','app.js','generation.js','firebase-client.js','firebase-tasks.js','studio.js','split.js','playlist.js','tasks.js','review.js','waveform.js','media.js','zip.js','data.json','app.webmanifest','192.png','512.png','tracing-guides.json','practice.zip']
 self.oninstall=e=>e.waitUntil((async()=>{
  const storage=await caches.open(cache)
  await storage.addAll(assets)

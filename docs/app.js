@@ -1,3 +1,5 @@
+import {waveform,monitor} from './waveform.js'
+import {reviewTask} from './review.js'
 import {firebaseTask} from './firebase-tasks.js'
 import {speechQueue} from './generation.js'
 import {playlist,matches} from './playlist.js'
@@ -64,6 +66,7 @@ function edit(){
  recovery(editPrefix+current.key,row)
  $('review').disabled=true
  draftStatus()
+ reviewProgress()
 }
 function clearEdit(task){
  edits.delete(task.key)
@@ -122,7 +125,7 @@ function render(reset=true){
  deck?.cleanup()
  deck=null
  $(audio?'audioSave':'textSave').append($('saving'))
- $('instructions').open=!audio
+ $('instructions').open=!audio&&mode!=='practice'
  $('responseTitle').hidden=audio
  for(const id of ['actions','voices','tools','record'])$(id).hidden=!audio
  $('deck').classList.toggle('audio',audio)
@@ -170,6 +173,7 @@ async function show(i){
  if(!jobs[i])return
  const ticket=++revision
  loading=true
+ $('cardEditor').hidden=$('editCards').hidden=$('comparison').hidden=true
  $('prompt').readOnly=$('response').readOnly=true
  deck?.stop()
  index=i
@@ -242,6 +246,8 @@ async function show(i){
  if(local&&!audio)$('response').value=local.response
  draftStatus()
  if(recorded)$('status').textContent='Unsaved take'
+ reviewTask(task,mode,record)
+ reviewProgress()
  if(local)$('review').disabled=true
 }
 function clearPlayer(){
@@ -259,6 +265,7 @@ function play(blob){
  $('player').hidden=false
 }
 function takeState(){
+ reviewProgress()
  $('save').disabled=$('advance').disabled=$('discard').disabled=!recorded
  $('review').disabled=!!recorded||!record||record.reviewed
  $('recState').textContent=recorded?'Unsaved take':record?'Saved on device':'Ready to record'
@@ -390,6 +397,7 @@ $('json').onchange=async()=>{
  if(current===task){
   $('response').value=typeof rows==='string'?rows:JSON.stringify(rows,null,2)
   edit()
+  reviewTask(task,mode,record)
   $('review').disabled=true
  }
 }
@@ -402,6 +410,26 @@ for(const id of modes)$(id==='audio'?'speech':id).onclick=()=>{mode=id;audio=id=
 $('job').onchange=()=>show(Number($('job').value))
 $('prev').onclick=()=>show(index-1)
 $('next').onclick=()=>show(index+1)
+function needsReview(task){
+ return state(task)==='Saved'&&!edits.has(task.key)&&!takes.has(task.key)
+}
+function reviewProgress(){
+ const count=jobs.filter(needsReview).length
+ $('reviewCount').textContent=jobs.filter(t=>state(t)==='Reviewed').length+' reviewed · '+count+' ready for review in this list'
+ $('nextReview').disabled=!jobs.some((task,i)=>i!==index&&needsReview(task))
+}
+$('nextReview').onclick=()=>{
+ for(let n=1;n<jobs.length;n++){
+  const i=(index+n)%jobs.length
+  if(needsReview(jobs[i])){
+   const target=jobs[i]
+   show(i).then(()=>{
+    if(current===target)reveal(audio?$('player'):!$('cardEditor').hidden?$('cardNumber'):$('response'))
+   })
+   return
+  }
+ }
+}
 $('pending').onclick=()=>{
  for(let n=1;n<=jobs.length;n++){
   const i=(index+n)%jobs.length
@@ -434,8 +462,9 @@ $('record').onclick=async()=>{
  if(task!==current||recording||controller){close();return}
  deck?.stop()
  const chunks=[]
- let timer,clock
+ let timer,clock,stopMeter
  const finish=()=>{
+  stopMeter?.()
   clearInterval(clock)
   clearTimeout(timer)
   close()
@@ -464,6 +493,7 @@ $('record').onclick=async()=>{
   $('player').pause()
   $('player').inert=true
   recording.start()
+  try{stopMeter=monitor(stream,$('level'))}catch{notify('Level meter unavailable. Recording continues.')}
   $('recordBar').hidden=false
   $('activity').inert=true
   $('compare').pause()
@@ -747,6 +777,37 @@ $('reset').onclick=()=>{$('prompt').value=current.prompt;edit()}
 $('one').onclick=()=>generate(true)
 $('run').onclick=()=>generate(false)
 $('stop').onclick=()=>controller?.abort()
+for(const [id,label] of [['player','take'],['sample','ASR input'],['compare','saved version']])waveform($(id),label)
+const shortcuts=$('keysEnabled')
+shortcuts.checked=localStorage.getItem('studio.shortcuts')!=='off'
+shortcuts.onchange=()=>localStorage.setItem('studio.shortcuts',shortcuts.checked?'on':'off')
+document.addEventListener('keydown',e=>{
+ if(!shortcuts.checked||e.defaultPrevented||e.isComposing||e.repeat||e.ctrlKey||e.metaKey||e.altKey||
+    e.target.isContentEditable||e.target.closest('input,textarea,select,audio,video')||controller||loading)return
+ const key=e.key.toLowerCase()
+ if(recording&&key!=='r')return
+ if(key==='?'){
+  $('settings').open=true
+  reveal($('keyHelp'))
+  return
+ }
+ if(e.shiftKey)return
+ if(key==='/'){e.preventDefault();$('find').focus();return}
+ if(!jobs.length)return
+ if(key==='s'&&!audio&&record&&!edits.has(current.key))return
+ if(key==='p'){
+  const player=$(audio?'player':'sample')
+  if(player.hidden||!player.src)return
+  e.preventDefault()
+  if(player.paused)player.play().catch(err=>notify(err.message))
+  else player.pause()
+  return
+ }
+ const id=({arrowleft:'prev',arrowright:'next',s:'save',n:'pending',r:'record'})[key]
+ if(!id||$(id).disabled||!$(id).getClientRects().length||$(id).closest('[inert]'))return
+ e.preventDefault()
+ $(id).click()
+})
 let speech
 render()
 speech=await speechQueue({

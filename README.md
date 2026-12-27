@@ -6,6 +6,16 @@ An installable web app for preparing English → Malayalam and English → Frenc
 
 Serve the checked-in build with `python3 -m http.server 8080 --directory docs`. The Pages workflow deploys docs from main and verifies the live site. All URLs are relative to the app. Review redistribution rights before public deployment. The source project's [provenance notes](https://github.com/bhaashik/LanguageLearning/blob/1fadf4f5384a69368f0a1a5593bf7a885808aa8c/docs/CONTENT.md) describe the two Malayalam guides and uncertainty around rights. No PDFs are included.
 
+## Editing and reviewing
+
+**Practice** opens one card at a time. Edit the gloss, question, hint and four choices. Keep the displayed target among four distinct answers. The valid count covers the entire batch. Use **Edit JSON** to paste a model response or fix a malformed batch, then **Edit cards** to return. **Validate & save** commits the batch. Drafts stay local until saved.
+
+**ASR**, **OCR** and **Translate** show a reference and the previously saved answer when available. Differences are a prompt for human review. **Next to review** moves through saved, unreviewed items in the filtered list, skipping outstanding edits and takes.
+
+While recording, watch the peak meter. After recording or loading audio, drag the waveform to seek, step by one second or loop the clip. These controls only affect playback. The native player remains available.
+
+Press **?** for keyboard help. Outside editable fields and native controls, use **R** to start or stop recording, **P** for playback, **S** to save, **← / →** to navigate, **N** for the next pending task and **/** to search. Disable them under **Settings → Keyboard shortcuts**.
+
 ## Recording studio
 
 Choose a collection and a voice, then use **Record**, **Stop**, the playback bar and **Save & next**. The arrows move between clips. Drag the position slider to jump through a list. **Unsaved takes** returns to unfinished recordings. Studio recovers takes and prompt, input and response edits in this browser after navigation or reload. **Discard edits** restores the saved version. Recovery copies are separate from reviewed work and excluded from ZIP backups. Save work before exporting.

@@ -11,8 +11,11 @@ export function tasks(data,lang,section,audio){
  }
  return jobs
 }
+export function parseCards(raw){
+ return JSON.parse(raw.trim().replace(/^\x60\x60\x60(?:json)?/i,'').replace(/\x60\x60\x60$/,''))
+}
 export function validate(batch,raw){
- const rows=JSON.parse(raw.trim().replace(/^\x60\x60\x60(?:json)?/i,'').replace(/\x60\x60\x60$/,''))
+ const rows=parseCards(raw)
  if(!Array.isArray(rows)||rows.length!==batch.length)throw Error('Expected '+batch.length+' cards in order.')
  rows.forEach((r,i)=>{
   const card=batch[i],valid=s=>typeof s==='string'&&s.trim().length>0

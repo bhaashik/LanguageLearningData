@@ -1,5 +1,11 @@
 # Changelog
 
+## Studio U4–U6 · Unreleased
+
+- Added a guided practice editor with per-card validation, a JSON fallback and batch progress. Added reference comparison and filtered review navigation.
+- Added microphone peak monitoring and seekable waveforms with one-second steps and looping for takes, ASR inputs and saved audio versions.
+- Added keyboard help and optional shortcuts for recording, playback, saving, navigation and search. Kept the existing storage and export formats.
+
 ## Studio workspace · UI-1 through UI-3
 
 - Keep Stop available when playlist options close and enable Pause once playback starts.
