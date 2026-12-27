@@ -823,8 +823,10 @@ shortcuts.checked=localStorage.getItem('studio.shortcuts')!=='off'
 shortcuts.onchange=()=>localStorage.setItem('studio.shortcuts',shortcuts.checked?'on':'off')
 document.addEventListener('keydown',e=>{
  if(!shortcuts.checked||e.defaultPrevented||e.isComposing||e.repeat||e.ctrlKey||e.metaKey||e.altKey||
-    e.target.isContentEditable||e.target.closest('input,textarea,select,audio,video')||controller||loading)return
+    e.target.isContentEditable||e.target.closest('input,textarea,select,audio,video')||controller)return
  const key=e.key.toLowerCase()
+ // show() discards stale reads by revision. Keep rapid navigation responsive during IndexedDB reads.
+ if(loading&&key!=='arrowleft'&&key!=='arrowright')return
  if(recording&&key!=='r')return
  if(key==='?'){
   $('settings').open=true
