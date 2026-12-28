@@ -1,3 +1,4 @@
+import './tests/packages.mjs'
 import './tests/sounds.mjs'
 import './tests/contract.mjs'
 import assert from 'node:assert/strict'

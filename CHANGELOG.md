@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 4D · Versioned course packages · Unreleased
+
+- Added a deterministic core ZIP and optional language practice and collection audio packages. All share the Studio catalog fingerprint and stable IDs.
+- Added a release index, file sizes, SHA-256 checksums, reader requirements, provenance, review status and exact core dependencies.
+- Added local verification and a separate GitHub draft command requiring explicit distribution clearance. Public drafts exclude audio. No curriculum rights or release approvals have been granted.
+- Added tests for deterministic output, private field exclusion, invalid inputs, dependency changes, corruption and release permissions.
+
 ## Phase 4C · Approved audio integration
 
 - Extended the Malayalam Sounds reviewer to support collection-specific approval and ZIP export for all 11 collections. Private publication remains limited to the learner's Malayalam Sounds pilot.

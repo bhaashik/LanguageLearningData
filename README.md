@@ -106,6 +106,8 @@ Speech also requires authenticated POST /status returning JSON with model and nu
 
 ## Course ownership
 
+See [Versioned course packages](publishing/README.md) for local builds, verification and release clearance.
+
 Studio builds from its own [course sources and contract](content/README.md). The learner still has its original catalog until a future package integration. The following inventory describes where the initial snapshot came from.
 
 ## Source inventory
