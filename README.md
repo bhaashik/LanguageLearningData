@@ -133,3 +133,10 @@ node test.mjs
 The builder writes only to docs/. Tests check card coverage, validation and path uniqueness. They do not establish linguistic accuracy.
 
 Run `bash tests/standalone.sh` after committing to compare a clean build of HEAD with docs/. See [the compatibility checks](content/README.md) for browser upgrade testing.
+## Phase 7 · Malayalam Sounds
+
+Use [Review & publish](docs/sounds.html) after saving takes. Studio review flags do not grant permission to publish. Listen and approve individual takes, or explicitly accept approvals from the learner. Same-browser sharing uses IndexedDB on a common origin. Export an approved ZIP when the devices, origins or browser profiles differ. Decisions are local to the browser and bound to the audio bytes and slot. Load Studio takes again after editing.
+
+Publication uses a separate fine-grained GitHub token with Contents read and write limited to private bhaashik/BhaasaAudio. Confirm the replacements in the preview. Unselected published entries are preserved. Rejection does not remove previously published clips. Each learner uses read-only access and chooses when to refresh its offline copy.
+
+The independent build generates all 52 pilot jobs. Run `node tests/sounds.mjs` for approval tests. Optionally run `node sync-sounds.mjs /path/to/current/LanguageLearning` for a read-only interoperability check.

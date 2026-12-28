@@ -27,3 +27,14 @@ for(const [name,files] of Object.entries({...archives,practice:prompts})){
  await writeFile('docs/'+name+'.zip',new Uint8Array(await planZip(files).arrayBuffer()))
 }
 console.log('Built Studio',contract.contentVersion,fingerprint)
+
+// Preserve the learner's entry-first audition order across all four voice tracks.
+const pilot=plans['ml-phonetics']
+const items=new Map(courses.ml.items.map(item=>[item.id,item]))
+const jobs=[...pilot.clips].sort((a,b)=>a.order-b.order).map(clip=>{
+ const item=items.get(pilot.entries[clip.order-1].id)
+ const languageCode=clip.language.split('-')[0]
+ return {...clip,section:item.section,scope:languageCode==='en'?'translation':item.kind,
+  languageCode,voiceName:clip.gender==='male'?'Charon':'Kore'}
+})
+await writeFile('docs/sounds-plan.json',JSON.stringify(jobs))

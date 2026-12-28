@@ -31,7 +31,7 @@ const modes=['practice','audio','asr','ocr','mt']
 const all=new Map()
 for(const id in data.plans)for(const mode of modes)for(const task of units(data,...id.split("-"),mode))all.set(task.key,task)
 await new Promise(resolve=>{const cursor=store().openCursor();cursor.onsuccess=()=>{const c=cursor.result;if(!c)return resolve();if(c.value.reviewed)reviewed.add(c.key);c.continue()}})
-let lang='ml',section='words',audio=true,index=0,jobs,current,record,timer
+let lang='ml',section=location.hash==='#ml-phonetics'?'phonetics':'words',audio=true,index=0,jobs,current,record,timer
 function notify(msg){
  $('notice').textContent=msg
  clearTimeout(timer)
@@ -829,8 +829,10 @@ shortcuts.checked=localStorage.getItem('studio.shortcuts')!=='off'
 shortcuts.onchange=()=>localStorage.setItem('studio.shortcuts',shortcuts.checked?'on':'off')
 document.addEventListener('keydown',e=>{
  if(!shortcuts.checked||e.defaultPrevented||e.isComposing||e.repeat||e.ctrlKey||e.metaKey||e.altKey||
-    e.target.isContentEditable||e.target.closest('input,textarea,select,audio,video')||controller||loading)return
+    e.target.isContentEditable||e.target.closest('input,textarea,select,audio,video')||controller)return
  const key=e.key.toLowerCase()
+ // show() discards stale reads by revision. Keep rapid navigation responsive during IndexedDB reads.
+ if(loading&&key!=='arrowleft'&&key!=='arrowright')return
  if(recording&&key!=='r')return
  if(key==='?'){
   $('settings').open=true
