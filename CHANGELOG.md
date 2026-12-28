@@ -1,6 +1,6 @@
 # Changelog
 
-## Phase 4C · Approved audio integration · Unreleased
+## Phase 4C · Approved audio integration
 
 - Extended the Malayalam Sounds reviewer to support collection-specific approval and ZIP export for all 11 collections. Private publication remains limited to the learner's Malayalam Sounds pilot.
 - Bound decisions to collection, slot and recording bytes. Check for replacements and revoked decisions before export or publication. Preserve known Firebase and gateway provenance.
