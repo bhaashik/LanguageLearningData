@@ -1,6 +1,6 @@
 # Changelog
 
-## Phase 4D · Versioned course packages · Unreleased
+## Phase 4D · Versioned course packages
 
 - Added a deterministic core ZIP and optional language practice and collection audio packages. All share the Studio catalog fingerprint and stable IDs.
 - Added a release index, file sizes, SHA-256 checksums, reader requirements, provenance, review status and exact core dependencies.
