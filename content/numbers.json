@@ -1,0 +1,2302 @@
+[
+  {
+    "value": 1,
+    "digits": "1",
+    "malayalamDigits": "൧",
+    "english": "one",
+    "ml": "ഒന്ന്",
+    "iast": "onnŭ",
+    "ipa": "/onːɯ/",
+    "roman": "onnu",
+    "gloss": [
+      {
+        "iast": "onnŭ",
+        "roman": "onnu",
+        "meaning": "one"
+      }
+    ]
+  },
+  {
+    "value": 2,
+    "digits": "2",
+    "malayalamDigits": "൨",
+    "english": "two",
+    "ml": "രണ്ട്",
+    "iast": "raṇṭŭ",
+    "ipa": "/ɾɐɳɖɯ/",
+    "roman": "randu",
+    "gloss": [
+      {
+        "iast": "raṇṭŭ",
+        "roman": "randu",
+        "meaning": "two"
+      }
+    ]
+  },
+  {
+    "value": 3,
+    "digits": "3",
+    "malayalamDigits": "൩",
+    "english": "three",
+    "ml": "മൂന്ന്",
+    "iast": "mūnnŭ",
+    "ipa": "/muːnːɯ/",
+    "roman": "moonnu",
+    "gloss": [
+      {
+        "iast": "mūnnŭ",
+        "roman": "moonnu",
+        "meaning": "three"
+      }
+    ]
+  },
+  {
+    "value": 4,
+    "digits": "4",
+    "malayalamDigits": "൪",
+    "english": "four",
+    "ml": "നാല്",
+    "iast": "nālŭ",
+    "ipa": "/naːlɯ/",
+    "roman": "naalu",
+    "gloss": [
+      {
+        "iast": "nālŭ",
+        "roman": "naalu",
+        "meaning": "four"
+      }
+    ]
+  },
+  {
+    "value": 5,
+    "digits": "5",
+    "malayalamDigits": "൫",
+    "english": "five",
+    "ml": "അഞ്ച്",
+    "iast": "añcŭ",
+    "ipa": "/ɐɲd͡ʒɯ/",
+    "roman": "anju",
+    "gloss": [
+      {
+        "iast": "añcŭ",
+        "roman": "anju",
+        "meaning": "five"
+      }
+    ]
+  },
+  {
+    "value": 6,
+    "digits": "6",
+    "malayalamDigits": "൬",
+    "english": "six",
+    "ml": "ആറ്",
+    "iast": "āṟŭ",
+    "ipa": "/aːrɯ/",
+    "roman": "aaru",
+    "gloss": [
+      {
+        "iast": "āṟŭ",
+        "roman": "aaru",
+        "meaning": "six"
+      }
+    ]
+  },
+  {
+    "value": 7,
+    "digits": "7",
+    "malayalamDigits": "൭",
+    "english": "seven",
+    "ml": "ഏഴ്",
+    "iast": "ēḻŭ",
+    "ipa": "/eːɻɯ/",
+    "roman": "ezhu",
+    "gloss": [
+      {
+        "iast": "ēḻŭ",
+        "roman": "ezhu",
+        "meaning": "seven"
+      }
+    ]
+  },
+  {
+    "value": 8,
+    "digits": "8",
+    "malayalamDigits": "൮",
+    "english": "eight",
+    "ml": "എട്ട്",
+    "iast": "eṭṭŭ",
+    "ipa": "/eʈːɯ/",
+    "roman": "ettu",
+    "gloss": [
+      {
+        "iast": "eṭṭŭ",
+        "roman": "ettu",
+        "meaning": "eight"
+      }
+    ]
+  },
+  {
+    "value": 9,
+    "digits": "9",
+    "malayalamDigits": "൯",
+    "english": "nine",
+    "ml": "ഒമ്പത്",
+    "iast": "ompatŭ",
+    "ipa": "/ombɐd̪ɯ/",
+    "roman": "ombathu",
+    "gloss": [
+      {
+        "iast": "ompatŭ",
+        "roman": "ombathu",
+        "meaning": "nine"
+      }
+    ]
+  },
+  {
+    "value": 10,
+    "digits": "10",
+    "malayalamDigits": "൧൦",
+    "english": "ten",
+    "ml": "പത്ത്",
+    "iast": "pattŭ",
+    "ipa": "/pɐt̪ːɯ/",
+    "roman": "paththu",
+    "gloss": [
+      {
+        "iast": "pattŭ",
+        "roman": "paththu",
+        "meaning": "ten"
+      }
+    ]
+  },
+  {
+    "value": 11,
+    "digits": "11",
+    "malayalamDigits": "൧൧",
+    "english": "eleven",
+    "ml": "പതിനൊന്ന്",
+    "iast": "patinonnŭ",
+    "ipa": "/pɐd̪inonːɯ/",
+    "roman": "pathinonnu",
+    "gloss": [
+      {
+        "iast": "patinonnŭ",
+        "roman": "pathinonnu",
+        "meaning": "eleven"
+      }
+    ]
+  },
+  {
+    "value": 12,
+    "digits": "12",
+    "malayalamDigits": "൧൨",
+    "english": "twelve",
+    "ml": "പന്ത്രണ്ട്",
+    "iast": "pantraṇṭŭ",
+    "ipa": "/pɐnd̪ɾɐɳɖɯ/",
+    "roman": "panthrandu",
+    "gloss": [
+      {
+        "iast": "pantraṇṭŭ",
+        "roman": "panthrandu",
+        "meaning": "twelve"
+      }
+    ]
+  },
+  {
+    "value": 13,
+    "digits": "13",
+    "malayalamDigits": "൧൩",
+    "english": "thirteen",
+    "ml": "പതിമൂന്ന്",
+    "iast": "patimūnnŭ",
+    "ipa": "/pɐd̪imuːnːɯ/",
+    "roman": "pathimoonnu",
+    "gloss": [
+      {
+        "iast": "patimūnnŭ",
+        "roman": "pathimoonnu",
+        "meaning": "thirteen"
+      }
+    ]
+  },
+  {
+    "value": 14,
+    "digits": "14",
+    "malayalamDigits": "൧൪",
+    "english": "fourteen",
+    "ml": "പതിനാല്",
+    "iast": "patinālŭ",
+    "ipa": "/pɐd̪inaːlɯ/",
+    "roman": "pathinaalu",
+    "gloss": [
+      {
+        "iast": "patinālŭ",
+        "roman": "pathinaalu",
+        "meaning": "fourteen"
+      }
+    ]
+  },
+  {
+    "value": 15,
+    "digits": "15",
+    "malayalamDigits": "൧൫",
+    "english": "fifteen",
+    "ml": "പതിനഞ്ച്",
+    "iast": "patinañcŭ",
+    "ipa": "/pɐd̪inɐɲd͡ʒɯ/",
+    "roman": "pathinanju",
+    "gloss": [
+      {
+        "iast": "patinañcŭ",
+        "roman": "pathinanju",
+        "meaning": "fifteen"
+      }
+    ]
+  },
+  {
+    "value": 16,
+    "digits": "16",
+    "malayalamDigits": "൧൬",
+    "english": "sixteen",
+    "ml": "പതിനാറ്",
+    "iast": "patināṟŭ",
+    "ipa": "/pɐd̪inaːrɯ/",
+    "roman": "pathinaaru",
+    "gloss": [
+      {
+        "iast": "patināṟŭ",
+        "roman": "pathinaaru",
+        "meaning": "sixteen"
+      }
+    ]
+  },
+  {
+    "value": 17,
+    "digits": "17",
+    "malayalamDigits": "൧൭",
+    "english": "seventeen",
+    "ml": "പതിനേഴ്",
+    "iast": "patinēḻŭ",
+    "ipa": "/pɐd̪ineːɻɯ/",
+    "roman": "pathinezhu",
+    "gloss": [
+      {
+        "iast": "patinēḻŭ",
+        "roman": "pathinezhu",
+        "meaning": "seventeen"
+      }
+    ]
+  },
+  {
+    "value": 18,
+    "digits": "18",
+    "malayalamDigits": "൧൮",
+    "english": "eighteen",
+    "ml": "പതിനെട്ട്",
+    "iast": "patineṭṭŭ",
+    "ipa": "/pɐd̪ineʈːɯ/",
+    "roman": "pathinettu",
+    "gloss": [
+      {
+        "iast": "patineṭṭŭ",
+        "roman": "pathinettu",
+        "meaning": "eighteen"
+      }
+    ]
+  },
+  {
+    "value": 19,
+    "digits": "19",
+    "malayalamDigits": "൧൯",
+    "english": "nineteen",
+    "ml": "പത്തൊമ്പത്",
+    "iast": "pattompatŭ",
+    "ipa": "/pɐt̪ːombɐd̪ɯ/",
+    "roman": "paththombathu",
+    "gloss": [
+      {
+        "iast": "pattompatŭ",
+        "roman": "paththombathu",
+        "meaning": "nineteen"
+      }
+    ]
+  },
+  {
+    "value": 20,
+    "digits": "20",
+    "malayalamDigits": "൨൦",
+    "english": "twenty",
+    "ml": "ഇരുപത്",
+    "iast": "irupatŭ",
+    "ipa": "/iɾupɐd̪ɯ/",
+    "roman": "irupathu",
+    "gloss": [
+      {
+        "iast": "irupatŭ",
+        "roman": "irupathu",
+        "meaning": "twenty"
+      }
+    ]
+  },
+  {
+    "value": 21,
+    "digits": "21",
+    "malayalamDigits": "൨൧",
+    "english": "twenty-one",
+    "ml": "ഇരുപത്തിയൊന്ന്",
+    "iast": "irupattiyonnŭ",
+    "ipa": "/iɾupɐt̪ːijonːɯ/",
+    "roman": "irupaththiyonnu",
+    "gloss": [
+      {
+        "iast": "irupatti",
+        "roman": "irupaththi",
+        "meaning": "twenty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "onnŭ",
+        "roman": "onnu",
+        "meaning": "one"
+      }
+    ]
+  },
+  {
+    "value": 22,
+    "digits": "22",
+    "malayalamDigits": "൨൨",
+    "english": "twenty-two",
+    "ml": "ഇരുപത്തിരണ്ട്",
+    "iast": "irupattiraṇṭŭ",
+    "ipa": "/iɾupɐt̪ːiɾɐɳɖɯ/",
+    "roman": "irupaththirandu",
+    "gloss": [
+      {
+        "iast": "irupatti",
+        "roman": "irupaththi",
+        "meaning": "twenty"
+      },
+      {
+        "iast": "raṇṭŭ",
+        "roman": "randu",
+        "meaning": "two"
+      }
+    ]
+  },
+  {
+    "value": 23,
+    "digits": "23",
+    "malayalamDigits": "൨൩",
+    "english": "twenty-three",
+    "ml": "ഇരുപത്തിമൂന്ന്",
+    "iast": "irupattimūnnŭ",
+    "ipa": "/iɾupɐt̪ːimuːnːɯ/",
+    "roman": "irupaththimoonnu",
+    "gloss": [
+      {
+        "iast": "irupatti",
+        "roman": "irupaththi",
+        "meaning": "twenty"
+      },
+      {
+        "iast": "mūnnŭ",
+        "roman": "moonnu",
+        "meaning": "three"
+      }
+    ]
+  },
+  {
+    "value": 24,
+    "digits": "24",
+    "malayalamDigits": "൨൪",
+    "english": "twenty-four",
+    "ml": "ഇരുപത്തിനാല്",
+    "iast": "irupattinālŭ",
+    "ipa": "/iɾupɐt̪ːinaːlɯ/",
+    "roman": "irupaththinaalu",
+    "gloss": [
+      {
+        "iast": "irupatti",
+        "roman": "irupaththi",
+        "meaning": "twenty"
+      },
+      {
+        "iast": "nālŭ",
+        "roman": "naalu",
+        "meaning": "four"
+      }
+    ]
+  },
+  {
+    "value": 25,
+    "digits": "25",
+    "malayalamDigits": "൨൫",
+    "english": "twenty-five",
+    "ml": "ഇരുപത്തിയഞ്ച്",
+    "iast": "irupattiyañcŭ",
+    "ipa": "/iɾupɐt̪ːijɐɲd͡ʒɯ/",
+    "roman": "irupaththiyanju",
+    "gloss": [
+      {
+        "iast": "irupatti",
+        "roman": "irupaththi",
+        "meaning": "twenty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "añcŭ",
+        "roman": "anju",
+        "meaning": "five"
+      }
+    ]
+  },
+  {
+    "value": 26,
+    "digits": "26",
+    "malayalamDigits": "൨൬",
+    "english": "twenty-six",
+    "ml": "ഇരുപത്തിയാറ്",
+    "iast": "irupattiyāṟŭ",
+    "ipa": "/iɾupɐt̪ːijaːrɯ/",
+    "roman": "irupaththiyaaru",
+    "gloss": [
+      {
+        "iast": "irupatti",
+        "roman": "irupaththi",
+        "meaning": "twenty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "āṟŭ",
+        "roman": "aaru",
+        "meaning": "six"
+      }
+    ]
+  },
+  {
+    "value": 27,
+    "digits": "27",
+    "malayalamDigits": "൨൭",
+    "english": "twenty-seven",
+    "ml": "ഇരുപത്തിയേഴ്",
+    "iast": "irupattiyēḻŭ",
+    "ipa": "/iɾupɐt̪ːijeːɻɯ/",
+    "roman": "irupaththiyezhu",
+    "gloss": [
+      {
+        "iast": "irupatti",
+        "roman": "irupaththi",
+        "meaning": "twenty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "ēḻŭ",
+        "roman": "ezhu",
+        "meaning": "seven"
+      }
+    ]
+  },
+  {
+    "value": 28,
+    "digits": "28",
+    "malayalamDigits": "൨൮",
+    "english": "twenty-eight",
+    "ml": "ഇരുപത്തിയെട്ട്",
+    "iast": "irupattiyeṭṭŭ",
+    "ipa": "/iɾupɐt̪ːijeʈːɯ/",
+    "roman": "irupaththiyettu",
+    "gloss": [
+      {
+        "iast": "irupatti",
+        "roman": "irupaththi",
+        "meaning": "twenty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "eṭṭŭ",
+        "roman": "ettu",
+        "meaning": "eight"
+      }
+    ]
+  },
+  {
+    "value": 29,
+    "digits": "29",
+    "malayalamDigits": "൨൯",
+    "english": "twenty-nine",
+    "ml": "ഇരുപത്തിയൊമ്പത്",
+    "iast": "irupattiyompatŭ",
+    "ipa": "/iɾupɐt̪ːijombɐd̪ɯ/",
+    "roman": "irupaththiyombathu",
+    "gloss": [
+      {
+        "iast": "irupatti",
+        "roman": "irupaththi",
+        "meaning": "twenty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "ompatŭ",
+        "roman": "ombathu",
+        "meaning": "nine"
+      }
+    ]
+  },
+  {
+    "value": 30,
+    "digits": "30",
+    "malayalamDigits": "൩൦",
+    "english": "thirty",
+    "ml": "മുപ്പത്",
+    "iast": "muppatŭ",
+    "ipa": "/mupːɐd̪ɯ/",
+    "roman": "muppathu",
+    "gloss": [
+      {
+        "iast": "muppatŭ",
+        "roman": "muppathu",
+        "meaning": "thirty"
+      }
+    ]
+  },
+  {
+    "value": 31,
+    "digits": "31",
+    "malayalamDigits": "൩൧",
+    "english": "thirty-one",
+    "ml": "മുപ്പത്തിയൊന്ന്",
+    "iast": "muppattiyonnŭ",
+    "ipa": "/mupːɐt̪ːijonːɯ/",
+    "roman": "muppaththiyonnu",
+    "gloss": [
+      {
+        "iast": "muppatti",
+        "roman": "muppaththi",
+        "meaning": "thirty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "onnŭ",
+        "roman": "onnu",
+        "meaning": "one"
+      }
+    ]
+  },
+  {
+    "value": 32,
+    "digits": "32",
+    "malayalamDigits": "൩൨",
+    "english": "thirty-two",
+    "ml": "മുപ്പത്തിരണ്ട്",
+    "iast": "muppattiraṇṭŭ",
+    "ipa": "/mupːɐt̪ːiɾɐɳɖɯ/",
+    "roman": "muppaththirandu",
+    "gloss": [
+      {
+        "iast": "muppatti",
+        "roman": "muppaththi",
+        "meaning": "thirty"
+      },
+      {
+        "iast": "raṇṭŭ",
+        "roman": "randu",
+        "meaning": "two"
+      }
+    ]
+  },
+  {
+    "value": 33,
+    "digits": "33",
+    "malayalamDigits": "൩൩",
+    "english": "thirty-three",
+    "ml": "മുപ്പത്തിമൂന്ന്",
+    "iast": "muppattimūnnŭ",
+    "ipa": "/mupːɐt̪ːimuːnːɯ/",
+    "roman": "muppaththimoonnu",
+    "gloss": [
+      {
+        "iast": "muppatti",
+        "roman": "muppaththi",
+        "meaning": "thirty"
+      },
+      {
+        "iast": "mūnnŭ",
+        "roman": "moonnu",
+        "meaning": "three"
+      }
+    ]
+  },
+  {
+    "value": 34,
+    "digits": "34",
+    "malayalamDigits": "൩൪",
+    "english": "thirty-four",
+    "ml": "മുപ്പത്തിനാല്",
+    "iast": "muppattinālŭ",
+    "ipa": "/mupːɐt̪ːinaːlɯ/",
+    "roman": "muppaththinaalu",
+    "gloss": [
+      {
+        "iast": "muppatti",
+        "roman": "muppaththi",
+        "meaning": "thirty"
+      },
+      {
+        "iast": "nālŭ",
+        "roman": "naalu",
+        "meaning": "four"
+      }
+    ]
+  },
+  {
+    "value": 35,
+    "digits": "35",
+    "malayalamDigits": "൩൫",
+    "english": "thirty-five",
+    "ml": "മുപ്പത്തിയഞ്ച്",
+    "iast": "muppattiyañcŭ",
+    "ipa": "/mupːɐt̪ːijɐɲd͡ʒɯ/",
+    "roman": "muppaththiyanju",
+    "gloss": [
+      {
+        "iast": "muppatti",
+        "roman": "muppaththi",
+        "meaning": "thirty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "añcŭ",
+        "roman": "anju",
+        "meaning": "five"
+      }
+    ]
+  },
+  {
+    "value": 36,
+    "digits": "36",
+    "malayalamDigits": "൩൬",
+    "english": "thirty-six",
+    "ml": "മുപ്പത്തിയാറ്",
+    "iast": "muppattiyāṟŭ",
+    "ipa": "/mupːɐt̪ːijaːrɯ/",
+    "roman": "muppaththiyaaru",
+    "gloss": [
+      {
+        "iast": "muppatti",
+        "roman": "muppaththi",
+        "meaning": "thirty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "āṟŭ",
+        "roman": "aaru",
+        "meaning": "six"
+      }
+    ]
+  },
+  {
+    "value": 37,
+    "digits": "37",
+    "malayalamDigits": "൩൭",
+    "english": "thirty-seven",
+    "ml": "മുപ്പത്തിയേഴ്",
+    "iast": "muppattiyēḻŭ",
+    "ipa": "/mupːɐt̪ːijeːɻɯ/",
+    "roman": "muppaththiyezhu",
+    "gloss": [
+      {
+        "iast": "muppatti",
+        "roman": "muppaththi",
+        "meaning": "thirty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "ēḻŭ",
+        "roman": "ezhu",
+        "meaning": "seven"
+      }
+    ]
+  },
+  {
+    "value": 38,
+    "digits": "38",
+    "malayalamDigits": "൩൮",
+    "english": "thirty-eight",
+    "ml": "മുപ്പത്തിയെട്ട്",
+    "iast": "muppattiyeṭṭŭ",
+    "ipa": "/mupːɐt̪ːijeʈːɯ/",
+    "roman": "muppaththiyettu",
+    "gloss": [
+      {
+        "iast": "muppatti",
+        "roman": "muppaththi",
+        "meaning": "thirty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "eṭṭŭ",
+        "roman": "ettu",
+        "meaning": "eight"
+      }
+    ]
+  },
+  {
+    "value": 39,
+    "digits": "39",
+    "malayalamDigits": "൩൯",
+    "english": "thirty-nine",
+    "ml": "മുപ്പത്തിയൊമ്പത്",
+    "iast": "muppattiyompatŭ",
+    "ipa": "/mupːɐt̪ːijombɐd̪ɯ/",
+    "roman": "muppaththiyombathu",
+    "gloss": [
+      {
+        "iast": "muppatti",
+        "roman": "muppaththi",
+        "meaning": "thirty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "ompatŭ",
+        "roman": "ombathu",
+        "meaning": "nine"
+      }
+    ]
+  },
+  {
+    "value": 40,
+    "digits": "40",
+    "malayalamDigits": "൪൦",
+    "english": "forty",
+    "ml": "നാല്പത്",
+    "iast": "nālpatŭ",
+    "ipa": "/naːlpɐd̪ɯ/",
+    "roman": "naalpathu",
+    "gloss": [
+      {
+        "iast": "nālpatŭ",
+        "roman": "naalpathu",
+        "meaning": "forty"
+      }
+    ]
+  },
+  {
+    "value": 41,
+    "digits": "41",
+    "malayalamDigits": "൪൧",
+    "english": "forty-one",
+    "ml": "നാല്പത്തിയൊന്ന്",
+    "iast": "nālpattiyonnŭ",
+    "ipa": "/naːlpɐt̪ːijonːɯ/",
+    "roman": "naalpaththiyonnu",
+    "gloss": [
+      {
+        "iast": "nālpatti",
+        "roman": "naalpaththi",
+        "meaning": "forty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "onnŭ",
+        "roman": "onnu",
+        "meaning": "one"
+      }
+    ]
+  },
+  {
+    "value": 42,
+    "digits": "42",
+    "malayalamDigits": "൪൨",
+    "english": "forty-two",
+    "ml": "നാല്പത്തിരണ്ട്",
+    "iast": "nālpattiraṇṭŭ",
+    "ipa": "/naːlpɐt̪ːiɾɐɳɖɯ/",
+    "roman": "naalpaththirandu",
+    "gloss": [
+      {
+        "iast": "nālpatti",
+        "roman": "naalpaththi",
+        "meaning": "forty"
+      },
+      {
+        "iast": "raṇṭŭ",
+        "roman": "randu",
+        "meaning": "two"
+      }
+    ]
+  },
+  {
+    "value": 43,
+    "digits": "43",
+    "malayalamDigits": "൪൩",
+    "english": "forty-three",
+    "ml": "നാല്പത്തിമൂന്ന്",
+    "iast": "nālpattimūnnŭ",
+    "ipa": "/naːlpɐt̪ːimuːnːɯ/",
+    "roman": "naalpaththimoonnu",
+    "gloss": [
+      {
+        "iast": "nālpatti",
+        "roman": "naalpaththi",
+        "meaning": "forty"
+      },
+      {
+        "iast": "mūnnŭ",
+        "roman": "moonnu",
+        "meaning": "three"
+      }
+    ]
+  },
+  {
+    "value": 44,
+    "digits": "44",
+    "malayalamDigits": "൪൪",
+    "english": "forty-four",
+    "ml": "നാല്പത്തിനാല്",
+    "iast": "nālpattinālŭ",
+    "ipa": "/naːlpɐt̪ːinaːlɯ/",
+    "roman": "naalpaththinaalu",
+    "gloss": [
+      {
+        "iast": "nālpatti",
+        "roman": "naalpaththi",
+        "meaning": "forty"
+      },
+      {
+        "iast": "nālŭ",
+        "roman": "naalu",
+        "meaning": "four"
+      }
+    ]
+  },
+  {
+    "value": 45,
+    "digits": "45",
+    "malayalamDigits": "൪൫",
+    "english": "forty-five",
+    "ml": "നാല്പത്തിയഞ്ച്",
+    "iast": "nālpattiyañcŭ",
+    "ipa": "/naːlpɐt̪ːijɐɲd͡ʒɯ/",
+    "roman": "naalpaththiyanju",
+    "gloss": [
+      {
+        "iast": "nālpatti",
+        "roman": "naalpaththi",
+        "meaning": "forty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "añcŭ",
+        "roman": "anju",
+        "meaning": "five"
+      }
+    ]
+  },
+  {
+    "value": 46,
+    "digits": "46",
+    "malayalamDigits": "൪൬",
+    "english": "forty-six",
+    "ml": "നാല്പത്തിയാറ്",
+    "iast": "nālpattiyāṟŭ",
+    "ipa": "/naːlpɐt̪ːijaːrɯ/",
+    "roman": "naalpaththiyaaru",
+    "gloss": [
+      {
+        "iast": "nālpatti",
+        "roman": "naalpaththi",
+        "meaning": "forty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "āṟŭ",
+        "roman": "aaru",
+        "meaning": "six"
+      }
+    ]
+  },
+  {
+    "value": 47,
+    "digits": "47",
+    "malayalamDigits": "൪൭",
+    "english": "forty-seven",
+    "ml": "നാല്പത്തിയേഴ്",
+    "iast": "nālpattiyēḻŭ",
+    "ipa": "/naːlpɐt̪ːijeːɻɯ/",
+    "roman": "naalpaththiyezhu",
+    "gloss": [
+      {
+        "iast": "nālpatti",
+        "roman": "naalpaththi",
+        "meaning": "forty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "ēḻŭ",
+        "roman": "ezhu",
+        "meaning": "seven"
+      }
+    ]
+  },
+  {
+    "value": 48,
+    "digits": "48",
+    "malayalamDigits": "൪൮",
+    "english": "forty-eight",
+    "ml": "നാല്പത്തിയെട്ട്",
+    "iast": "nālpattiyeṭṭŭ",
+    "ipa": "/naːlpɐt̪ːijeʈːɯ/",
+    "roman": "naalpaththiyettu",
+    "gloss": [
+      {
+        "iast": "nālpatti",
+        "roman": "naalpaththi",
+        "meaning": "forty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "eṭṭŭ",
+        "roman": "ettu",
+        "meaning": "eight"
+      }
+    ]
+  },
+  {
+    "value": 49,
+    "digits": "49",
+    "malayalamDigits": "൪൯",
+    "english": "forty-nine",
+    "ml": "നാല്പത്തിയൊമ്പത്",
+    "iast": "nālpattiyompatŭ",
+    "ipa": "/naːlpɐt̪ːijombɐd̪ɯ/",
+    "roman": "naalpaththiyombathu",
+    "gloss": [
+      {
+        "iast": "nālpatti",
+        "roman": "naalpaththi",
+        "meaning": "forty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "ompatŭ",
+        "roman": "ombathu",
+        "meaning": "nine"
+      }
+    ]
+  },
+  {
+    "value": 50,
+    "digits": "50",
+    "malayalamDigits": "൫൦",
+    "english": "fifty",
+    "ml": "അമ്പത്",
+    "iast": "ampatŭ",
+    "ipa": "/ɐmbɐd̪ɯ/",
+    "roman": "ambathu",
+    "gloss": [
+      {
+        "iast": "ampatŭ",
+        "roman": "ambathu",
+        "meaning": "fifty"
+      }
+    ]
+  },
+  {
+    "value": 51,
+    "digits": "51",
+    "malayalamDigits": "൫൧",
+    "english": "fifty-one",
+    "ml": "അമ്പത്തിയൊന്ന്",
+    "iast": "ampattiyonnŭ",
+    "ipa": "/ɐmbɐt̪ːijonːɯ/",
+    "roman": "ambaththiyonnu",
+    "gloss": [
+      {
+        "iast": "ampatti",
+        "roman": "ambaththi",
+        "meaning": "fifty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "onnŭ",
+        "roman": "onnu",
+        "meaning": "one"
+      }
+    ]
+  },
+  {
+    "value": 52,
+    "digits": "52",
+    "malayalamDigits": "൫൨",
+    "english": "fifty-two",
+    "ml": "അമ്പത്തിരണ്ട്",
+    "iast": "ampattiraṇṭŭ",
+    "ipa": "/ɐmbɐt̪ːiɾɐɳɖɯ/",
+    "roman": "ambaththirandu",
+    "gloss": [
+      {
+        "iast": "ampatti",
+        "roman": "ambaththi",
+        "meaning": "fifty"
+      },
+      {
+        "iast": "raṇṭŭ",
+        "roman": "randu",
+        "meaning": "two"
+      }
+    ]
+  },
+  {
+    "value": 53,
+    "digits": "53",
+    "malayalamDigits": "൫൩",
+    "english": "fifty-three",
+    "ml": "അമ്പത്തിമൂന്ന്",
+    "iast": "ampattimūnnŭ",
+    "ipa": "/ɐmbɐt̪ːimuːnːɯ/",
+    "roman": "ambaththimoonnu",
+    "gloss": [
+      {
+        "iast": "ampatti",
+        "roman": "ambaththi",
+        "meaning": "fifty"
+      },
+      {
+        "iast": "mūnnŭ",
+        "roman": "moonnu",
+        "meaning": "three"
+      }
+    ]
+  },
+  {
+    "value": 54,
+    "digits": "54",
+    "malayalamDigits": "൫൪",
+    "english": "fifty-four",
+    "ml": "അമ്പത്തിനാല്",
+    "iast": "ampattinālŭ",
+    "ipa": "/ɐmbɐt̪ːinaːlɯ/",
+    "roman": "ambaththinaalu",
+    "gloss": [
+      {
+        "iast": "ampatti",
+        "roman": "ambaththi",
+        "meaning": "fifty"
+      },
+      {
+        "iast": "nālŭ",
+        "roman": "naalu",
+        "meaning": "four"
+      }
+    ]
+  },
+  {
+    "value": 55,
+    "digits": "55",
+    "malayalamDigits": "൫൫",
+    "english": "fifty-five",
+    "ml": "അമ്പത്തിയഞ്ച്",
+    "iast": "ampattiyañcŭ",
+    "ipa": "/ɐmbɐt̪ːijɐɲd͡ʒɯ/",
+    "roman": "ambaththiyanju",
+    "gloss": [
+      {
+        "iast": "ampatti",
+        "roman": "ambaththi",
+        "meaning": "fifty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "añcŭ",
+        "roman": "anju",
+        "meaning": "five"
+      }
+    ]
+  },
+  {
+    "value": 56,
+    "digits": "56",
+    "malayalamDigits": "൫൬",
+    "english": "fifty-six",
+    "ml": "അമ്പത്തിയാറ്",
+    "iast": "ampattiyāṟŭ",
+    "ipa": "/ɐmbɐt̪ːijaːrɯ/",
+    "roman": "ambaththiyaaru",
+    "gloss": [
+      {
+        "iast": "ampatti",
+        "roman": "ambaththi",
+        "meaning": "fifty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "āṟŭ",
+        "roman": "aaru",
+        "meaning": "six"
+      }
+    ]
+  },
+  {
+    "value": 57,
+    "digits": "57",
+    "malayalamDigits": "൫൭",
+    "english": "fifty-seven",
+    "ml": "അമ്പത്തിയേഴ്",
+    "iast": "ampattiyēḻŭ",
+    "ipa": "/ɐmbɐt̪ːijeːɻɯ/",
+    "roman": "ambaththiyezhu",
+    "gloss": [
+      {
+        "iast": "ampatti",
+        "roman": "ambaththi",
+        "meaning": "fifty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "ēḻŭ",
+        "roman": "ezhu",
+        "meaning": "seven"
+      }
+    ]
+  },
+  {
+    "value": 58,
+    "digits": "58",
+    "malayalamDigits": "൫൮",
+    "english": "fifty-eight",
+    "ml": "അമ്പത്തിയെട്ട്",
+    "iast": "ampattiyeṭṭŭ",
+    "ipa": "/ɐmbɐt̪ːijeʈːɯ/",
+    "roman": "ambaththiyettu",
+    "gloss": [
+      {
+        "iast": "ampatti",
+        "roman": "ambaththi",
+        "meaning": "fifty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "eṭṭŭ",
+        "roman": "ettu",
+        "meaning": "eight"
+      }
+    ]
+  },
+  {
+    "value": 59,
+    "digits": "59",
+    "malayalamDigits": "൫൯",
+    "english": "fifty-nine",
+    "ml": "അമ്പത്തിയൊമ്പത്",
+    "iast": "ampattiyompatŭ",
+    "ipa": "/ɐmbɐt̪ːijombɐd̪ɯ/",
+    "roman": "ambaththiyombathu",
+    "gloss": [
+      {
+        "iast": "ampatti",
+        "roman": "ambaththi",
+        "meaning": "fifty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "ompatŭ",
+        "roman": "ombathu",
+        "meaning": "nine"
+      }
+    ]
+  },
+  {
+    "value": 60,
+    "digits": "60",
+    "malayalamDigits": "൬൦",
+    "english": "sixty",
+    "ml": "അറുപത്",
+    "iast": "aṟupatŭ",
+    "ipa": "/ɐrupɐd̪ɯ/",
+    "roman": "arupathu",
+    "gloss": [
+      {
+        "iast": "aṟupatŭ",
+        "roman": "arupathu",
+        "meaning": "sixty"
+      }
+    ]
+  },
+  {
+    "value": 61,
+    "digits": "61",
+    "malayalamDigits": "൬൧",
+    "english": "sixty-one",
+    "ml": "അറുപത്തിയൊന്ന്",
+    "iast": "aṟupattiyonnŭ",
+    "ipa": "/ɐrupɐt̪ːijonːɯ/",
+    "roman": "arupaththiyonnu",
+    "gloss": [
+      {
+        "iast": "aṟupatti",
+        "roman": "arupaththi",
+        "meaning": "sixty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "onnŭ",
+        "roman": "onnu",
+        "meaning": "one"
+      }
+    ]
+  },
+  {
+    "value": 62,
+    "digits": "62",
+    "malayalamDigits": "൬൨",
+    "english": "sixty-two",
+    "ml": "അറുപത്തിരണ്ട്",
+    "iast": "aṟupattiraṇṭŭ",
+    "ipa": "/ɐrupɐt̪ːiɾɐɳɖɯ/",
+    "roman": "arupaththirandu",
+    "gloss": [
+      {
+        "iast": "aṟupatti",
+        "roman": "arupaththi",
+        "meaning": "sixty"
+      },
+      {
+        "iast": "raṇṭŭ",
+        "roman": "randu",
+        "meaning": "two"
+      }
+    ]
+  },
+  {
+    "value": 63,
+    "digits": "63",
+    "malayalamDigits": "൬൩",
+    "english": "sixty-three",
+    "ml": "അറുപത്തിമൂന്ന്",
+    "iast": "aṟupattimūnnŭ",
+    "ipa": "/ɐrupɐt̪ːimuːnːɯ/",
+    "roman": "arupaththimoonnu",
+    "gloss": [
+      {
+        "iast": "aṟupatti",
+        "roman": "arupaththi",
+        "meaning": "sixty"
+      },
+      {
+        "iast": "mūnnŭ",
+        "roman": "moonnu",
+        "meaning": "three"
+      }
+    ]
+  },
+  {
+    "value": 64,
+    "digits": "64",
+    "malayalamDigits": "൬൪",
+    "english": "sixty-four",
+    "ml": "അറുപത്തിനാല്",
+    "iast": "aṟupattinālŭ",
+    "ipa": "/ɐrupɐt̪ːinaːlɯ/",
+    "roman": "arupaththinaalu",
+    "gloss": [
+      {
+        "iast": "aṟupatti",
+        "roman": "arupaththi",
+        "meaning": "sixty"
+      },
+      {
+        "iast": "nālŭ",
+        "roman": "naalu",
+        "meaning": "four"
+      }
+    ]
+  },
+  {
+    "value": 65,
+    "digits": "65",
+    "malayalamDigits": "൬൫",
+    "english": "sixty-five",
+    "ml": "അറുപത്തിയഞ്ച്",
+    "iast": "aṟupattiyañcŭ",
+    "ipa": "/ɐrupɐt̪ːijɐɲd͡ʒɯ/",
+    "roman": "arupaththiyanju",
+    "gloss": [
+      {
+        "iast": "aṟupatti",
+        "roman": "arupaththi",
+        "meaning": "sixty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "añcŭ",
+        "roman": "anju",
+        "meaning": "five"
+      }
+    ]
+  },
+  {
+    "value": 66,
+    "digits": "66",
+    "malayalamDigits": "൬൬",
+    "english": "sixty-six",
+    "ml": "അറുപത്തിയാറ്",
+    "iast": "aṟupattiyāṟŭ",
+    "ipa": "/ɐrupɐt̪ːijaːrɯ/",
+    "roman": "arupaththiyaaru",
+    "gloss": [
+      {
+        "iast": "aṟupatti",
+        "roman": "arupaththi",
+        "meaning": "sixty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "āṟŭ",
+        "roman": "aaru",
+        "meaning": "six"
+      }
+    ]
+  },
+  {
+    "value": 67,
+    "digits": "67",
+    "malayalamDigits": "൬൭",
+    "english": "sixty-seven",
+    "ml": "അറുപത്തിയേഴ്",
+    "iast": "aṟupattiyēḻŭ",
+    "ipa": "/ɐrupɐt̪ːijeːɻɯ/",
+    "roman": "arupaththiyezhu",
+    "gloss": [
+      {
+        "iast": "aṟupatti",
+        "roman": "arupaththi",
+        "meaning": "sixty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "ēḻŭ",
+        "roman": "ezhu",
+        "meaning": "seven"
+      }
+    ]
+  },
+  {
+    "value": 68,
+    "digits": "68",
+    "malayalamDigits": "൬൮",
+    "english": "sixty-eight",
+    "ml": "അറുപത്തിയെട്ട്",
+    "iast": "aṟupattiyeṭṭŭ",
+    "ipa": "/ɐrupɐt̪ːijeʈːɯ/",
+    "roman": "arupaththiyettu",
+    "gloss": [
+      {
+        "iast": "aṟupatti",
+        "roman": "arupaththi",
+        "meaning": "sixty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "eṭṭŭ",
+        "roman": "ettu",
+        "meaning": "eight"
+      }
+    ]
+  },
+  {
+    "value": 69,
+    "digits": "69",
+    "malayalamDigits": "൬൯",
+    "english": "sixty-nine",
+    "ml": "അറുപത്തിയൊമ്പത്",
+    "iast": "aṟupattiyompatŭ",
+    "ipa": "/ɐrupɐt̪ːijombɐd̪ɯ/",
+    "roman": "arupaththiyombathu",
+    "gloss": [
+      {
+        "iast": "aṟupatti",
+        "roman": "arupaththi",
+        "meaning": "sixty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "ompatŭ",
+        "roman": "ombathu",
+        "meaning": "nine"
+      }
+    ]
+  },
+  {
+    "value": 70,
+    "digits": "70",
+    "malayalamDigits": "൭൦",
+    "english": "seventy",
+    "ml": "എഴുപത്",
+    "iast": "eḻupatŭ",
+    "ipa": "/eɻupɐd̪ɯ/",
+    "roman": "ezhupathu",
+    "gloss": [
+      {
+        "iast": "eḻupatŭ",
+        "roman": "ezhupathu",
+        "meaning": "seventy"
+      }
+    ]
+  },
+  {
+    "value": 71,
+    "digits": "71",
+    "malayalamDigits": "൭൧",
+    "english": "seventy-one",
+    "ml": "എഴുപത്തിയൊന്ന്",
+    "iast": "eḻupattiyonnŭ",
+    "ipa": "/eɻupɐt̪ːijonːɯ/",
+    "roman": "ezhupaththiyonnu",
+    "gloss": [
+      {
+        "iast": "eḻupatti",
+        "roman": "ezhupaththi",
+        "meaning": "seventy"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "onnŭ",
+        "roman": "onnu",
+        "meaning": "one"
+      }
+    ]
+  },
+  {
+    "value": 72,
+    "digits": "72",
+    "malayalamDigits": "൭൨",
+    "english": "seventy-two",
+    "ml": "എഴുപത്തിരണ്ട്",
+    "iast": "eḻupattiraṇṭŭ",
+    "ipa": "/eɻupɐt̪ːiɾɐɳɖɯ/",
+    "roman": "ezhupaththirandu",
+    "gloss": [
+      {
+        "iast": "eḻupatti",
+        "roman": "ezhupaththi",
+        "meaning": "seventy"
+      },
+      {
+        "iast": "raṇṭŭ",
+        "roman": "randu",
+        "meaning": "two"
+      }
+    ]
+  },
+  {
+    "value": 73,
+    "digits": "73",
+    "malayalamDigits": "൭൩",
+    "english": "seventy-three",
+    "ml": "എഴുപത്തിമൂന്ന്",
+    "iast": "eḻupattimūnnŭ",
+    "ipa": "/eɻupɐt̪ːimuːnːɯ/",
+    "roman": "ezhupaththimoonnu",
+    "gloss": [
+      {
+        "iast": "eḻupatti",
+        "roman": "ezhupaththi",
+        "meaning": "seventy"
+      },
+      {
+        "iast": "mūnnŭ",
+        "roman": "moonnu",
+        "meaning": "three"
+      }
+    ]
+  },
+  {
+    "value": 74,
+    "digits": "74",
+    "malayalamDigits": "൭൪",
+    "english": "seventy-four",
+    "ml": "എഴുപത്തിനാല്",
+    "iast": "eḻupattinālŭ",
+    "ipa": "/eɻupɐt̪ːinaːlɯ/",
+    "roman": "ezhupaththinaalu",
+    "gloss": [
+      {
+        "iast": "eḻupatti",
+        "roman": "ezhupaththi",
+        "meaning": "seventy"
+      },
+      {
+        "iast": "nālŭ",
+        "roman": "naalu",
+        "meaning": "four"
+      }
+    ]
+  },
+  {
+    "value": 75,
+    "digits": "75",
+    "malayalamDigits": "൭൫",
+    "english": "seventy-five",
+    "ml": "എഴുപത്തിയഞ്ച്",
+    "iast": "eḻupattiyañcŭ",
+    "ipa": "/eɻupɐt̪ːijɐɲd͡ʒɯ/",
+    "roman": "ezhupaththiyanju",
+    "gloss": [
+      {
+        "iast": "eḻupatti",
+        "roman": "ezhupaththi",
+        "meaning": "seventy"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "añcŭ",
+        "roman": "anju",
+        "meaning": "five"
+      }
+    ]
+  },
+  {
+    "value": 76,
+    "digits": "76",
+    "malayalamDigits": "൭൬",
+    "english": "seventy-six",
+    "ml": "എഴുപത്തിയാറ്",
+    "iast": "eḻupattiyāṟŭ",
+    "ipa": "/eɻupɐt̪ːijaːrɯ/",
+    "roman": "ezhupaththiyaaru",
+    "gloss": [
+      {
+        "iast": "eḻupatti",
+        "roman": "ezhupaththi",
+        "meaning": "seventy"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "āṟŭ",
+        "roman": "aaru",
+        "meaning": "six"
+      }
+    ]
+  },
+  {
+    "value": 77,
+    "digits": "77",
+    "malayalamDigits": "൭൭",
+    "english": "seventy-seven",
+    "ml": "എഴുപത്തിയേഴ്",
+    "iast": "eḻupattiyēḻŭ",
+    "ipa": "/eɻupɐt̪ːijeːɻɯ/",
+    "roman": "ezhupaththiyezhu",
+    "gloss": [
+      {
+        "iast": "eḻupatti",
+        "roman": "ezhupaththi",
+        "meaning": "seventy"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "ēḻŭ",
+        "roman": "ezhu",
+        "meaning": "seven"
+      }
+    ]
+  },
+  {
+    "value": 78,
+    "digits": "78",
+    "malayalamDigits": "൭൮",
+    "english": "seventy-eight",
+    "ml": "എഴുപത്തിയെട്ട്",
+    "iast": "eḻupattiyeṭṭŭ",
+    "ipa": "/eɻupɐt̪ːijeʈːɯ/",
+    "roman": "ezhupaththiyettu",
+    "gloss": [
+      {
+        "iast": "eḻupatti",
+        "roman": "ezhupaththi",
+        "meaning": "seventy"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "eṭṭŭ",
+        "roman": "ettu",
+        "meaning": "eight"
+      }
+    ]
+  },
+  {
+    "value": 79,
+    "digits": "79",
+    "malayalamDigits": "൭൯",
+    "english": "seventy-nine",
+    "ml": "എഴുപത്തിയൊമ്പത്",
+    "iast": "eḻupattiyompatŭ",
+    "ipa": "/eɻupɐt̪ːijombɐd̪ɯ/",
+    "roman": "ezhupaththiyombathu",
+    "gloss": [
+      {
+        "iast": "eḻupatti",
+        "roman": "ezhupaththi",
+        "meaning": "seventy"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "ompatŭ",
+        "roman": "ombathu",
+        "meaning": "nine"
+      }
+    ]
+  },
+  {
+    "value": 80,
+    "digits": "80",
+    "malayalamDigits": "൮൦",
+    "english": "eighty",
+    "ml": "എൺപത്",
+    "iast": "eṇpatŭ",
+    "ipa": "/eɳpɐd̪ɯ/",
+    "roman": "enpathu",
+    "gloss": [
+      {
+        "iast": "eṇpatŭ",
+        "roman": "enpathu",
+        "meaning": "eighty"
+      }
+    ]
+  },
+  {
+    "value": 81,
+    "digits": "81",
+    "malayalamDigits": "൮൧",
+    "english": "eighty-one",
+    "ml": "എൺപത്തിയൊന്ന്",
+    "iast": "eṇpattiyonnŭ",
+    "ipa": "/eɳpɐt̪ːijonːɯ/",
+    "roman": "enpaththiyonnu",
+    "gloss": [
+      {
+        "iast": "eṇpatti",
+        "roman": "enpaththi",
+        "meaning": "eighty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "onnŭ",
+        "roman": "onnu",
+        "meaning": "one"
+      }
+    ]
+  },
+  {
+    "value": 82,
+    "digits": "82",
+    "malayalamDigits": "൮൨",
+    "english": "eighty-two",
+    "ml": "എൺപത്തിരണ്ട്",
+    "iast": "eṇpattiraṇṭŭ",
+    "ipa": "/eɳpɐt̪ːiɾɐɳɖɯ/",
+    "roman": "enpaththirandu",
+    "gloss": [
+      {
+        "iast": "eṇpatti",
+        "roman": "enpaththi",
+        "meaning": "eighty"
+      },
+      {
+        "iast": "raṇṭŭ",
+        "roman": "randu",
+        "meaning": "two"
+      }
+    ]
+  },
+  {
+    "value": 83,
+    "digits": "83",
+    "malayalamDigits": "൮൩",
+    "english": "eighty-three",
+    "ml": "എൺപത്തിമൂന്ന്",
+    "iast": "eṇpattimūnnŭ",
+    "ipa": "/eɳpɐt̪ːimuːnːɯ/",
+    "roman": "enpaththimoonnu",
+    "gloss": [
+      {
+        "iast": "eṇpatti",
+        "roman": "enpaththi",
+        "meaning": "eighty"
+      },
+      {
+        "iast": "mūnnŭ",
+        "roman": "moonnu",
+        "meaning": "three"
+      }
+    ]
+  },
+  {
+    "value": 84,
+    "digits": "84",
+    "malayalamDigits": "൮൪",
+    "english": "eighty-four",
+    "ml": "എൺപത്തിനാല്",
+    "iast": "eṇpattinālŭ",
+    "ipa": "/eɳpɐt̪ːinaːlɯ/",
+    "roman": "enpaththinaalu",
+    "gloss": [
+      {
+        "iast": "eṇpatti",
+        "roman": "enpaththi",
+        "meaning": "eighty"
+      },
+      {
+        "iast": "nālŭ",
+        "roman": "naalu",
+        "meaning": "four"
+      }
+    ]
+  },
+  {
+    "value": 85,
+    "digits": "85",
+    "malayalamDigits": "൮൫",
+    "english": "eighty-five",
+    "ml": "എൺപത്തിയഞ്ച്",
+    "iast": "eṇpattiyañcŭ",
+    "ipa": "/eɳpɐt̪ːijɐɲd͡ʒɯ/",
+    "roman": "enpaththiyanju",
+    "gloss": [
+      {
+        "iast": "eṇpatti",
+        "roman": "enpaththi",
+        "meaning": "eighty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "añcŭ",
+        "roman": "anju",
+        "meaning": "five"
+      }
+    ]
+  },
+  {
+    "value": 86,
+    "digits": "86",
+    "malayalamDigits": "൮൬",
+    "english": "eighty-six",
+    "ml": "എൺപത്തിയാറ്",
+    "iast": "eṇpattiyāṟŭ",
+    "ipa": "/eɳpɐt̪ːijaːrɯ/",
+    "roman": "enpaththiyaaru",
+    "gloss": [
+      {
+        "iast": "eṇpatti",
+        "roman": "enpaththi",
+        "meaning": "eighty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "āṟŭ",
+        "roman": "aaru",
+        "meaning": "six"
+      }
+    ]
+  },
+  {
+    "value": 87,
+    "digits": "87",
+    "malayalamDigits": "൮൭",
+    "english": "eighty-seven",
+    "ml": "എൺപത്തിയേഴ്",
+    "iast": "eṇpattiyēḻŭ",
+    "ipa": "/eɳpɐt̪ːijeːɻɯ/",
+    "roman": "enpaththiyezhu",
+    "gloss": [
+      {
+        "iast": "eṇpatti",
+        "roman": "enpaththi",
+        "meaning": "eighty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "ēḻŭ",
+        "roman": "ezhu",
+        "meaning": "seven"
+      }
+    ]
+  },
+  {
+    "value": 88,
+    "digits": "88",
+    "malayalamDigits": "൮൮",
+    "english": "eighty-eight",
+    "ml": "എൺപത്തിയെട്ട്",
+    "iast": "eṇpattiyeṭṭŭ",
+    "ipa": "/eɳpɐt̪ːijeʈːɯ/",
+    "roman": "enpaththiyettu",
+    "gloss": [
+      {
+        "iast": "eṇpatti",
+        "roman": "enpaththi",
+        "meaning": "eighty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "eṭṭŭ",
+        "roman": "ettu",
+        "meaning": "eight"
+      }
+    ]
+  },
+  {
+    "value": 89,
+    "digits": "89",
+    "malayalamDigits": "൮൯",
+    "english": "eighty-nine",
+    "ml": "എൺപത്തിയൊമ്പത്",
+    "iast": "eṇpattiyompatŭ",
+    "ipa": "/eɳpɐt̪ːijombɐd̪ɯ/",
+    "roman": "enpaththiyombathu",
+    "gloss": [
+      {
+        "iast": "eṇpatti",
+        "roman": "enpaththi",
+        "meaning": "eighty"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "ompatŭ",
+        "roman": "ombathu",
+        "meaning": "nine"
+      }
+    ]
+  },
+  {
+    "value": 90,
+    "digits": "90",
+    "malayalamDigits": "൯൦",
+    "english": "ninety",
+    "ml": "തൊണ്ണൂറ്",
+    "iast": "toṇṇūṟŭ",
+    "ipa": "/t̪oɳːuːrɯ/",
+    "roman": "thonnooru",
+    "gloss": [
+      {
+        "iast": "toṇṇūṟŭ",
+        "roman": "thonnooru",
+        "meaning": "ninety"
+      }
+    ]
+  },
+  {
+    "value": 91,
+    "digits": "91",
+    "malayalamDigits": "൯൧",
+    "english": "ninety-one",
+    "ml": "തൊണ്ണൂറ്റിയൊന്ന്",
+    "iast": "toṇṇūṟṟiyonnŭ",
+    "ipa": "/t̪oɳːuːtːijonːɯ/",
+    "roman": "thonnoottiyonnu",
+    "gloss": [
+      {
+        "iast": "toṇṇūṟṟi",
+        "roman": "thonnootti",
+        "meaning": "ninety"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "onnŭ",
+        "roman": "onnu",
+        "meaning": "one"
+      }
+    ]
+  },
+  {
+    "value": 92,
+    "digits": "92",
+    "malayalamDigits": "൯൨",
+    "english": "ninety-two",
+    "ml": "തൊണ്ണൂറ്റിരണ്ട്",
+    "iast": "toṇṇūṟṟiraṇṭŭ",
+    "ipa": "/t̪oɳːuːtːiɾɐɳɖɯ/",
+    "roman": "thonnoottirandu",
+    "gloss": [
+      {
+        "iast": "toṇṇūṟṟi",
+        "roman": "thonnootti",
+        "meaning": "ninety"
+      },
+      {
+        "iast": "raṇṭŭ",
+        "roman": "randu",
+        "meaning": "two"
+      }
+    ]
+  },
+  {
+    "value": 93,
+    "digits": "93",
+    "malayalamDigits": "൯൩",
+    "english": "ninety-three",
+    "ml": "തൊണ്ണൂറ്റിമൂന്ന്",
+    "iast": "toṇṇūṟṟimūnnŭ",
+    "ipa": "/t̪oɳːuːtːimuːnːɯ/",
+    "roman": "thonnoottimoonnu",
+    "gloss": [
+      {
+        "iast": "toṇṇūṟṟi",
+        "roman": "thonnootti",
+        "meaning": "ninety"
+      },
+      {
+        "iast": "mūnnŭ",
+        "roman": "moonnu",
+        "meaning": "three"
+      }
+    ]
+  },
+  {
+    "value": 94,
+    "digits": "94",
+    "malayalamDigits": "൯൪",
+    "english": "ninety-four",
+    "ml": "തൊണ്ണൂറ്റിനാല്",
+    "iast": "toṇṇūṟṟinālŭ",
+    "ipa": "/t̪oɳːuːtːinaːlɯ/",
+    "roman": "thonnoottinaalu",
+    "gloss": [
+      {
+        "iast": "toṇṇūṟṟi",
+        "roman": "thonnootti",
+        "meaning": "ninety"
+      },
+      {
+        "iast": "nālŭ",
+        "roman": "naalu",
+        "meaning": "four"
+      }
+    ]
+  },
+  {
+    "value": 95,
+    "digits": "95",
+    "malayalamDigits": "൯൫",
+    "english": "ninety-five",
+    "ml": "തൊണ്ണൂറ്റിയഞ്ച്",
+    "iast": "toṇṇūṟṟiyañcŭ",
+    "ipa": "/t̪oɳːuːtːijɐɲd͡ʒɯ/",
+    "roman": "thonnoottiyanju",
+    "gloss": [
+      {
+        "iast": "toṇṇūṟṟi",
+        "roman": "thonnootti",
+        "meaning": "ninety"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "añcŭ",
+        "roman": "anju",
+        "meaning": "five"
+      }
+    ]
+  },
+  {
+    "value": 96,
+    "digits": "96",
+    "malayalamDigits": "൯൬",
+    "english": "ninety-six",
+    "ml": "തൊണ്ണൂറ്റിയാറ്",
+    "iast": "toṇṇūṟṟiyāṟŭ",
+    "ipa": "/t̪oɳːuːtːijaːrɯ/",
+    "roman": "thonnoottiyaaru",
+    "gloss": [
+      {
+        "iast": "toṇṇūṟṟi",
+        "roman": "thonnootti",
+        "meaning": "ninety"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "āṟŭ",
+        "roman": "aaru",
+        "meaning": "six"
+      }
+    ]
+  },
+  {
+    "value": 97,
+    "digits": "97",
+    "malayalamDigits": "൯൭",
+    "english": "ninety-seven",
+    "ml": "തൊണ്ണൂറ്റിയേഴ്",
+    "iast": "toṇṇūṟṟiyēḻŭ",
+    "ipa": "/t̪oɳːuːtːijeːɻɯ/",
+    "roman": "thonnoottiyezhu",
+    "gloss": [
+      {
+        "iast": "toṇṇūṟṟi",
+        "roman": "thonnootti",
+        "meaning": "ninety"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "ēḻŭ",
+        "roman": "ezhu",
+        "meaning": "seven"
+      }
+    ]
+  },
+  {
+    "value": 98,
+    "digits": "98",
+    "malayalamDigits": "൯൮",
+    "english": "ninety-eight",
+    "ml": "തൊണ്ണൂറ്റിയെട്ട്",
+    "iast": "toṇṇūṟṟiyeṭṭŭ",
+    "ipa": "/t̪oɳːuːtːijeʈːɯ/",
+    "roman": "thonnoottiyettu",
+    "gloss": [
+      {
+        "iast": "toṇṇūṟṟi",
+        "roman": "thonnootti",
+        "meaning": "ninety"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "eṭṭŭ",
+        "roman": "ettu",
+        "meaning": "eight"
+      }
+    ]
+  },
+  {
+    "value": 99,
+    "digits": "99",
+    "malayalamDigits": "൯൯",
+    "english": "ninety-nine",
+    "ml": "തൊണ്ണൂറ്റിയൊമ്പത്",
+    "iast": "toṇṇūṟṟiyompatŭ",
+    "ipa": "/t̪oɳːuːtːijombɐd̪ɯ/",
+    "roman": "thonnoottiyombathu",
+    "gloss": [
+      {
+        "iast": "toṇṇūṟṟi",
+        "roman": "thonnootti",
+        "meaning": "ninety"
+      },
+      {
+        "iast": "y",
+        "roman": "y",
+        "meaning": "LINK"
+      },
+      {
+        "iast": "ompatŭ",
+        "roman": "ombathu",
+        "meaning": "nine"
+      }
+    ]
+  },
+  {
+    "value": 100,
+    "digits": "100",
+    "malayalamDigits": "൧൦൦",
+    "english": "one hundred",
+    "ml": "നൂറ്",
+    "iast": "nūṟŭ",
+    "ipa": "/nuːrɯ/",
+    "roman": "nooru",
+    "gloss": [
+      {
+        "iast": "nūṟŭ",
+        "roman": "nooru",
+        "meaning": "one hundred"
+      }
+    ]
+  }
+]

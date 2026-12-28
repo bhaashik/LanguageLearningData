@@ -28,7 +28,7 @@ Choose a collection and a voice, then use **Record**, **Stop**, the playback bar
 
 Use **Settings** for provider setup, playback, queue shortcuts and **Recording & display** preferences. On smaller screens use the collection selector beside **Files & backups**. Active recording, playback and generation controls stay available at the bottom of the screen. **Mark reviewed** applies to the saved take.
 
-- **Playlist & voice settings** plays an entry or range using the voice filter. Search and status filters apply to the task list, while playback uses the numbered range. Save speed, repeats, timing, source and device voice preferences per collection. Device speech depends on installed voices and cannot be exported. Test recordings are unreviewed eSpeak NG examples from the pinned learner build. They stay separate from your work.
+- **Playlist & voice settings** plays an entry or range using the voice filter. Search and status filters apply to the task list, while playback uses the numbered range. Save speed, repeats, timing, source and device voice preferences per collection. Device speech depends on installed voices and cannot be exported. Test recordings are unreviewed eSpeak NG examples from the original learner snapshot. They stay separate from your work.
 - **Load WAV** previews a single file. For multiple files choose a single voice and a range, then select files in playlist settings. For one long file use **Split a continuous recording**. Verify assignments before replacing any saved clips. Switching collections or modes clears unsaved split edits.
 - **Import ZIP** accepts Studio work and Bhaasa audio archives. Matching clips fill empty slots. When several profiles match a slot, only the first is imported. **Files & backups** includes the recording plan and learner-compatible audio ZIP. Export work separately to preserve prompts and reviews.
 - **Settings & generation** is below the editor. Run pending uses the filtered list and audio range. Review the request limits before starting. Local recording needs no key.
@@ -92,7 +92,7 @@ Choose a mode and collection. Open the generation controls below the response ed
 - ASR sends the prompt and one linked or attached WAV. Images sends a prompt and one PNG or JPEG. Save inputs before navigating between tasks. The default prompts omit reference answers. Only send files you have permission to process. Missing media, silence and unclear images require attention before resuming.
 - Translation sends the editable English gloss prompt and saves the target text. Check linguistic accuracy before approval.
 
-The build reuses the pinned learner client with a distinct storage key and copies the SDK bundle and license. The browser loads the SDK on demand. Run `python3 tests/firebase.py` against the local Studio on port 8080. The test intercepts Google requests and verifies the real SDK without project access.
+Studio owns a local Firebase client with a distinct storage key and vendors the SDK bundle and license under web/. The browser loads the SDK on demand. Run `python3 tests/firebase.py` against the local Studio on port 8080. The test intercepts Google requests and verifies the real SDK without project access.
 
 ## Local gateway
 
@@ -103,6 +103,10 @@ For a local Studio running on port 8080 use http://127.0.0.1:8787. For Pages, us
 For non-speech gateway requests, Generate selected processes one pending task. Run pending processes the filtered list up to the run limit. Leave the tab active. Each success is saved immediately. HTTP 429 triggers up to two retries. Pause cancels the browser request, though a provider may already have received it. Resume with Run pending. Check provider quotas and billing independently.
 
 Speech also requires authenticated POST /status returning JSON with model and numeric rpm. Reject a changed expectedModel before calling the provider. A replacement gateway must support bearer-authenticated POST /generate with kind, prompt and optional voice or media (mimeType and base64 data). Return JSON with model and text or base64 wav. Allow the Studio origin through CORS. The default gateway uses Gemini and does not implement Firebase.
+
+## Course ownership
+
+Studio builds from its own [course sources and contract](content/README.md). The learner still has its original catalog until a future package integration. The following inventory describes where the initial snapshot came from.
 
 ## Source inventory
 
@@ -115,15 +119,17 @@ Speech also requires authenticated POST /status returning JSON with model and nu
 | learning.js, repetition.js, merge.js | Empty progress templates only. Real attempts, stages, due dates, lessons, sessions, writing paths, OCR results and speaking scores arise from use. |
 | backup.js, audio-store.js, feedback and settings | Personal recordings, device voices, saved ranges, gateway access, Firebase keys, model profiles, endpoints, feedback and save times stay with the learner. No access to Bhaasa browser storage or synthetic learner identities. |
 
-The speech prompts come directly from Bhaasa. Written practice prompts are authored here. Direct Firebase generation uses Studio prompts and the same task validation as the gateway. Never put provider secrets into the static build.
+The local recording plan builder retains the original Bhaasa prompts. Written practice prompts are authored here. Direct Firebase generation uses Studio prompts and the same task validation as the gateway. Never put provider secrets into the static build.
 
 ## Rebuild and verify
 
-Use Node 24 with a clean trusted checkout of bhaashik/LanguageLearning at 1fadf4f5384a69368f0a1a5593bf7a885808aa8c. The build imports that checkout's modules and copies its ZIP utility. Edit web/, bump the cache name in web/sw.js when assets change, then run
+Use Node 24 from this checkout alone. Edit content/ for course data and web/ for client code. Bump the cache name in web/sw.js when deployed assets change.
 
 ```sh
-node build.mjs ../LanguageLearning
+node build.mjs
 node test.mjs
 ```
 
 The builder writes only to docs/. Tests check card coverage, validation and path uniqueness. They do not establish linguistic accuracy.
+
+Run `bash tests/standalone.sh` after committing to compare a clean build of HEAD with docs/. See [the compatibility checks](content/README.md) for browser upgrade testing.

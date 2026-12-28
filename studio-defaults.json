@@ -1,0 +1,126 @@
+{
+  "config": {
+    "source": "en",
+    "targets": [
+      "ml",
+      "fr"
+    ],
+    "DEFAULT_NUMBER_SETTINGS": {
+      "source": "service",
+      "requestGap": 22,
+      "voices": "all",
+      "male": "Charon",
+      "female": "Kore",
+      "voicePause": 0.7,
+      "languagePause": 1,
+      "numberPause": 2,
+      "from": 1,
+      "to": 100
+    },
+    "FIREBASE_MODELS": {
+      "ocr": "gemini-2.5-flash",
+      "asr": "gemini-2.5-flash",
+      "tts": "gemini-2.5-flash-preview-tts"
+    },
+    "FIREBASE_VOICES": [
+      "Kore",
+      "Aoede",
+      "Puck",
+      "Charon",
+      "Fenrir",
+      "Leda",
+      "Orus",
+      "Zephyr"
+    ],
+    "OCR_PROVIDERS": [
+      {
+        "id": "openai",
+        "label": "OpenAI"
+      },
+      {
+        "id": "gemini",
+        "label": "Google Gemini · gateway"
+      },
+      {
+        "id": "firebase",
+        "label": "Firebase AI Logic · direct Gemini"
+      },
+      {
+        "id": "anthropic",
+        "label": "Anthropic Claude"
+      },
+      {
+        "id": "compatible",
+        "label": "Local / OpenAI-compatible vision model"
+      },
+      {
+        "id": "custom",
+        "label": "Custom OCR endpoint"
+      },
+      {
+        "id": "none",
+        "label": "Off · tracing only"
+      }
+    ],
+    "ASR_PROVIDERS": [
+      [
+        "browser",
+        "Device/browser recognition"
+      ],
+      [
+        "openai",
+        "OpenAI transcription"
+      ],
+      [
+        "gemini",
+        "Google Gemini audio · gateway"
+      ],
+      [
+        "firebase",
+        "Firebase AI Logic · direct Gemini"
+      ],
+      [
+        "compatible",
+        "Local / Whisper-compatible"
+      ],
+      [
+        "custom",
+        "Custom ASR adapter"
+      ]
+    ],
+    "REVIEW_DAYS": [
+      0,
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  },
+  "progress": {
+    "ml": {
+      "version": 2,
+      "language": "ml",
+      "items": {},
+      "lessons": {},
+      "activity": {},
+      "session": null,
+      "ui": null,
+      "recent": [],
+      "writing": {},
+      "speaking": {}
+    },
+    "fr": {
+      "version": 2,
+      "language": "fr",
+      "items": {},
+      "lessons": {},
+      "activity": {},
+      "session": null,
+      "ui": null,
+      "recent": [],
+      "writing": {},
+      "speaking": {}
+    }
+  }
+}

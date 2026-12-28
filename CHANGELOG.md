@@ -1,5 +1,12 @@
 # Changelog
 
+## Independent course sources and compatibility contract · Phases 4A and 4B
+
+- Moved the two course catalogs, number forms, tracing guides, recording selections and plan builder into this repository. A clean Node 24 build also includes local Firebase and ZIP utilities and test audio.
+- Added schema, content and storage versions, course IDs, provenance and a content fingerprint. Kept the original IndexedDB prefix and legacy work ZIP support.
+- Added independent build verification, historical file and task fixtures, invalid source checks and an upgrade test with simulated media and model responses.
+- The learner continues to use its existing catalog. Distribution approval and package installation remain separate work.
+
 ## Studio UI-4 through UI-6
 
 - Added phrase replay and listening speed for ASR, zoom and contrast for OCR, and a bilingual editor with an editable reference copy for translation.

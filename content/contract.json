@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "1.0.0",
+  "sourceLanguage": "en",
+  "courses": {
+    "ml": {
+      "id": "bhaasa-ml",
+      "locale": "ml-IN"
+    },
+    "fr": {
+      "id": "bhaasa-fr",
+      "locale": "fr-FR"
+    }
+  },
+  "sections": {
+    "phonetics": "Sounds of the language",
+    "script": "Writing system",
+    "words": "Words and phrases",
+    "grammar": "Grammar",
+    "constructions": "Useful constructions",
+    "numbers": "Numbers 1–100"
+  },
+  "provenance": {
+    "repository": "bhaashik/LanguageLearning",
+    "sourceRevision": "1fadf4f5384a69368f0a1a5593bf7a885808aa8c",
+    "rights": "pending-review"
+  },
+  "publication": "unapproved"
+}

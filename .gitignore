@@ -1,3 +1,4 @@
 .env*
 *.wav
 bhaasa-work*.zip
+__pycache__/

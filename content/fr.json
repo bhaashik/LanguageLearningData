@@ -1,0 +1,6676 @@
+{
+  "items": [
+    {
+      "id": "fr-letter-0",
+      "kind": "letter",
+      "section": "script",
+      "group": "Vowels",
+      "ml": "A",
+      "roman": "a",
+      "meaning": "a",
+      "ipa": "a",
+      "note": "French letter name /a/. Common sound: a.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-0"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "A",
+            "ipa": "a",
+            "features": [
+              "open",
+              "front",
+              "unrounded"
+            ]
+          }
+        ],
+        "tip": "Open the mouth for /a/; keep it short and steady."
+      },
+      "language": "fr",
+      "devanagari": "अ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "A",
+          "roman": "a",
+          "gloss": "a"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-1",
+      "kind": "letter",
+      "section": "script",
+      "group": "Consonants",
+      "ml": "B",
+      "roman": "bé",
+      "meaning": "bé",
+      "ipa": "be",
+      "note": "French letter name /be/. Common sound: b.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-1"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "B",
+            "ipa": "b",
+            "features": [
+              "bilabial",
+              "voiced",
+              "stop"
+            ]
+          }
+        ],
+        "tip": "Close both lips, then release with voice."
+      },
+      "language": "fr",
+      "devanagari": "ब्ए",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "B",
+          "roman": "bé",
+          "gloss": "bé"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-2",
+      "kind": "letter",
+      "section": "script",
+      "group": "Consonants",
+      "ml": "C",
+      "roman": "cé",
+      "meaning": "cé",
+      "ipa": "se",
+      "note": "French letter name /se/. Common sound: k / s.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-2"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "C",
+            "ipa": "k / s",
+            "features": [
+              "velar / alveolar",
+              "voiceless",
+              "stop / fricative"
+            ]
+          }
+        ],
+        "tip": "C is usually /k/ before a, o, u, and /s/ before e, i, y."
+      },
+      "language": "fr",
+      "devanagari": "स्ए",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "C",
+          "roman": "cé",
+          "gloss": "cé"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-3",
+      "kind": "letter",
+      "section": "script",
+      "group": "Consonants",
+      "ml": "D",
+      "roman": "dé",
+      "meaning": "dé",
+      "ipa": "de",
+      "note": "French letter name /de/. Common sound: d.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-3"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "D",
+            "ipa": "d",
+            "features": [
+              "dental/alveolar",
+              "voiced",
+              "stop"
+            ]
+          }
+        ],
+        "tip": "Touch the tongue near the upper teeth, then release with voice."
+      },
+      "language": "fr",
+      "devanagari": "द्ए",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "D",
+          "roman": "dé",
+          "gloss": "dé"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-4",
+      "kind": "letter",
+      "section": "script",
+      "group": "Vowels",
+      "ml": "E",
+      "roman": "e",
+      "meaning": "e",
+      "ipa": "ə",
+      "note": "French letter name /ə/. Common sound: ə / e / ɛ.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-4"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "E",
+            "ipa": "ə / e / ɛ",
+            "features": [
+              "central / front",
+              "unrounded",
+              "context-dependent vowel"
+            ]
+          }
+        ],
+        "tip": "E can be schwa, /e/, /ɛ/, or silent; learn the word and its accent marks."
+      },
+      "language": "fr",
+      "devanagari": "अ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "E",
+          "roman": "e",
+          "gloss": "e"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-5",
+      "kind": "letter",
+      "section": "script",
+      "group": "Consonants",
+      "ml": "F",
+      "roman": "effe",
+      "meaning": "effe",
+      "ipa": "ɛf",
+      "note": "French letter name /ɛf/. Common sound: f.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-5"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "F",
+            "ipa": "f",
+            "features": [
+              "labiodental",
+              "voiceless",
+              "fricative"
+            ]
+          }
+        ],
+        "tip": "Let air pass between the upper teeth and lower lip, without voice."
+      },
+      "language": "fr",
+      "devanagari": "ऍफ़्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "F",
+          "roman": "effe",
+          "gloss": "effe"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-6",
+      "kind": "letter",
+      "section": "script",
+      "group": "Consonants",
+      "ml": "G",
+      "roman": "gé",
+      "meaning": "gé",
+      "ipa": "ʒe",
+      "note": "French letter name /ʒe/. Common sound: ɡ / ʒ.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-6"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "G",
+            "ipa": "ɡ / ʒ",
+            "features": [
+              "velar / postalveolar",
+              "voiced",
+              "stop / fricative"
+            ]
+          }
+        ],
+        "tip": "G is usually /ɡ/ before a, o, u, and /ʒ/ before e, i, y."
+      },
+      "language": "fr",
+      "devanagari": "झ़्ए",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "G",
+          "roman": "gé",
+          "gloss": "gé"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-7",
+      "kind": "letter",
+      "section": "script",
+      "group": "Consonants",
+      "ml": "H",
+      "roman": "hache",
+      "meaning": "hache",
+      "ipa": "aʃ",
+      "note": "French letter name /aʃ/. Common sound: silent.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-7"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "H",
+            "ipa": "silent",
+            "features": [
+              "silent grapheme",
+              "h muet / h aspiré",
+              "word-dependent joining"
+            ]
+          }
+        ],
+        "tip": "H is silent; h muet allows elision/liaison, while h aspiré blocks them."
+      },
+      "language": "fr",
+      "devanagari": "अश्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "H",
+          "roman": "hache",
+          "gloss": "hache"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-8",
+      "kind": "letter",
+      "section": "script",
+      "group": "Vowels",
+      "ml": "I",
+      "roman": "i",
+      "meaning": "i",
+      "ipa": "i",
+      "note": "French letter name /i/. Common sound: i.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-8"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "I",
+            "ipa": "i",
+            "features": [
+              "close",
+              "front",
+              "unrounded"
+            ]
+          }
+        ],
+        "tip": "Raise the front of the tongue; keep the lips unrounded."
+      },
+      "language": "fr",
+      "devanagari": "इ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "I",
+          "roman": "i",
+          "gloss": "i"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-9",
+      "kind": "letter",
+      "section": "script",
+      "group": "Consonants",
+      "ml": "J",
+      "roman": "ji",
+      "meaning": "ji",
+      "ipa": "ʒi",
+      "note": "French letter name /ʒi/. Common sound: ʒ.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-9"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "J",
+            "ipa": "ʒ",
+            "features": [
+              "postalveolar",
+              "voiced",
+              "fricative"
+            ]
+          }
+        ],
+        "tip": "Use the voiced sound in English vision, without an initial stop."
+      },
+      "language": "fr",
+      "devanagari": "झ़्इ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "J",
+          "roman": "ji",
+          "gloss": "ji"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-10",
+      "kind": "letter",
+      "section": "script",
+      "group": "Consonants",
+      "ml": "K",
+      "roman": "ka",
+      "meaning": "ka",
+      "ipa": "ka",
+      "note": "French letter name /ka/. Common sound: k.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-10"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "K",
+            "ipa": "k",
+            "features": [
+              "velar",
+              "voiceless",
+              "stop"
+            ]
+          }
+        ],
+        "tip": "Close the back of the tongue against the soft palate, then release."
+      },
+      "language": "fr",
+      "devanagari": "क्अ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "K",
+          "roman": "ka",
+          "gloss": "ka"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-11",
+      "kind": "letter",
+      "section": "script",
+      "group": "Consonants",
+      "ml": "L",
+      "roman": "elle",
+      "meaning": "elle",
+      "ipa": "ɛl",
+      "note": "French letter name /ɛl/. Common sound: l.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-11"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "L",
+            "ipa": "l",
+            "features": [
+              "alveolar",
+              "voiced",
+              "lateral approximant"
+            ]
+          }
+        ],
+        "tip": "Touch the tongue tip near the upper teeth and let air pass around its sides."
+      },
+      "language": "fr",
+      "devanagari": "ऍल्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "L",
+          "roman": "elle",
+          "gloss": "elle"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-12",
+      "kind": "letter",
+      "section": "script",
+      "group": "Consonants",
+      "ml": "M",
+      "roman": "emme",
+      "meaning": "emme",
+      "ipa": "ɛm",
+      "note": "French letter name /ɛm/. Common sound: m.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-12"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "M",
+            "ipa": "m",
+            "features": [
+              "bilabial",
+              "voiced",
+              "nasal"
+            ]
+          }
+        ],
+        "tip": "Close the lips and let voiced air leave through the nose."
+      },
+      "language": "fr",
+      "devanagari": "ऍम्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "M",
+          "roman": "emme",
+          "gloss": "emme"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-13",
+      "kind": "letter",
+      "section": "script",
+      "group": "Consonants",
+      "ml": "N",
+      "roman": "enne",
+      "meaning": "enne",
+      "ipa": "ɛn",
+      "note": "French letter name /ɛn/. Common sound: n.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-13"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "N",
+            "ipa": "n",
+            "features": [
+              "alveolar",
+              "voiced",
+              "nasal"
+            ]
+          }
+        ],
+        "tip": "Touch the tongue near the upper teeth with nasal airflow; n can also mark a preceding nasal vowel."
+      },
+      "language": "fr",
+      "devanagari": "ऍन्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "N",
+          "roman": "enne",
+          "gloss": "enne"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-14",
+      "kind": "letter",
+      "section": "script",
+      "group": "Vowels",
+      "ml": "O",
+      "roman": "o",
+      "meaning": "o",
+      "ipa": "o",
+      "note": "French letter name /o/. Common sound: o / ɔ.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-75"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "O",
+            "ipa": "o / ɔ",
+            "features": [
+              "back",
+              "rounded",
+              "close-mid / open-mid"
+            ]
+          }
+        ],
+        "tip": "Round the lips; compare close /o/ with the more open /ɔ/."
+      },
+      "language": "fr",
+      "devanagari": "ओ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "O",
+          "roman": "o",
+          "gloss": "o"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-15",
+      "kind": "letter",
+      "section": "script",
+      "group": "Consonants",
+      "ml": "P",
+      "roman": "pé",
+      "meaning": "pé",
+      "ipa": "pe",
+      "note": "French letter name /pe/. Common sound: p.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-15"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "P",
+            "ipa": "p",
+            "features": [
+              "bilabial",
+              "voiceless",
+              "stop"
+            ]
+          }
+        ],
+        "tip": "Close both lips and release without a strong English-style puff."
+      },
+      "language": "fr",
+      "devanagari": "प्ए",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "P",
+          "roman": "pé",
+          "gloss": "pé"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-16",
+      "kind": "letter",
+      "section": "script",
+      "group": "Consonants",
+      "ml": "Q",
+      "roman": "cu",
+      "meaning": "cu",
+      "ipa": "ky",
+      "note": "French letter name /ky/. Common sound: k.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-16"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "Q",
+            "ipa": "k",
+            "features": [
+              "velar",
+              "voiceless",
+              "stop"
+            ]
+          }
+        ],
+        "tip": "Qu normally sounds /k/; its u is usually not a separate vowel."
+      },
+      "language": "fr",
+      "devanagari": "क्उ̈",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "Q",
+          "roman": "cu",
+          "gloss": "cu"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-17",
+      "kind": "letter",
+      "section": "script",
+      "group": "Consonants",
+      "ml": "R",
+      "roman": "erre",
+      "meaning": "erre",
+      "ipa": "ɛʁ",
+      "note": "French letter name /ɛʁ/. Common sound: ʁ.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-17"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "R",
+            "ipa": "ʁ",
+            "features": [
+              "uvular",
+              "voiced",
+              "fricative / approximant"
+            ]
+          }
+        ],
+        "tip": "Use the back of the tongue near the uvula, rather than an English r."
+      },
+      "language": "fr",
+      "devanagari": "ऍऱ्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "R",
+          "roman": "erre",
+          "gloss": "erre"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-18",
+      "kind": "letter",
+      "section": "script",
+      "group": "Consonants",
+      "ml": "S",
+      "roman": "esse",
+      "meaning": "esse",
+      "ipa": "ɛs",
+      "note": "French letter name /ɛs/. Common sound: s / z.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-18"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "S",
+            "ipa": "s / z",
+            "features": [
+              "alveolar",
+              "voiceless / voiced",
+              "fricative"
+            ]
+          }
+        ],
+        "tip": "Single s between vowels is often /z/; ss usually keeps /s/."
+      },
+      "language": "fr",
+      "devanagari": "ऍस्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "S",
+          "roman": "esse",
+          "gloss": "esse"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-19",
+      "kind": "letter",
+      "section": "script",
+      "group": "Consonants",
+      "ml": "T",
+      "roman": "té",
+      "meaning": "té",
+      "ipa": "te",
+      "note": "French letter name /te/. Common sound: t.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-19"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "T",
+            "ipa": "t",
+            "features": [
+              "dental/alveolar",
+              "voiceless",
+              "stop"
+            ]
+          }
+        ],
+        "tip": "Touch near the upper teeth and release; final t is often silent."
+      },
+      "language": "fr",
+      "devanagari": "त्ए",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "T",
+          "roman": "té",
+          "gloss": "té"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-20",
+      "kind": "letter",
+      "section": "script",
+      "group": "Vowels",
+      "ml": "U",
+      "roman": "u",
+      "meaning": "u",
+      "ipa": "y",
+      "note": "French letter name /y/. Common sound: y.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-20"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "U",
+            "ipa": "y",
+            "features": [
+              "close",
+              "front",
+              "rounded"
+            ]
+          }
+        ],
+        "tip": "Hold an /i/-like tongue position and round the lips; ou instead represents /u/."
+      },
+      "language": "fr",
+      "devanagari": "उ̈",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "U",
+          "roman": "u",
+          "gloss": "u"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-21",
+      "kind": "letter",
+      "section": "script",
+      "group": "Consonants",
+      "ml": "V",
+      "roman": "vé",
+      "meaning": "vé",
+      "ipa": "ve",
+      "note": "French letter name /ve/. Common sound: v.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-21"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "V",
+            "ipa": "v",
+            "features": [
+              "labiodental",
+              "voiced",
+              "fricative"
+            ]
+          }
+        ],
+        "tip": "Touch the lower lip lightly with the upper teeth and add voice."
+      },
+      "language": "fr",
+      "devanagari": "व्ए",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "V",
+          "roman": "vé",
+          "gloss": "vé"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-22",
+      "kind": "letter",
+      "section": "script",
+      "group": "Consonants",
+      "ml": "W",
+      "roman": "double vé",
+      "meaning": "double vé",
+      "ipa": "dublə ve",
+      "note": "French letter name /dublə ve/. Common sound: v / w.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-22"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "W",
+            "ipa": "v / w",
+            "features": [
+              "labiodental / labiovelar",
+              "voiced",
+              "loanword-dependent"
+            ]
+          }
+        ],
+        "tip": "W can be /v/ as in wagon or /w/ as in week-end."
+      },
+      "language": "fr",
+      "devanagari": "द्उब्ल्अ व्ए",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "W",
+          "roman": "double vé",
+          "gloss": "double.vé"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-23",
+      "kind": "letter",
+      "section": "script",
+      "group": "Consonants",
+      "ml": "X",
+      "roman": "ixe",
+      "meaning": "ixe",
+      "ipa": "iks",
+      "note": "French letter name /iks/. Common sound: ks.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-23"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "X",
+            "ipa": "ks",
+            "features": [
+              "velar then alveolar",
+              "voiceless",
+              "consonant sequence"
+            ]
+          }
+        ],
+        "tip": "X often represents /ks/ inside words; some words use /ɡz/ or a silent x."
+      },
+      "language": "fr",
+      "devanagari": "इक्स्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "X",
+          "roman": "ixe",
+          "gloss": "ixe"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-24",
+      "kind": "letter",
+      "section": "script",
+      "group": "Vowels",
+      "ml": "Y",
+      "roman": "i grec",
+      "meaning": "i grec",
+      "ipa": "i ɡʁɛk",
+      "note": "French letter name /i ɡʁɛk/. Common sound: i / j.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-24"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "Y",
+            "ipa": "i / j",
+            "features": [
+              "front / palatal",
+              "voiced",
+              "vowel / glide"
+            ]
+          }
+        ],
+        "tip": "Y can act like /i/ or the glide /j/; learn it in a word."
+      },
+      "language": "fr",
+      "devanagari": "इ ग्ऱ्ऍक्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "Y",
+          "roman": "i grec",
+          "gloss": "i.grec"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-letter-25",
+      "kind": "letter",
+      "section": "script",
+      "group": "Consonants",
+      "ml": "Z",
+      "roman": "zède",
+      "meaning": "zède",
+      "ipa": "zɛd",
+      "note": "French letter name /zɛd/. Common sound: z.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-25"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "Z",
+            "ipa": "z",
+            "features": [
+              "alveolar",
+              "voiced",
+              "fricative"
+            ]
+          }
+        ],
+        "tip": "Make an /s/-like airflow while vibrating the vocal folds."
+      },
+      "language": "fr",
+      "devanagari": "ज़्ऍद्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "Z",
+          "roman": "zède",
+          "gloss": "zède"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-sign-0",
+      "kind": "sign",
+      "section": "script",
+      "group": "Accents & ligatures",
+      "ml": "à",
+      "roman": "a grave",
+      "meaning": "a grave",
+      "ipa": "a",
+      "note": "The IPA describes a common sound in the example; an accent is not a separate alphabet letter.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-26"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "à",
+            "ipa": "a",
+            "features": [
+              "open",
+              "front",
+              "unrounded"
+            ]
+          }
+        ],
+        "tip": "The grave accent often distinguishes words; à still has an /a/ sound."
+      },
+      "language": "fr",
+      "devanagari": "अ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "à",
+          "roman": "a grave",
+          "gloss": "a.grave"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-sign-1",
+      "kind": "sign",
+      "section": "script",
+      "group": "Accents & ligatures",
+      "ml": "â",
+      "roman": "a circonflexe",
+      "meaning": "a circonflexe",
+      "ipa": "ɑ",
+      "note": "The IPA describes a common sound in the example; an accent is not a separate alphabet letter.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-27"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "â",
+            "ipa": "ɑ ~ a",
+            "features": [
+              "open",
+              "back / front",
+              "unrounded"
+            ]
+          }
+        ],
+        "tip": "Some speakers distinguish /ɑ/ from /a/; many merge them."
+      },
+      "language": "fr",
+      "devanagari": "आ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "â",
+          "roman": "a circonflexe",
+          "gloss": "a.circonflexe"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-sign-2",
+      "kind": "sign",
+      "section": "script",
+      "group": "Accents & ligatures",
+      "ml": "é",
+      "roman": "e aigu",
+      "meaning": "e aigu",
+      "ipa": "e",
+      "note": "The IPA describes a common sound in the example; an accent is not a separate alphabet letter.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-4"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "é",
+            "ipa": "e",
+            "features": [
+              "close-mid",
+              "front",
+              "unrounded"
+            ]
+          }
+        ],
+        "tip": "Keep a steady /e/, without turning it into English ay."
+      },
+      "language": "fr",
+      "devanagari": "ए",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "é",
+          "roman": "e aigu",
+          "gloss": "e.aigu"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-sign-3",
+      "kind": "sign",
+      "section": "script",
+      "group": "Accents & ligatures",
+      "ml": "è",
+      "roman": "e grave",
+      "meaning": "e grave",
+      "ipa": "ɛ",
+      "note": "The IPA describes a common sound in the example; an accent is not a separate alphabet letter.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-28"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "è",
+            "ipa": "ɛ",
+            "features": [
+              "open-mid",
+              "front",
+              "unrounded"
+            ]
+          }
+        ],
+        "tip": "Open the mouth more than for é."
+      },
+      "language": "fr",
+      "devanagari": "ऍ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "è",
+          "roman": "e grave",
+          "gloss": "e.grave"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-sign-4",
+      "kind": "sign",
+      "section": "script",
+      "group": "Accents & ligatures",
+      "ml": "ê",
+      "roman": "e circonflexe",
+      "meaning": "e circonflexe",
+      "ipa": "ɛ",
+      "note": "The IPA describes a common sound in the example; an accent is not a separate alphabet letter.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-29"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "ê",
+            "ipa": "ɛ",
+            "features": [
+              "open-mid",
+              "front",
+              "unrounded"
+            ]
+          }
+        ],
+        "tip": "In fête, ê is /ɛ/; a circumflex does not have one universal sound."
+      },
+      "language": "fr",
+      "devanagari": "ऍ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "ê",
+          "roman": "e circonflexe",
+          "gloss": "e.circonflexe"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-sign-5",
+      "kind": "sign",
+      "section": "script",
+      "group": "Accents & ligatures",
+      "ml": "ë",
+      "roman": "e tréma",
+      "meaning": "e tréma",
+      "ipa": "ɛ",
+      "note": "The IPA describes a common sound in the example; an accent is not a separate alphabet letter.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-30"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "ë",
+            "ipa": "ɛ",
+            "features": [
+              "open-mid",
+              "front",
+              "unrounded"
+            ]
+          }
+        ],
+        "tip": "The diaeresis separates a vowel from its neighbor; Noël has two syllables."
+      },
+      "language": "fr",
+      "devanagari": "ऍ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "ë",
+          "roman": "e tréma",
+          "gloss": "e.tréma"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-sign-6",
+      "kind": "sign",
+      "section": "script",
+      "group": "Accents & ligatures",
+      "ml": "î",
+      "roman": "i circonflexe",
+      "meaning": "i circonflexe",
+      "ipa": "i",
+      "note": "The IPA describes a common sound in the example; an accent is not a separate alphabet letter.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-31"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "î",
+            "ipa": "i",
+            "features": [
+              "close",
+              "front",
+              "unrounded"
+            ]
+          }
+        ],
+        "tip": "Pronounce /i/; the circumflex often records a spelling distinction."
+      },
+      "language": "fr",
+      "devanagari": "इ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "î",
+          "roman": "i circonflexe",
+          "gloss": "i.circonflexe"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-sign-7",
+      "kind": "sign",
+      "section": "script",
+      "group": "Accents & ligatures",
+      "ml": "ï",
+      "roman": "i tréma",
+      "meaning": "i tréma",
+      "ipa": "i",
+      "note": "The IPA describes a common sound in the example; an accent is not a separate alphabet letter.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-32"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "ï",
+            "ipa": "i",
+            "features": [
+              "close",
+              "front",
+              "unrounded"
+            ]
+          }
+        ],
+        "tip": "Keep a separate /i/ in maïs; do not read ai as one vowel here."
+      },
+      "language": "fr",
+      "devanagari": "इ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "ï",
+          "roman": "i tréma",
+          "gloss": "i.tréma"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-sign-8",
+      "kind": "sign",
+      "section": "script",
+      "group": "Accents & ligatures",
+      "ml": "ô",
+      "roman": "o circonflexe",
+      "meaning": "o circonflexe",
+      "ipa": "o",
+      "note": "The IPA describes a common sound in the example; an accent is not a separate alphabet letter.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-33"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "ô",
+            "ipa": "o",
+            "features": [
+              "close-mid",
+              "back",
+              "rounded"
+            ]
+          }
+        ],
+        "tip": "Round the lips for a close /o/, without an English-style glide."
+      },
+      "language": "fr",
+      "devanagari": "ओ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "ô",
+          "roman": "o circonflexe",
+          "gloss": "o.circonflexe"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-sign-9",
+      "kind": "sign",
+      "section": "script",
+      "group": "Accents & ligatures",
+      "ml": "ù",
+      "roman": "u grave",
+      "meaning": "u grave",
+      "ipa": "u",
+      "note": "The IPA describes a common sound in the example; an accent is not a separate alphabet letter.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-34"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "ù",
+            "ipa": "u",
+            "features": [
+              "close",
+              "back",
+              "rounded"
+            ]
+          }
+        ],
+        "tip": "In où, the whole ou spelling represents /u/; the accent distinguishes where from or."
+      },
+      "language": "fr",
+      "devanagari": "उ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "ù",
+          "roman": "u grave",
+          "gloss": "u.grave"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-sign-10",
+      "kind": "sign",
+      "section": "script",
+      "group": "Accents & ligatures",
+      "ml": "û",
+      "roman": "u circonflexe",
+      "meaning": "u circonflexe",
+      "ipa": "y",
+      "note": "The IPA describes a common sound in the example; an accent is not a separate alphabet letter.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-35"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "û",
+            "ipa": "y",
+            "features": [
+              "close",
+              "front",
+              "rounded"
+            ]
+          }
+        ],
+        "tip": "Keep the tongue near /i/ while rounding the lips."
+      },
+      "language": "fr",
+      "devanagari": "उ̈",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "û",
+          "roman": "u circonflexe",
+          "gloss": "u.circonflexe"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-sign-11",
+      "kind": "sign",
+      "section": "script",
+      "group": "Accents & ligatures",
+      "ml": "ü",
+      "roman": "u tréma",
+      "meaning": "u tréma",
+      "ipa": "y",
+      "note": "The IPA describes a common sound in the example; an accent is not a separate alphabet letter.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-36"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "ü",
+            "ipa": "y",
+            "features": [
+              "close",
+              "front",
+              "rounded"
+            ]
+          }
+        ],
+        "tip": "Aigüe is a reformed spelling of traditional aiguë; the diaeresis makes the u audible."
+      },
+      "language": "fr",
+      "devanagari": "उ̈",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "ü",
+          "roman": "u tréma",
+          "gloss": "u.tréma"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-sign-12",
+      "kind": "sign",
+      "section": "script",
+      "group": "Accents & ligatures",
+      "ml": "ç",
+      "roman": "c cédille",
+      "meaning": "c cédille",
+      "ipa": "s",
+      "note": "The IPA describes a common sound in the example; an accent is not a separate alphabet letter.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-37"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "ç",
+            "ipa": "s",
+            "features": [
+              "alveolar",
+              "voiceless",
+              "fricative"
+            ]
+          }
+        ],
+        "tip": "The cedilla keeps c soft /s/ before a, o, or u."
+      },
+      "language": "fr",
+      "devanagari": "स्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "ç",
+          "roman": "c cédille",
+          "gloss": "c.cédille"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-sign-13",
+      "kind": "sign",
+      "section": "script",
+      "group": "Accents & ligatures",
+      "ml": "œ",
+      "roman": "o-e liés",
+      "meaning": "o-e liés",
+      "ipa": "œ",
+      "note": "The IPA describes a common sound in the example; an accent is not a separate alphabet letter.",
+      "example": {
+        "type": "word",
+        "itemId": "fr-word-38"
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Common sound",
+            "symbol": "œ",
+            "ipa": "œ",
+            "features": [
+              "open-mid",
+              "front",
+              "rounded"
+            ]
+          }
+        ],
+        "tip": "In cœur, use a front vowel with rounded lips; œ has other values in other words."
+      },
+      "language": "fr",
+      "devanagari": "अ̈",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "œ",
+          "roman": "o-e liés",
+          "gloss": "o-e.liés"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-sign-14",
+      "kind": "sign",
+      "section": "script",
+      "group": "Accents & ligatures",
+      "ml": "ÿ",
+      "roman": "y tréma",
+      "meaning": "y tréma",
+      "ipa": "i",
+      "note": "Rare in proper names, for example L’Haÿ-les-Roses; not an everyday priority.",
+      "example": {
+        "type": "teaching",
+        "ml": "ÿ",
+        "roman": "y tréma",
+        "meaning": "Rare spelling example",
+        "note": "Rare in proper names, for example L’Haÿ-les-Roses; not an everyday priority."
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Example sound",
+            "symbol": "ÿ",
+            "ipa": "i",
+            "features": [
+              "close",
+              "front",
+              "unrounded"
+            ]
+          }
+        ],
+        "tip": "Learn this rare spelling in its particular name or expression."
+      },
+      "language": "fr",
+      "devanagari": "इ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "ÿ",
+          "roman": "y tréma",
+          "gloss": "y.tréma"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-sign-15",
+      "kind": "sign",
+      "section": "script",
+      "group": "Accents & ligatures",
+      "ml": "æ",
+      "roman": "a-e liés",
+      "meaning": "a-e liés",
+      "ipa": "e",
+      "note": "Rare learned ligature, for example ex æquo (equal placing); not a productive everyday spelling.",
+      "example": {
+        "type": "teaching",
+        "ml": "æ",
+        "roman": "a-e liés",
+        "meaning": "Rare spelling example",
+        "note": "Rare learned ligature, for example ex æquo (equal placing); not a productive everyday spelling."
+      },
+      "phonetics": {
+        "parts": [
+          {
+            "label": "Example sound",
+            "symbol": "æ",
+            "ipa": "e",
+            "features": [
+              "close-mid",
+              "front",
+              "unrounded"
+            ]
+          }
+        ],
+        "tip": "Learn this rare spelling in its particular name or expression."
+      },
+      "language": "fr",
+      "devanagari": "ए",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "æ",
+          "roman": "a-e liés",
+          "gloss": "a-e.liés"
+        }
+      ],
+      "glossType": "sound unit (not a morpheme)"
+    },
+    {
+      "id": "fr-word-0",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "ami",
+      "roman": "ami",
+      "meaning": "friend (masculine)",
+      "ipa": "a.mi",
+      "note": "",
+      "language": "fr",
+      "devanagari": "अम्इ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "ami",
+          "roman": "ami",
+          "gloss": "friend.(masculine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-1",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "bonjour",
+      "roman": "bonjour",
+      "meaning": "hello / good day",
+      "ipa": "bɔ̃.ʒuʁ",
+      "note": "",
+      "language": "fr",
+      "devanagari": "ब्ऑँझ़्उऱ्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "bonjour",
+          "roman": "bonjour",
+          "gloss": "hello./.good.day"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-2",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "café",
+      "roman": "café",
+      "meaning": "coffee / café (masculine)",
+      "ipa": "ka.fe",
+      "note": "",
+      "language": "fr",
+      "devanagari": "क्अफ़्ए",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "café",
+          "roman": "café",
+          "gloss": "coffee./.café.(masculine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-3",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "demain",
+      "roman": "demain",
+      "meaning": "tomorrow",
+      "ipa": "də.mɛ̃",
+      "note": "",
+      "language": "fr",
+      "devanagari": "द्अम्ऍँ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "demain",
+          "roman": "demain",
+          "gloss": "tomorrow"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-4",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "école",
+      "roman": "école",
+      "meaning": "school (feminine)",
+      "ipa": "e.kɔl",
+      "note": "",
+      "language": "fr",
+      "devanagari": "एक्ऑल्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "école",
+          "roman": "école",
+          "gloss": "school.(feminine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-5",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "famille",
+      "roman": "famille",
+      "meaning": "family (feminine)",
+      "ipa": "fa.mij",
+      "note": "",
+      "language": "fr",
+      "devanagari": "फ़्अम्इय्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "famille",
+          "roman": "famille",
+          "gloss": "family.(feminine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-6",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "gare",
+      "roman": "gare",
+      "meaning": "station (feminine)",
+      "ipa": "ɡaʁ",
+      "note": "",
+      "language": "fr",
+      "devanagari": "ग्अऱ्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "gare",
+          "roman": "gare",
+          "gloss": "station.(feminine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-7",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "hôpital",
+      "roman": "hôpital",
+      "meaning": "hospital (masculine)",
+      "ipa": "o.pi.tal",
+      "note": "",
+      "language": "fr",
+      "devanagari": "ओप्इत्अल्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "hôpital",
+          "roman": "hôpital",
+          "gloss": "hospital.(masculine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-8",
+      "kind": "word",
+      "section": "words",
+      "group": "Function words",
+      "ml": "ici",
+      "roman": "ici",
+      "meaning": "here",
+      "ipa": "i.si",
+      "note": "",
+      "language": "fr",
+      "devanagari": "इस्इ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "ici",
+          "roman": "ici",
+          "gloss": "here"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-9",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "jour",
+      "roman": "jour",
+      "meaning": "day (masculine)",
+      "ipa": "ʒuʁ",
+      "note": "",
+      "language": "fr",
+      "devanagari": "झ़्उऱ्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "jour",
+          "roman": "jour",
+          "gloss": "day.(masculine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-10",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "kilo",
+      "roman": "kilo",
+      "meaning": "kilogram (masculine)",
+      "ipa": "ki.lo",
+      "note": "",
+      "language": "fr",
+      "devanagari": "क्इल्ओ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "kilo",
+          "roman": "kilo",
+          "gloss": "kilogram.(masculine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-11",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "livre",
+      "roman": "livre",
+      "meaning": "book (masculine)",
+      "ipa": "livʁ",
+      "note": "",
+      "language": "fr",
+      "devanagari": "ल्इव्ऱ्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "livre",
+          "roman": "livre",
+          "gloss": "book.(masculine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-12",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "maison",
+      "roman": "maison",
+      "meaning": "house (feminine)",
+      "ipa": "mɛ.zɔ̃",
+      "note": "",
+      "language": "fr",
+      "devanagari": "म्ऍज़्ऑँ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "maison",
+          "roman": "maison",
+          "gloss": "house.(feminine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-13",
+      "kind": "word",
+      "section": "words",
+      "group": "Function words",
+      "ml": "non",
+      "roman": "non",
+      "meaning": "no",
+      "ipa": "nɔ̃",
+      "note": "",
+      "language": "fr",
+      "devanagari": "न्ऑँ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "non",
+          "roman": "non",
+          "gloss": "no"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-14",
+      "kind": "word",
+      "section": "words",
+      "group": "Function words",
+      "ml": "oui",
+      "roman": "oui",
+      "meaning": "yes",
+      "ipa": "wi",
+      "note": "",
+      "language": "fr",
+      "devanagari": "व्इ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "oui",
+          "roman": "oui",
+          "gloss": "yes"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-15",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "porte",
+      "roman": "porte",
+      "meaning": "door (feminine)",
+      "ipa": "pɔʁt",
+      "note": "",
+      "language": "fr",
+      "devanagari": "प्ऑऱ्त्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "porte",
+          "roman": "porte",
+          "gloss": "door.(feminine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-16",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "quatre",
+      "roman": "quatre",
+      "meaning": "four",
+      "ipa": "katʁ",
+      "note": "",
+      "language": "fr",
+      "devanagari": "क्अत्ऱ्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "quatre",
+          "roman": "quatre",
+          "gloss": "four"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-17",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "rue",
+      "roman": "rue",
+      "meaning": "street (feminine)",
+      "ipa": "ʁy",
+      "note": "",
+      "language": "fr",
+      "devanagari": "ऱ्उ̈",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "rue",
+          "roman": "rue",
+          "gloss": "street.(feminine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-18",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "sac",
+      "roman": "sac",
+      "meaning": "bag (masculine)",
+      "ipa": "sak",
+      "note": "",
+      "language": "fr",
+      "devanagari": "स्अक्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "sac",
+          "roman": "sac",
+          "gloss": "bag.(masculine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-19",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "table",
+      "roman": "table",
+      "meaning": "table (feminine)",
+      "ipa": "tabl",
+      "note": "",
+      "language": "fr",
+      "devanagari": "त्अब्ल्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "table",
+          "roman": "table",
+          "gloss": "table.(feminine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-20",
+      "kind": "word",
+      "section": "words",
+      "group": "Function words",
+      "ml": "une",
+      "roman": "une",
+      "meaning": "a / one (feminine)",
+      "ipa": "yn",
+      "note": "",
+      "language": "fr",
+      "devanagari": "उ̈न्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "une",
+          "roman": "une",
+          "gloss": "a./.one.(feminine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-21",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "ville",
+      "roman": "ville",
+      "meaning": "town / city (feminine)",
+      "ipa": "vil",
+      "note": "",
+      "language": "fr",
+      "devanagari": "व्इल्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "ville",
+          "roman": "ville",
+          "gloss": "town./.city.(feminine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-22",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "wagon",
+      "roman": "wagon",
+      "meaning": "railway carriage (masculine)",
+      "ipa": "va.ɡɔ̃",
+      "note": "",
+      "language": "fr",
+      "devanagari": "व्अग्ऑँ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "wagon",
+          "roman": "wagon",
+          "gloss": "railway.carriage.(masculine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-23",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "taxi",
+      "roman": "taxi",
+      "meaning": "taxi (masculine)",
+      "ipa": "ta.ksi",
+      "note": "",
+      "language": "fr",
+      "devanagari": "त्अक्स्इ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "taxi",
+          "roman": "taxi",
+          "gloss": "taxi.(masculine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-24",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "yoga",
+      "roman": "yoga",
+      "meaning": "yoga (masculine)",
+      "ipa": "jɔ.ɡa",
+      "note": "",
+      "language": "fr",
+      "devanagari": "य्ऑग्अ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "yoga",
+          "roman": "yoga",
+          "gloss": "yoga.(masculine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-25",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "zéro",
+      "roman": "zéro",
+      "meaning": "zero",
+      "ipa": "ze.ʁo",
+      "note": "",
+      "language": "fr",
+      "devanagari": "ज़्एऱ्ओ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "zéro",
+          "roman": "zéro",
+          "gloss": "zero"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-26",
+      "kind": "word",
+      "section": "words",
+      "group": "Function words",
+      "ml": "là",
+      "roman": "là",
+      "meaning": "there",
+      "ipa": "la",
+      "note": "",
+      "language": "fr",
+      "devanagari": "ल्अ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "là",
+          "roman": "là",
+          "gloss": "there"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-27",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "âge",
+      "roman": "âge",
+      "meaning": "age (masculine)",
+      "ipa": "ɑʒ",
+      "note": "",
+      "language": "fr",
+      "devanagari": "आझ़्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "âge",
+          "roman": "âge",
+          "gloss": "age.(masculine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-28",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "mère",
+      "roman": "mère",
+      "meaning": "mother",
+      "ipa": "mɛʁ",
+      "note": "",
+      "language": "fr",
+      "devanagari": "म्ऍऱ्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "mère",
+          "roman": "mère",
+          "gloss": "mother"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-29",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "fête",
+      "roman": "fête",
+      "meaning": "party (feminine)",
+      "ipa": "fɛt",
+      "note": "",
+      "language": "fr",
+      "devanagari": "फ़्ऍत्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "fête",
+          "roman": "fête",
+          "gloss": "party.(feminine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-30",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "Noël",
+      "roman": "Noël",
+      "meaning": "Christmas",
+      "ipa": "nɔ.ɛl",
+      "note": "",
+      "language": "fr",
+      "devanagari": "न्ऑऍल्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "Noël",
+          "roman": "Noël",
+          "gloss": "Christmas"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-31",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "île",
+      "roman": "île",
+      "meaning": "island (feminine)",
+      "ipa": "il",
+      "note": "",
+      "language": "fr",
+      "devanagari": "इल्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "île",
+          "roman": "île",
+          "gloss": "island.(feminine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-32",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "maïs",
+      "roman": "maïs",
+      "meaning": "maize (masculine)",
+      "ipa": "ma.is",
+      "note": "",
+      "language": "fr",
+      "devanagari": "म्अइस्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "maïs",
+          "roman": "maïs",
+          "gloss": "maize.(masculine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-33",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "hôtel",
+      "roman": "hôtel",
+      "meaning": "hotel (masculine)",
+      "ipa": "o.tɛl",
+      "note": "",
+      "language": "fr",
+      "devanagari": "ओत्ऍल्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "hôtel",
+          "roman": "hôtel",
+          "gloss": "hotel.(masculine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-34",
+      "kind": "word",
+      "section": "words",
+      "group": "Function words",
+      "ml": "où",
+      "roman": "où",
+      "meaning": "where",
+      "ipa": "u",
+      "note": "",
+      "language": "fr",
+      "devanagari": "उ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "où",
+          "roman": "où",
+          "gloss": "where"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-35",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "sûr",
+      "roman": "sûr",
+      "meaning": "sure (masculine)",
+      "ipa": "syʁ",
+      "note": "",
+      "language": "fr",
+      "devanagari": "स्उ̈ऱ्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "sûr",
+          "roman": "sûr",
+          "gloss": "sure.(masculine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-36",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "aigüe",
+      "roman": "aigüe",
+      "meaning": "high-pitched (feminine; reformed spelling)",
+      "ipa": "e.ɡy",
+      "note": "",
+      "language": "fr",
+      "devanagari": "एग्उ̈",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "aigüe",
+          "roman": "aigüe",
+          "gloss": "high-pitched.(feminine;.reformed.spelling)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-37",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "ça",
+      "roman": "ça",
+      "meaning": "that / it (informal)",
+      "ipa": "sa",
+      "note": "",
+      "language": "fr",
+      "devanagari": "स्अ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "ça",
+          "roman": "ça",
+          "gloss": "that./.it.(informal)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-38",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "cœur",
+      "roman": "cœur",
+      "meaning": "heart (masculine)",
+      "ipa": "kœʁ",
+      "note": "",
+      "language": "fr",
+      "devanagari": "क्अ̈ऱ्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "cœur",
+          "roman": "cœur",
+          "gloss": "heart.(masculine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-39",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "eau",
+      "roman": "eau",
+      "meaning": "water (feminine)",
+      "ipa": "o",
+      "note": "",
+      "language": "fr",
+      "devanagari": "ओ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "eau",
+          "roman": "eau",
+          "gloss": "water.(feminine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-40",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "pain",
+      "roman": "pain",
+      "meaning": "bread (masculine)",
+      "ipa": "pɛ̃",
+      "note": "",
+      "language": "fr",
+      "devanagari": "प्ऍँ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "pain",
+          "roman": "pain",
+          "gloss": "bread.(masculine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-41",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "vin",
+      "roman": "vin",
+      "meaning": "wine (masculine)",
+      "ipa": "vɛ̃",
+      "note": "",
+      "language": "fr",
+      "devanagari": "व्ऍँ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "vin",
+          "roman": "vin",
+          "gloss": "wine.(masculine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-42",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "beau",
+      "roman": "beau",
+      "meaning": "beautiful (masculine)",
+      "ipa": "bo",
+      "note": "",
+      "language": "fr",
+      "devanagari": "ब्ओ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "beau",
+          "roman": "beau",
+          "gloss": "beautiful.(masculine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-43",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "petit",
+      "roman": "petit",
+      "meaning": "small (masculine)",
+      "ipa": "pə.ti",
+      "note": "",
+      "language": "fr",
+      "devanagari": "प्अत्इ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "petit",
+          "roman": "petit",
+          "gloss": "small.(masculine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-44",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "petite",
+      "roman": "petite",
+      "meaning": "small (feminine)",
+      "ipa": "pə.tit",
+      "note": "",
+      "language": "fr",
+      "devanagari": "प्अत्इत्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "petite",
+          "roman": "petite",
+          "gloss": "small.(feminine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-45",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "grand",
+      "roman": "grand",
+      "meaning": "big / tall (masculine)",
+      "ipa": "ɡʁɑ̃",
+      "note": "",
+      "language": "fr",
+      "devanagari": "ग्ऱ्आँ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "grand",
+          "roman": "grand",
+          "gloss": "big./.tall.(masculine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-46",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "grande",
+      "roman": "grande",
+      "meaning": "big / tall (feminine)",
+      "ipa": "ɡʁɑ̃d",
+      "note": "",
+      "language": "fr",
+      "devanagari": "ग्ऱ्आँद्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "grande",
+          "roman": "grande",
+          "gloss": "big./.tall.(feminine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-47",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "voiture",
+      "roman": "voiture",
+      "meaning": "car (feminine)",
+      "ipa": "vwa.tyʁ",
+      "note": "",
+      "language": "fr",
+      "devanagari": "व्व्अत्उ̈ऱ्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "voiture",
+          "roman": "voiture",
+          "gloss": "car.(feminine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-48",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "enfant",
+      "roman": "enfant",
+      "meaning": "child",
+      "ipa": "ɑ̃.fɑ̃",
+      "note": "",
+      "language": "fr",
+      "devanagari": "आँफ़्आँ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "enfant",
+          "roman": "enfant",
+          "gloss": "child"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-49",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "merci",
+      "roman": "merci",
+      "meaning": "thank you",
+      "ipa": "mɛʁ.si",
+      "note": "",
+      "language": "fr",
+      "devanagari": "म्ऍऱ्स्इ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "merci",
+          "roman": "merci",
+          "gloss": "thank.you"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-50",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "s’il vous plaît",
+      "roman": "s’il vous plaît",
+      "meaning": "please (polite/plural)",
+      "ipa": "sil vu plɛ",
+      "note": "",
+      "language": "fr",
+      "devanagari": "स्इल् व्उ प्ल्ऍ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "s’il vous plaît",
+          "roman": "s’il vous plaît",
+          "gloss": "please.(polite/plural)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-51",
+      "kind": "word",
+      "section": "words",
+      "group": "Function words",
+      "ml": "je",
+      "roman": "je",
+      "meaning": "I",
+      "ipa": "ʒə",
+      "note": "",
+      "language": "fr",
+      "devanagari": "झ़्अ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "je",
+          "roman": "je",
+          "gloss": "I"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-52",
+      "kind": "word",
+      "section": "words",
+      "group": "Function words",
+      "ml": "tu",
+      "roman": "tu",
+      "meaning": "you (familiar singular)",
+      "ipa": "ty",
+      "note": "",
+      "language": "fr",
+      "devanagari": "त्उ̈",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "tu",
+          "roman": "tu",
+          "gloss": "you.(familiar.singular)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-53",
+      "kind": "word",
+      "section": "words",
+      "group": "Function words",
+      "ml": "il",
+      "roman": "il",
+      "meaning": "he / it",
+      "ipa": "il",
+      "note": "",
+      "language": "fr",
+      "devanagari": "इल्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "il",
+          "roman": "il",
+          "gloss": "he./.it"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-54",
+      "kind": "word",
+      "section": "words",
+      "group": "Function words",
+      "ml": "elle",
+      "roman": "elle",
+      "meaning": "she / it",
+      "ipa": "ɛl",
+      "note": "",
+      "language": "fr",
+      "devanagari": "ऍल्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "elle",
+          "roman": "elle",
+          "gloss": "she./.it"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-55",
+      "kind": "word",
+      "section": "words",
+      "group": "Function words",
+      "ml": "nous",
+      "roman": "nous",
+      "meaning": "we",
+      "ipa": "nu",
+      "note": "",
+      "language": "fr",
+      "devanagari": "न्उ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "nous",
+          "roman": "nous",
+          "gloss": "we"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-56",
+      "kind": "word",
+      "section": "words",
+      "group": "Function words",
+      "ml": "vous",
+      "roman": "vous",
+      "meaning": "you (polite/plural)",
+      "ipa": "vu",
+      "note": "",
+      "language": "fr",
+      "devanagari": "व्उ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "vous",
+          "roman": "vous",
+          "gloss": "you.(polite/plural)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-57",
+      "kind": "word",
+      "section": "words",
+      "group": "Function words",
+      "ml": "ils",
+      "roman": "ils",
+      "meaning": "they (masculine/mixed)",
+      "ipa": "il",
+      "note": "",
+      "language": "fr",
+      "devanagari": "इल्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "ils",
+          "roman": "ils",
+          "gloss": "they.(masculine/mixed)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-58",
+      "kind": "word",
+      "section": "words",
+      "group": "Function words",
+      "ml": "elles",
+      "roman": "elles",
+      "meaning": "they (feminine)",
+      "ipa": "ɛl",
+      "note": "",
+      "language": "fr",
+      "devanagari": "ऍल्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "elles",
+          "roman": "elles",
+          "gloss": "they.(feminine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-59",
+      "kind": "word",
+      "section": "words",
+      "group": "Function words",
+      "ml": "avec",
+      "roman": "avec",
+      "meaning": "with",
+      "ipa": "a.vɛk",
+      "note": "",
+      "language": "fr",
+      "devanagari": "अव्ऍक्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "avec",
+          "roman": "avec",
+          "gloss": "with"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-60",
+      "kind": "word",
+      "section": "words",
+      "group": "Function words",
+      "ml": "sans",
+      "roman": "sans",
+      "meaning": "without",
+      "ipa": "sɑ̃",
+      "note": "",
+      "language": "fr",
+      "devanagari": "स्आँ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "sans",
+          "roman": "sans",
+          "gloss": "without"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-61",
+      "kind": "word",
+      "section": "words",
+      "group": "Function words",
+      "ml": "pour",
+      "roman": "pour",
+      "meaning": "for",
+      "ipa": "puʁ",
+      "note": "",
+      "language": "fr",
+      "devanagari": "प्उऱ्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "pour",
+          "roman": "pour",
+          "gloss": "for"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-62",
+      "kind": "word",
+      "section": "words",
+      "group": "Function words",
+      "ml": "mais",
+      "roman": "mais",
+      "meaning": "but",
+      "ipa": "mɛ",
+      "note": "",
+      "language": "fr",
+      "devanagari": "म्ऍ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "mais",
+          "roman": "mais",
+          "gloss": "but"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-63",
+      "kind": "word",
+      "section": "words",
+      "group": "Function words",
+      "ml": "parce que",
+      "roman": "parce que",
+      "meaning": "because",
+      "ipa": "paʁs kə",
+      "note": "",
+      "language": "fr",
+      "devanagari": "प्अऱ्स् क्अ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "parce que",
+          "roman": "parce que",
+          "gloss": "because"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-64",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "aujourd’hui",
+      "roman": "aujourd’hui",
+      "meaning": "today",
+      "ipa": "o.ʒuʁ.dɥi",
+      "note": "",
+      "language": "fr",
+      "devanagari": "ओझ़्उऱ्द्यु्̈इ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "aujourd’hui",
+          "roman": "aujourd’hui",
+          "gloss": "today"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-65",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "hier",
+      "roman": "hier",
+      "meaning": "yesterday",
+      "ipa": "jɛʁ",
+      "note": "",
+      "language": "fr",
+      "devanagari": "य्ऍऱ्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "hier",
+          "roman": "hier",
+          "gloss": "yesterday"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-66",
+      "kind": "word",
+      "section": "words",
+      "group": "Verbs",
+      "ml": "parler",
+      "roman": "parler",
+      "meaning": "to speak",
+      "ipa": "paʁ.le",
+      "note": "",
+      "language": "fr",
+      "devanagari": "प्अऱ्ल्ए",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "parler",
+          "roman": "parler",
+          "gloss": "to.speak"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-67",
+      "kind": "word",
+      "section": "words",
+      "group": "Verbs",
+      "ml": "aller",
+      "roman": "aller",
+      "meaning": "to go",
+      "ipa": "a.le",
+      "note": "",
+      "language": "fr",
+      "devanagari": "अल्ए",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "aller",
+          "roman": "aller",
+          "gloss": "to.go"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-68",
+      "kind": "word",
+      "section": "words",
+      "group": "Verbs",
+      "ml": "venir",
+      "roman": "venir",
+      "meaning": "to come",
+      "ipa": "və.niʁ",
+      "note": "",
+      "language": "fr",
+      "devanagari": "व्अन्इऱ्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "venir",
+          "roman": "venir",
+          "gloss": "to.come"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-69",
+      "kind": "word",
+      "section": "words",
+      "group": "Verbs",
+      "ml": "lire",
+      "roman": "lire",
+      "meaning": "to read",
+      "ipa": "liʁ",
+      "note": "",
+      "language": "fr",
+      "devanagari": "ल्इऱ्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "lire",
+          "roman": "lire",
+          "gloss": "to.read"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-70",
+      "kind": "word",
+      "section": "words",
+      "group": "Verbs",
+      "ml": "manger",
+      "roman": "manger",
+      "meaning": "to eat",
+      "ipa": "mɑ̃.ʒe",
+      "note": "",
+      "language": "fr",
+      "devanagari": "म्आँझ़्ए",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "manger",
+          "roman": "manger",
+          "gloss": "to.eat"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-71",
+      "kind": "word",
+      "section": "words",
+      "group": "Verbs",
+      "ml": "boire",
+      "roman": "boire",
+      "meaning": "to drink",
+      "ipa": "bwaʁ",
+      "note": "",
+      "language": "fr",
+      "devanagari": "ब्व्अऱ्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "boire",
+          "roman": "boire",
+          "gloss": "to.drink"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-72",
+      "kind": "word",
+      "section": "words",
+      "group": "Verbs",
+      "ml": "faire",
+      "roman": "faire",
+      "meaning": "to do / make",
+      "ipa": "fɛʁ",
+      "note": "",
+      "language": "fr",
+      "devanagari": "फ़्ऍऱ्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "faire",
+          "roman": "faire",
+          "gloss": "to.do./.make"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-73",
+      "kind": "word",
+      "section": "words",
+      "group": "Verbs",
+      "ml": "être",
+      "roman": "être",
+      "meaning": "to be",
+      "ipa": "ɛtʁ",
+      "note": "",
+      "language": "fr",
+      "devanagari": "ऍत्ऱ्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "être",
+          "roman": "être",
+          "gloss": "to.be"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-74",
+      "kind": "word",
+      "section": "words",
+      "group": "Verbs",
+      "ml": "avoir",
+      "roman": "avoir",
+      "meaning": "to have",
+      "ipa": "a.vwaʁ",
+      "note": "",
+      "language": "fr",
+      "devanagari": "अव्व्अऱ्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "avoir",
+          "roman": "avoir",
+          "gloss": "to.have"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-word-75",
+      "kind": "word",
+      "section": "words",
+      "group": "Everyday words",
+      "ml": "mot",
+      "roman": "mot",
+      "meaning": "word (masculine)",
+      "ipa": "mo",
+      "note": "",
+      "language": "fr",
+      "devanagari": "म्ओ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "mot",
+          "roman": "mot",
+          "gloss": "word.(masculine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss"
+    },
+    {
+      "id": "fr-phrase-0",
+      "language": "fr",
+      "kind": "phrase",
+      "section": "phrases",
+      "group": "Everyday phrases",
+      "title": "Introduce yourself with être",
+      "unitId": "fr-use-identity",
+      "ml": "Je suis étudiant.",
+      "roman": "Je suis étudiant.",
+      "meaning": "I am a student (male speaker).",
+      "ipa": "ʒə sɥi e.ty.djɑ̃",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "झ़्अ स्यु्̈इ एत्उ̈द्य्आँ",
+      "gloss": [
+        {
+          "ml": "je",
+          "roman": "je",
+          "gloss": "1SG"
+        },
+        {
+          "ml": "suis",
+          "roman": "suis",
+          "gloss": "be.PRS.1SG"
+        },
+        {
+          "ml": "étudiant",
+          "roman": "étudiant",
+          "gloss": "student.M.SG"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "French normally needs an expressed subject. Être changes with the subject: je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont.",
+      "explanation": "Je takes suis; elle takes est. Use vous with an unfamiliar adult unless invited to use tu.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-phrase-1",
+      "language": "fr",
+      "kind": "phrase",
+      "section": "phrases",
+      "group": "Everyday phrases",
+      "title": "Have things; say your age",
+      "unitId": "fr-use-avoir",
+      "ml": "J’ai un livre.",
+      "roman": "J’ai un livre.",
+      "meaning": "I have a book.",
+      "ipa": "ʒe œ̃ livʁ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "झ़्ए अ̈ँ ल्इव्ऱ्",
+      "gloss": [
+        {
+          "ml": "j’",
+          "roman": "je",
+          "gloss": "1SG"
+        },
+        {
+          "ml": "ai",
+          "roman": "ai",
+          "gloss": "have.PRS.1SG"
+        },
+        {
+          "ml": "un",
+          "roman": "un",
+          "gloss": "INDEF.M.SG"
+        },
+        {
+          "ml": "livre",
+          "roman": "livre",
+          "gloss": "book.M"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Avoir changes with the subject: j’ai, tu as, il/elle a, nous avons, vous avez, ils/elles ont. French uses avoir, not être, for age.",
+      "explanation": "Je becomes j’ before ai. Use avoir to give an age: j’ai vingt ans.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-phrase-2",
+      "language": "fr",
+      "kind": "phrase",
+      "section": "phrases",
+      "group": "Everyday phrases",
+      "title": "Ask without inversion",
+      "unitId": "fr-use-questions",
+      "ml": "Où est la gare ?",
+      "roman": "Où est la gare ?",
+      "meaning": "Where is the station?",
+      "ipa": "u ɛ la ɡaʁ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "उ ऍ ल्अ ग्अऱ्",
+      "gloss": [
+        {
+          "ml": "où",
+          "roman": "où",
+          "gloss": "where"
+        },
+        {
+          "ml": "est",
+          "roman": "est",
+          "gloss": "be.PRS.3SG"
+        },
+        {
+          "ml": "la",
+          "roman": "la",
+          "gloss": "DEF.F.SG"
+        },
+        {
+          "ml": "gare",
+          "roman": "gare",
+          "gloss": "station.F"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Est-ce que forms a neutral yes/no question without changing subject–verb order. Est-ce que becomes est-ce qu’ before a vowel.",
+      "explanation": "In this frame, retain subject then verb. Use qu’ before il/elle; do not pronounce a separate final e of que there.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-phrase-3",
+      "language": "fr",
+      "kind": "phrase",
+      "section": "phrases",
+      "group": "Everyday phrases",
+      "title": "Want, can, and polite requests",
+      "unitId": "fr-use-requests",
+      "ml": "Je voudrais un café, s’il vous plaît.",
+      "roman": "Je voudrais un café, s’il vous plaît.",
+      "meaning": "I would like a coffee, please.",
+      "ipa": "ʒə vu.dʁɛ œ̃ ka.fe sil vu plɛ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "झ़्अ व्उद्ऱ्ऍ अ̈ँ क्अफ़्ए स्इल् व्उ प्ल्ऍ",
+      "gloss": [
+        {
+          "ml": "je",
+          "roman": "je",
+          "gloss": "1SG"
+        },
+        {
+          "ml": "voudrais",
+          "roman": "voudrais",
+          "gloss": "want.COND.1SG"
+        },
+        {
+          "ml": "un",
+          "roman": "un",
+          "gloss": "INDEF.M.SG"
+        },
+        {
+          "ml": "café",
+          "roman": "café",
+          "gloss": "coffee.M"
+        },
+        {
+          "ml": "s’il vous plaît",
+          "roman": "s’il vous plaît",
+          "gloss": "please (fixed expression)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "After vouloir, pouvoir, and devoir, a second verb is normally an infinitive. Je voudrais is a useful polite request frame.",
+      "explanation": "Conjugate the first verb, not both verbs. Voulez-vous…? and pourriez-vous…? are useful polite frames to learn as whole chunks.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-phrase-4",
+      "language": "fr",
+      "kind": "phrase",
+      "section": "phrases",
+      "group": "Everyday phrases",
+      "title": "To, from, and contractions",
+      "unitId": "fr-use-prepositions",
+      "ml": "Je vais au café.",
+      "roman": "Je vais au café.",
+      "meaning": "I am going to the café.",
+      "ipa": "ʒə vɛ o ka.fe",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "झ़्अ व्ऍ ओ क्अफ़्ए",
+      "gloss": [
+        {
+          "ml": "je",
+          "roman": "je",
+          "gloss": "1SG"
+        },
+        {
+          "ml": "vais",
+          "roman": "vais",
+          "gloss": "go.PRS.1SG"
+        },
+        {
+          "ml": "à",
+          "roman": "à",
+          "gloss": "to"
+        },
+        {
+          "ml": "le",
+          "roman": "le",
+          "gloss": "DEF.M.SG"
+        },
+        {
+          "ml": "café",
+          "roman": "café",
+          "gloss": "café.M"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "À and de contract with le and les: au/aux, du/des. They do not contract with la or l’.",
+      "explanation": "Use à la gare, not au gare. Le café → au café / du café; contraction is required.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-phrase-5",
+      "language": "fr",
+      "kind": "phrase",
+      "section": "phrases",
+      "group": "Everyday phrases",
+      "title": "Some, a little, and how much",
+      "unitId": "fr-use-quantity",
+      "ml": "Je voudrais de l’eau.",
+      "roman": "Je voudrais de l’eau.",
+      "meaning": "I would like some water.",
+      "ipa": "ʒə vu.dʁɛ də lo",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "झ़्अ व्उद्ऱ्ऍ द्अ ल्ओ",
+      "gloss": [
+        {
+          "ml": "je",
+          "roman": "je",
+          "gloss": "1SG"
+        },
+        {
+          "ml": "voudrais",
+          "roman": "voudrais",
+          "gloss": "want.COND.1SG"
+        },
+        {
+          "ml": "de",
+          "roman": "de",
+          "gloss": "PART"
+        },
+        {
+          "ml": "l’",
+          "roman": "le/la",
+          "gloss": "DEF.before.vowel"
+        },
+        {
+          "ml": "eau",
+          "roman": "eau",
+          "gloss": "water.F"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Use du/de la/de l’ for an unspecified amount. After quantity expressions such as beaucoup or un peu, use de/d’.",
+      "explanation": "De l’ is used before a vowel or h muet. A quantity phrase normally takes de, not a second partitive article.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-phrase-6",
+      "language": "fr",
+      "kind": "phrase",
+      "section": "phrases",
+      "group": "Everyday phrases",
+      "title": "About to do; just did",
+      "unitId": "fr-use-near-future",
+      "ml": "Nous allons partir demain.",
+      "roman": "Nous allons partir demain.",
+      "meaning": "We are going to leave tomorrow.",
+      "ipa": "nu.z‿a.lɔ̃ paʁ.tiʁ də.mɛ̃",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "न्उज़्अल्ऑँ प्अऱ्त्इऱ् द्अम्ऍँ",
+      "gloss": [
+        {
+          "ml": "nous",
+          "roman": "nous",
+          "gloss": "1PL"
+        },
+        {
+          "ml": "allons",
+          "roman": "allons",
+          "gloss": "go.PRS.1PL"
+        },
+        {
+          "ml": "partir",
+          "roman": "partir",
+          "gloss": "leave.INF"
+        },
+        {
+          "ml": "demain",
+          "roman": "demain",
+          "gloss": "tomorrow"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "A conjugated form of aller plus an infinitive expresses a planned/near future. Venir de plus an infinitive expresses a recent past.",
+      "explanation": "The second verb remains an infinitive. Venir de faire does not mean coming from a physical place in this construction.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-phrase-7",
+      "language": "fr",
+      "kind": "phrase",
+      "section": "phrases",
+      "group": "Everyday phrases",
+      "title": "Tell what happened",
+      "unitId": "fr-use-completed-past",
+      "ml": "J’ai mangé.",
+      "roman": "J’ai mangé.",
+      "meaning": "I ate / have eaten.",
+      "ipa": "ʒe mɑ̃.ʒe",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "झ़्ए म्आँझ़्ए",
+      "gloss": [
+        {
+          "ml": "j’",
+          "roman": "je",
+          "gloss": "1SG"
+        },
+        {
+          "ml": "ai",
+          "roman": "ai",
+          "gloss": "AUX.PRS.1SG"
+        },
+        {
+          "ml": "mang",
+          "roman": "mang-",
+          "gloss": "eat"
+        },
+        {
+          "ml": "é",
+          "roman": "-é",
+          "gloss": "PST.PTCP"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Passé composé uses an auxiliary and a past participle. With être, the participle agrees with the subject. With avoir it does not normally agree with the subject; a preceding direct object introduces a separate agreement rule.",
+      "explanation": "Elle est arrivée needs written -e; elles sont arrivées needs -es. Silent agreement endings need written practice; ASR cannot reliably assess them.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-grammar-0",
+      "language": "fr",
+      "kind": "grammar",
+      "section": "grammar",
+      "group": "Grammar patterns",
+      "title": "Introduce yourself with être",
+      "unitId": "fr-use-identity",
+      "ml": "Je suis étudiant.",
+      "roman": "Je suis étudiant.",
+      "meaning": "I am a student (male speaker).",
+      "ipa": "ʒə sɥi e.ty.djɑ̃",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "झ़्अ स्यु्̈इ एत्उ̈द्य्आँ",
+      "gloss": [
+        {
+          "ml": "je",
+          "roman": "je",
+          "gloss": "1SG"
+        },
+        {
+          "ml": "suis",
+          "roman": "suis",
+          "gloss": "be.PRS.1SG"
+        },
+        {
+          "ml": "étudiant",
+          "roman": "étudiant",
+          "gloss": "student.M.SG"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "French normally needs an expressed subject. Être changes with the subject: je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont.",
+      "question": "Complete: Je ___ étudiant.",
+      "answer": "suis",
+      "options": [
+        "suis",
+        "es",
+        "est",
+        "sommes"
+      ],
+      "explanation": "Je takes suis; elle takes est. Use vous with an unfamiliar adult unless invited to use tu.",
+      "spokenVariants": [],
+      "body": "French normally needs an expressed subject. Être changes with the subject: je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont."
+    },
+    {
+      "id": "fr-grammar-1",
+      "language": "fr",
+      "kind": "grammar",
+      "section": "grammar",
+      "group": "Grammar patterns",
+      "title": "Choose an article",
+      "unitId": "fr-use-articles",
+      "ml": "Voici une maison.",
+      "roman": "Voici une maison.",
+      "meaning": "Here is a house.",
+      "ipa": "vwa.si yn mɛ.zɔ̃",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "व्व्अस्इ उ̈न् म्ऍज़्ऑँ",
+      "gloss": [
+        {
+          "ml": "voici",
+          "roman": "voici",
+          "gloss": "here.is"
+        },
+        {
+          "ml": "une",
+          "roman": "une",
+          "gloss": "INDEF.F.SG"
+        },
+        {
+          "ml": "maison",
+          "roman": "maison",
+          "gloss": "house.F"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Learn a noun with its grammatical gender. Un/le are masculine singular, une/la feminine singular, and des/les plural. Le and la become l’ before a vowel or h muet.",
+      "question": "Choose the article for maison (feminine): Voici ___ maison.",
+      "answer": "une",
+      "options": [
+        "une",
+        "un",
+        "le",
+        "du"
+      ],
+      "explanation": "Gender belongs to the noun, not to the person using it. L’ hides gender in the surface form; learn the underlying noun gender.",
+      "spokenVariants": [],
+      "body": "Learn a noun with its grammatical gender. Un/le are masculine singular, une/la feminine singular, and des/les plural. Le and la become l’ before a vowel or h muet."
+    },
+    {
+      "id": "fr-grammar-2",
+      "language": "fr",
+      "kind": "grammar",
+      "section": "grammar",
+      "group": "Grammar patterns",
+      "title": "Have things; say your age",
+      "unitId": "fr-use-avoir",
+      "ml": "J’ai un livre.",
+      "roman": "J’ai un livre.",
+      "meaning": "I have a book.",
+      "ipa": "ʒe œ̃ livʁ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "झ़्ए अ̈ँ ल्इव्ऱ्",
+      "gloss": [
+        {
+          "ml": "j’",
+          "roman": "je",
+          "gloss": "1SG"
+        },
+        {
+          "ml": "ai",
+          "roman": "ai",
+          "gloss": "have.PRS.1SG"
+        },
+        {
+          "ml": "un",
+          "roman": "un",
+          "gloss": "INDEF.M.SG"
+        },
+        {
+          "ml": "livre",
+          "roman": "livre",
+          "gloss": "book.M"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Avoir changes with the subject: j’ai, tu as, il/elle a, nous avons, vous avez, ils/elles ont. French uses avoir, not être, for age.",
+      "question": "Complete: J’___ un livre.",
+      "answer": "ai",
+      "options": [
+        "ai",
+        "suis",
+        "est",
+        "avons"
+      ],
+      "explanation": "Je becomes j’ before ai. Use avoir to give an age: j’ai vingt ans.",
+      "spokenVariants": [],
+      "body": "Avoir changes with the subject: j’ai, tu as, il/elle a, nous avons, vous avez, ils/elles ont. French uses avoir, not être, for age."
+    },
+    {
+      "id": "fr-grammar-3",
+      "language": "fr",
+      "kind": "grammar",
+      "section": "grammar",
+      "group": "Grammar patterns",
+      "title": "Match adjectives to nouns",
+      "unitId": "fr-use-agreement",
+      "ml": "La maison est petite.",
+      "roman": "La maison est petite.",
+      "meaning": "The house is small.",
+      "ipa": "la mɛ.zɔ̃ ɛ pə.tit",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "ल्अ म्ऍज़्ऑँ ऍ प्अत्इत्",
+      "gloss": [
+        {
+          "ml": "la",
+          "roman": "la",
+          "gloss": "DEF.F.SG"
+        },
+        {
+          "ml": "maison",
+          "roman": "maison",
+          "gloss": "house.F"
+        },
+        {
+          "ml": "est",
+          "roman": "est",
+          "gloss": "be.PRS.3SG"
+        },
+        {
+          "ml": "petit",
+          "roman": "petit",
+          "gloss": "small"
+        },
+        {
+          "ml": "e",
+          "roman": "-e",
+          "gloss": "F.SG"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Many adjectives add -e for feminine and -s for plural. Some changes are irregular, and many written endings are silent. Learn the form and its pronunciation together.",
+      "question": "Agree with maison (feminine): La maison est ___.",
+      "answer": "petite",
+      "options": [
+        "petite",
+        "petit",
+        "petits",
+        "petites"
+      ],
+      "explanation": "The adjective agrees with the noun it describes. A written -s often cannot be checked by speech recognition alone.",
+      "spokenVariants": [],
+      "body": "Many adjectives add -e for feminine and -s for plural. Some changes are irregular, and many written endings are silent. Learn the form and its pronunciation together."
+    },
+    {
+      "id": "fr-grammar-4",
+      "language": "fr",
+      "kind": "grammar",
+      "section": "grammar",
+      "group": "Grammar patterns",
+      "title": "My, your, his, her",
+      "unitId": "fr-use-possessives",
+      "ml": "C’est mon amie.",
+      "roman": "C’est mon amie.",
+      "meaning": "This is my friend (female).",
+      "ipa": "sɛ mɔ̃.n‿a.mi",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "स्ऍ म्ऑँन्अम्इ",
+      "gloss": [
+        {
+          "ml": "c’",
+          "roman": "ce",
+          "gloss": "this"
+        },
+        {
+          "ml": "est",
+          "roman": "est",
+          "gloss": "be.PRS.3SG"
+        },
+        {
+          "ml": "mon",
+          "roman": "mon",
+          "gloss": "POSS.1SG.before.vowel"
+        },
+        {
+          "ml": "ami",
+          "roman": "ami",
+          "gloss": "friend"
+        },
+        {
+          "ml": "e",
+          "roman": "-e",
+          "gloss": "F"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Mon/ma/mes and son/sa/ses agree with the possessed noun, not the possessor’s gender. Before a feminine noun starting with a vowel or h muet, use mon/ton/son.",
+      "question": "Before amie (feminine, vowel-initial), choose: C’est ___ amie.",
+      "answer": "mon",
+      "options": [
+        "mon",
+        "ma",
+        "mes",
+        "notre amie"
+      ],
+      "explanation": "Son livre can mean his book or her book. Use mon amie, even though amie is feminine.",
+      "spokenVariants": [],
+      "body": "Mon/ma/mes and son/sa/ses agree with the possessed noun, not the possessor’s gender. Before a feminine noun starting with a vowel or h muet, use mon/ton/son."
+    },
+    {
+      "id": "fr-grammar-5",
+      "language": "fr",
+      "kind": "grammar",
+      "section": "grammar",
+      "group": "Grammar patterns",
+      "title": "Use a regular present verb",
+      "unitId": "fr-use-present",
+      "ml": "Nous parlons français.",
+      "roman": "Nous parlons français.",
+      "meaning": "We speak French.",
+      "ipa": "nu paʁ.lɔ̃ fʁɑ̃.sɛ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "न्उ प्अऱ्ल्ऑँ फ़्ऱ्आँस्ऍ",
+      "gloss": [
+        {
+          "ml": "nous",
+          "roman": "nous",
+          "gloss": "1PL"
+        },
+        {
+          "ml": "parl",
+          "roman": "parl-",
+          "gloss": "speak"
+        },
+        {
+          "ml": "ons",
+          "roman": "-ons",
+          "gloss": "PRS.1PL"
+        },
+        {
+          "ml": "français",
+          "roman": "français",
+          "gloss": "French"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "For parler: je parle, tu parles, il/elle parle, nous parlons, vous parlez, ils/elles parlent. Written agreement matters even when several endings sound identical.",
+      "question": "Complete: Nous ___ français.",
+      "answer": "parlons",
+      "options": [
+        "parlons",
+        "parle",
+        "parlez",
+        "parlent"
+      ],
+      "explanation": "Keep nous parlons and vous parlez distinct. The -ent of parlent is silent, not pronounced like the noun ending in enfant.",
+      "spokenVariants": [],
+      "body": "For parler: je parle, tu parles, il/elle parle, nous parlons, vous parlez, ils/elles parlent. Written agreement matters even when several endings sound identical."
+    },
+    {
+      "id": "fr-sound-rounded",
+      "kind": "phonetics",
+      "section": "phonetics",
+      "group": "Sounds of French",
+      "ml": "une",
+      "roman": "une",
+      "meaning": "a / one (feminine)",
+      "ipa": "yn",
+      "note": "French u /y/ is front and rounded; ou /u/ is back and rounded. Keep the tongue position distinct.",
+      "language": "fr",
+      "devanagari": "उ̈न्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "une",
+          "roman": "une",
+          "gloss": "a./.one.(feminine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "question": "Which sound is the usual French u?",
+      "answer": "/y/: front and rounded",
+      "options": [
+        "/y/: front and rounded",
+        "/u/: always back",
+        "A silent letter in every word",
+        "An English-style diphthong"
+      ]
+    },
+    {
+      "id": "fr-sound-nasals",
+      "kind": "phonetics",
+      "section": "phonetics",
+      "group": "Sounds of French",
+      "ml": "vin",
+      "roman": "vin",
+      "meaning": "wine (masculine)",
+      "ipa": "vɛ̃",
+      "note": "Air passes through mouth and nose for /ɑ̃ ɛ̃ ɔ̃ œ̃/. A following n or m often marks nasalization rather than a separate consonant; regional mergers occur.",
+      "language": "fr",
+      "devanagari": "व्ऍँ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "vin",
+          "roman": "vin",
+          "gloss": "wine.(masculine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "question": "What happens in the vowel of vin?",
+      "answer": "Nasal airflow accompanies the vowel",
+      "options": [
+        "Nasal airflow accompanies the vowel",
+        "Always add a final pronounced n",
+        "The vowel must be voiced twice",
+        "It becomes a consonant"
+      ]
+    },
+    {
+      "id": "fr-sound-mid",
+      "kind": "phonetics",
+      "section": "phonetics",
+      "group": "Sounds of French",
+      "ml": "école",
+      "roman": "école",
+      "meaning": "school (feminine)",
+      "ipa": "e.kɔl",
+      "note": "É often represents close-mid /e/; è and ê often represent open-mid /ɛ/. These are steady vowels, with regional variation in some contrasts.",
+      "language": "fr",
+      "devanagari": "एक्ऑल्",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "école",
+          "roman": "école",
+          "gloss": "school.(feminine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "question": "How do /e/ and /ɛ/ differ?",
+      "answer": "/ɛ/ is more open than /e/",
+      "options": [
+        "/ɛ/ is more open than /e/",
+        "Only /e/ is voiced",
+        "Both are always nasal",
+        "/e/ is a stop consonant"
+      ]
+    },
+    {
+      "id": "fr-sound-liaison",
+      "kind": "phonetics",
+      "section": "phonetics",
+      "group": "Sounds of French",
+      "ml": "enfant",
+      "roman": "enfant",
+      "meaning": "child",
+      "ipa": "ɑ̃.fɑ̃",
+      "note": "Liaison can pronounce an otherwise silent final consonant before a vowel, for example les enfants /le.z‿ɑ̃.fɑ̃/. It depends on grammar and register; do not add a consonant at every word boundary.",
+      "language": "fr",
+      "devanagari": "आँफ़्आँ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "enfant",
+          "roman": "enfant",
+          "gloss": "child"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "question": "What is liaison?",
+      "answer": "A final consonant may be pronounced before a vowel",
+      "options": [
+        "A final consonant may be pronounced before a vowel",
+        "Every final consonant is always pronounced",
+        "An obligatory glottal stop between all words",
+        "A written accent on an adjective"
+      ]
+    },
+    {
+      "id": "fr-sound-endings",
+      "kind": "phonetics",
+      "section": "phonetics",
+      "group": "Sounds of French",
+      "ml": "petit",
+      "roman": "petit",
+      "meaning": "small (masculine)",
+      "ipa": "pə.ti",
+      "note": "Parle, parles, and parlent commonly sound alike. Written grammar practice checks distinctions that ASR cannot hear. Petite has an audible /t/ that petit normally lacks.",
+      "language": "fr",
+      "devanagari": "प्अत्इ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "petit",
+          "roman": "petit",
+          "gloss": "small.(masculine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "question": "Can ASR alone verify silent -s or -ent agreement?",
+      "answer": "No; written practice is also needed",
+      "options": [
+        "No; written practice is also needed",
+        "Yes, every written ending is audible",
+        "Only if the microphone is louder",
+        "Only by adding an English vowel"
+      ]
+    },
+    {
+      "id": "fr-sound-r",
+      "kind": "phonetics",
+      "section": "phonetics",
+      "group": "Sounds of French",
+      "ml": "rue",
+      "roman": "rue",
+      "meaning": "street (feminine)",
+      "ipa": "ʁy",
+      "note": "A common French r /ʁ/ uses the back of the tongue near the uvula. /ʒ/ in jour is voiced; avoid replacing it with English /dʒ/.",
+      "language": "fr",
+      "devanagari": "ऱ्उ̈",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "gloss": [
+        {
+          "ml": "rue",
+          "roman": "rue",
+          "gloss": "street.(feminine)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "question": "Where is common French /ʁ/ made?",
+      "answer": "Near the uvula, at the back of the mouth",
+      "options": [
+        "Near the uvula, at the back of the mouth",
+        "Only between both lips",
+        "Only with a tongue-tip English r",
+        "With the vocal folds completely closed"
+      ]
+    },
+    {
+      "id": "fr-use-identity-1",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Introduce yourself with être",
+      "title": "Introduce yourself with être",
+      "unitId": "fr-use-identity",
+      "ml": "Je suis étudiant.",
+      "roman": "Je suis étudiant.",
+      "meaning": "I am a student (male speaker).",
+      "ipa": "ʒə sɥi e.ty.djɑ̃",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "झ़्अ स्यु्̈इ एत्उ̈द्य्आँ",
+      "gloss": [
+        {
+          "ml": "je",
+          "roman": "je",
+          "gloss": "1SG"
+        },
+        {
+          "ml": "suis",
+          "roman": "suis",
+          "gloss": "be.PRS.1SG"
+        },
+        {
+          "ml": "étudiant",
+          "roman": "étudiant",
+          "gloss": "student.M.SG"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "French normally needs an expressed subject. Être changes with the subject: je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont.",
+      "question": "Complete: Je ___ étudiant.",
+      "answer": "suis",
+      "options": [
+        "suis",
+        "es",
+        "est",
+        "sommes"
+      ],
+      "explanation": "Je takes suis; elle takes est. Use vous with an unfamiliar adult unless invited to use tu.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-identity-2",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Introduce yourself with être",
+      "title": "Introduce yourself with être",
+      "unitId": "fr-use-identity",
+      "ml": "Elle est étudiante.",
+      "roman": "Elle est étudiante.",
+      "meaning": "She is a student.",
+      "ipa": "ɛl ɛ e.ty.djɑ̃t",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "ऍल् ऍ एत्उ̈द्य्आँत्",
+      "gloss": [
+        {
+          "ml": "elle",
+          "roman": "elle",
+          "gloss": "3SG.F"
+        },
+        {
+          "ml": "est",
+          "roman": "est",
+          "gloss": "be.PRS.3SG"
+        },
+        {
+          "ml": "étudiant",
+          "roman": "étudiant",
+          "gloss": "student"
+        },
+        {
+          "ml": "e",
+          "roman": "-e",
+          "gloss": "F.SG"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "French normally needs an expressed subject. Être changes with the subject: je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont.",
+      "question": "Complete: Elle ___ étudiante.",
+      "answer": "est",
+      "options": [
+        "est",
+        "suis",
+        "sommes",
+        "êtes"
+      ],
+      "explanation": "Je takes suis; elle takes est. Use vous with an unfamiliar adult unless invited to use tu.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-articles-1",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Choose an article",
+      "title": "Choose an article",
+      "unitId": "fr-use-articles",
+      "ml": "Voici une maison.",
+      "roman": "Voici une maison.",
+      "meaning": "Here is a house.",
+      "ipa": "vwa.si yn mɛ.zɔ̃",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "व्व्अस्इ उ̈न् म्ऍज़्ऑँ",
+      "gloss": [
+        {
+          "ml": "voici",
+          "roman": "voici",
+          "gloss": "here.is"
+        },
+        {
+          "ml": "une",
+          "roman": "une",
+          "gloss": "INDEF.F.SG"
+        },
+        {
+          "ml": "maison",
+          "roman": "maison",
+          "gloss": "house.F"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Learn a noun with its grammatical gender. Un/le are masculine singular, une/la feminine singular, and des/les plural. Le and la become l’ before a vowel or h muet.",
+      "question": "Choose the article for maison (feminine): Voici ___ maison.",
+      "answer": "une",
+      "options": [
+        "une",
+        "un",
+        "le",
+        "du"
+      ],
+      "explanation": "Gender belongs to the noun, not to the person using it. L’ hides gender in the surface form; learn the underlying noun gender.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-articles-2",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Choose an article",
+      "title": "Choose an article",
+      "unitId": "fr-use-articles",
+      "ml": "Les enfants sont ici.",
+      "roman": "Les enfants sont ici.",
+      "meaning": "The children are here.",
+      "ipa": "le.z‿ɑ̃.fɑ̃ sɔ̃.t‿i.si",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "ल्एज़्आँफ़्आँ स्ऑँत्इस्इ",
+      "gloss": [
+        {
+          "ml": "les",
+          "roman": "les",
+          "gloss": "DEF.PL"
+        },
+        {
+          "ml": "enfant",
+          "roman": "enfant",
+          "gloss": "child"
+        },
+        {
+          "ml": "s",
+          "roman": "-s",
+          "gloss": "PL"
+        },
+        {
+          "ml": "sont",
+          "roman": "sont",
+          "gloss": "be.PRS.3PL"
+        },
+        {
+          "ml": "ici",
+          "roman": "ici",
+          "gloss": "here"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Learn a noun with its grammatical gender. Un/le are masculine singular, une/la feminine singular, and des/les plural. Le and la become l’ before a vowel or h muet.",
+      "question": "Complete the plural: Les enfants ___ ici.",
+      "answer": "sont",
+      "options": [
+        "sont",
+        "est",
+        "suis",
+        "es"
+      ],
+      "explanation": "Gender belongs to the noun, not to the person using it. L’ hides gender in the surface form; learn the underlying noun gender.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-avoir-1",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Have things; say your age",
+      "title": "Have things; say your age",
+      "unitId": "fr-use-avoir",
+      "ml": "J’ai un livre.",
+      "roman": "J’ai un livre.",
+      "meaning": "I have a book.",
+      "ipa": "ʒe œ̃ livʁ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "झ़्ए अ̈ँ ल्इव्ऱ्",
+      "gloss": [
+        {
+          "ml": "j’",
+          "roman": "je",
+          "gloss": "1SG"
+        },
+        {
+          "ml": "ai",
+          "roman": "ai",
+          "gloss": "have.PRS.1SG"
+        },
+        {
+          "ml": "un",
+          "roman": "un",
+          "gloss": "INDEF.M.SG"
+        },
+        {
+          "ml": "livre",
+          "roman": "livre",
+          "gloss": "book.M"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Avoir changes with the subject: j’ai, tu as, il/elle a, nous avons, vous avez, ils/elles ont. French uses avoir, not être, for age.",
+      "question": "Complete: J’___ un livre.",
+      "answer": "ai",
+      "options": [
+        "ai",
+        "suis",
+        "est",
+        "avons"
+      ],
+      "explanation": "Je becomes j’ before ai. Use avoir to give an age: j’ai vingt ans.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-avoir-2",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Have things; say your age",
+      "title": "Have things; say your age",
+      "unitId": "fr-use-avoir",
+      "ml": "J’ai vingt ans.",
+      "roman": "J’ai vingt ans.",
+      "meaning": "I am twenty years old.",
+      "ipa": "ʒe vɛ̃.t‿ɑ̃",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "झ़्ए व्ऍँत्आँ",
+      "gloss": [
+        {
+          "ml": "j’",
+          "roman": "je",
+          "gloss": "1SG"
+        },
+        {
+          "ml": "ai",
+          "roman": "ai",
+          "gloss": "have.PRS.1SG"
+        },
+        {
+          "ml": "vingt",
+          "roman": "vingt",
+          "gloss": "twenty"
+        },
+        {
+          "ml": "an",
+          "roman": "an",
+          "gloss": "year"
+        },
+        {
+          "ml": "s",
+          "roman": "-s",
+          "gloss": "PL"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Avoir changes with the subject: j’ai, tu as, il/elle a, nous avons, vous avez, ils/elles ont. French uses avoir, not être, for age.",
+      "question": "Which verb is used for age in French?",
+      "answer": "Avoir",
+      "options": [
+        "Avoir",
+        "Être",
+        "Aller",
+        "Venir"
+      ],
+      "explanation": "Je becomes j’ before ai. Use avoir to give an age: j’ai vingt ans.",
+      "spokenVariants": [
+        "J’ai 20 ans."
+      ]
+    },
+    {
+      "id": "fr-use-agreement-1",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Match adjectives to nouns",
+      "title": "Match adjectives to nouns",
+      "unitId": "fr-use-agreement",
+      "ml": "La maison est petite.",
+      "roman": "La maison est petite.",
+      "meaning": "The house is small.",
+      "ipa": "la mɛ.zɔ̃ ɛ pə.tit",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "ल्अ म्ऍज़्ऑँ ऍ प्अत्इत्",
+      "gloss": [
+        {
+          "ml": "la",
+          "roman": "la",
+          "gloss": "DEF.F.SG"
+        },
+        {
+          "ml": "maison",
+          "roman": "maison",
+          "gloss": "house.F"
+        },
+        {
+          "ml": "est",
+          "roman": "est",
+          "gloss": "be.PRS.3SG"
+        },
+        {
+          "ml": "petit",
+          "roman": "petit",
+          "gloss": "small"
+        },
+        {
+          "ml": "e",
+          "roman": "-e",
+          "gloss": "F.SG"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Many adjectives add -e for feminine and -s for plural. Some changes are irregular, and many written endings are silent. Learn the form and its pronunciation together.",
+      "question": "Agree with maison (feminine): La maison est ___.",
+      "answer": "petite",
+      "options": [
+        "petite",
+        "petit",
+        "petits",
+        "petites"
+      ],
+      "explanation": "The adjective agrees with the noun it describes. A written -s often cannot be checked by speech recognition alone.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-agreement-2",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Match adjectives to nouns",
+      "title": "Match adjectives to nouns",
+      "unitId": "fr-use-agreement",
+      "ml": "Les maisons sont petites.",
+      "roman": "Les maisons sont petites.",
+      "meaning": "The houses are small.",
+      "ipa": "le mɛ.zɔ̃ sɔ̃ pə.tit",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "ल्ए म्ऍज़्ऑँ स्ऑँ प्अत्इत्",
+      "gloss": [
+        {
+          "ml": "les",
+          "roman": "les",
+          "gloss": "DEF.PL"
+        },
+        {
+          "ml": "maison",
+          "roman": "maison",
+          "gloss": "house.F"
+        },
+        {
+          "ml": "s",
+          "roman": "-s",
+          "gloss": "PL"
+        },
+        {
+          "ml": "sont",
+          "roman": "sont",
+          "gloss": "be.PRS.3PL"
+        },
+        {
+          "ml": "petit",
+          "roman": "petit",
+          "gloss": "small"
+        },
+        {
+          "ml": "e",
+          "roman": "-e",
+          "gloss": "F"
+        },
+        {
+          "ml": "s",
+          "roman": "-s",
+          "gloss": "PL"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Many adjectives add -e for feminine and -s for plural. Some changes are irregular, and many written endings are silent. Learn the form and its pronunciation together.",
+      "question": "Agree with maisons (feminine plural): Les maisons sont ___.",
+      "answer": "petites",
+      "options": [
+        "petites",
+        "petit",
+        "petite",
+        "petits"
+      ],
+      "explanation": "The adjective agrees with the noun it describes. A written -s often cannot be checked by speech recognition alone.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-possessives-1",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "My, your, his, her",
+      "title": "My, your, his, her",
+      "unitId": "fr-use-possessives",
+      "ml": "C’est mon amie.",
+      "roman": "C’est mon amie.",
+      "meaning": "This is my friend (female).",
+      "ipa": "sɛ mɔ̃.n‿a.mi",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "स्ऍ म्ऑँन्अम्इ",
+      "gloss": [
+        {
+          "ml": "c’",
+          "roman": "ce",
+          "gloss": "this"
+        },
+        {
+          "ml": "est",
+          "roman": "est",
+          "gloss": "be.PRS.3SG"
+        },
+        {
+          "ml": "mon",
+          "roman": "mon",
+          "gloss": "POSS.1SG.before.vowel"
+        },
+        {
+          "ml": "ami",
+          "roman": "ami",
+          "gloss": "friend"
+        },
+        {
+          "ml": "e",
+          "roman": "-e",
+          "gloss": "F"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Mon/ma/mes and son/sa/ses agree with the possessed noun, not the possessor’s gender. Before a feminine noun starting with a vowel or h muet, use mon/ton/son.",
+      "question": "Before amie (feminine, vowel-initial), choose: C’est ___ amie.",
+      "answer": "mon",
+      "options": [
+        "mon",
+        "ma",
+        "mes",
+        "notre amie"
+      ],
+      "explanation": "Son livre can mean his book or her book. Use mon amie, even though amie is feminine.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-possessives-2",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "My, your, his, her",
+      "title": "My, your, his, her",
+      "unitId": "fr-use-possessives",
+      "ml": "Elle cherche son livre.",
+      "roman": "Elle cherche son livre.",
+      "meaning": "She is looking for her book.",
+      "ipa": "ɛl ʃɛʁʃ sɔ̃ livʁ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "ऍल् श्ऍऱ्श् स्ऑँ ल्इव्ऱ्",
+      "gloss": [
+        {
+          "ml": "elle",
+          "roman": "elle",
+          "gloss": "3SG.F"
+        },
+        {
+          "ml": "cherch",
+          "roman": "cherch-",
+          "gloss": "look.for"
+        },
+        {
+          "ml": "e",
+          "roman": "-e",
+          "gloss": "PRS.3SG"
+        },
+        {
+          "ml": "son",
+          "roman": "son",
+          "gloss": "POSS.3SG.M.SG"
+        },
+        {
+          "ml": "livre",
+          "roman": "livre",
+          "gloss": "book.M"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Mon/ma/mes and son/sa/ses agree with the possessed noun, not the possessor’s gender. Before a feminine noun starting with a vowel or h muet, use mon/ton/son.",
+      "question": "Why son in son livre?",
+      "answer": "Livre is masculine singular",
+      "options": [
+        "Livre is masculine singular",
+        "The owner must be male",
+        "Livre is plural",
+        "Chercher requires son"
+      ],
+      "explanation": "Son livre can mean his book or her book. Use mon amie, even though amie is feminine.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-present-1",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Use a regular present verb",
+      "title": "Use a regular present verb",
+      "unitId": "fr-use-present",
+      "ml": "Nous parlons français.",
+      "roman": "Nous parlons français.",
+      "meaning": "We speak French.",
+      "ipa": "nu paʁ.lɔ̃ fʁɑ̃.sɛ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "न्उ प्अऱ्ल्ऑँ फ़्ऱ्आँस्ऍ",
+      "gloss": [
+        {
+          "ml": "nous",
+          "roman": "nous",
+          "gloss": "1PL"
+        },
+        {
+          "ml": "parl",
+          "roman": "parl-",
+          "gloss": "speak"
+        },
+        {
+          "ml": "ons",
+          "roman": "-ons",
+          "gloss": "PRS.1PL"
+        },
+        {
+          "ml": "français",
+          "roman": "français",
+          "gloss": "French"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "For parler: je parle, tu parles, il/elle parle, nous parlons, vous parlez, ils/elles parlent. Written agreement matters even when several endings sound identical.",
+      "question": "Complete: Nous ___ français.",
+      "answer": "parlons",
+      "options": [
+        "parlons",
+        "parle",
+        "parlez",
+        "parlent"
+      ],
+      "explanation": "Keep nous parlons and vous parlez distinct. The -ent of parlent is silent, not pronounced like the noun ending in enfant.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-present-2",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Use a regular present verb",
+      "title": "Use a regular present verb",
+      "unitId": "fr-use-present",
+      "ml": "Ils parlent français.",
+      "roman": "Ils parlent français.",
+      "meaning": "They speak French.",
+      "ipa": "il paʁl fʁɑ̃.sɛ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "इल् प्अऱ्ल् फ़्ऱ्आँस्ऍ",
+      "gloss": [
+        {
+          "ml": "ils",
+          "roman": "ils",
+          "gloss": "3PL.M/MIXED"
+        },
+        {
+          "ml": "parl",
+          "roman": "parl-",
+          "gloss": "speak"
+        },
+        {
+          "ml": "ent",
+          "roman": "-ent",
+          "gloss": "PRS.3PL"
+        },
+        {
+          "ml": "français",
+          "roman": "français",
+          "gloss": "French"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "For parler: je parle, tu parles, il/elle parle, nous parlons, vous parlez, ils/elles parlent. Written agreement matters even when several endings sound identical.",
+      "question": "Choose the written plural: Ils ___ français.",
+      "answer": "parlent",
+      "options": [
+        "parlent",
+        "parle",
+        "parles",
+        "parlons"
+      ],
+      "explanation": "Keep nous parlons and vous parlez distinct. The -ent of parlent is silent, not pronounced like the noun ending in enfant.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-questions-1",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Ask without inversion",
+      "title": "Ask without inversion",
+      "unitId": "fr-use-questions",
+      "ml": "Est-ce que vous parlez français ?",
+      "roman": "Est-ce que vous parlez français ?",
+      "meaning": "Do you speak French?",
+      "ipa": "ɛs kə vu paʁ.le fʁɑ̃.sɛ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "ऍस् क्अ व्उ प्अऱ्ल्ए फ़्ऱ्आँस्ऍ",
+      "gloss": [
+        {
+          "ml": "est-ce que",
+          "roman": "est-ce que",
+          "gloss": "Q"
+        },
+        {
+          "ml": "vous",
+          "roman": "vous",
+          "gloss": "2.POL/PL"
+        },
+        {
+          "ml": "parl",
+          "roman": "parl-",
+          "gloss": "speak"
+        },
+        {
+          "ml": "ez",
+          "roman": "-ez",
+          "gloss": "PRS.2PL"
+        },
+        {
+          "ml": "français",
+          "roman": "français",
+          "gloss": "French"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Est-ce que forms a neutral yes/no question without changing subject–verb order. Est-ce que becomes est-ce qu’ before a vowel.",
+      "question": "Complete the verb: Est-ce que vous ___ français ?",
+      "answer": "parlez",
+      "options": [
+        "parlez",
+        "parle",
+        "parlons",
+        "parlent"
+      ],
+      "explanation": "In this frame, retain subject then verb. Use qu’ before il/elle; do not pronounce a separate final e of que there.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-questions-2",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Ask without inversion",
+      "title": "Ask without inversion",
+      "unitId": "fr-use-questions",
+      "ml": "Où est la gare ?",
+      "roman": "Où est la gare ?",
+      "meaning": "Where is the station?",
+      "ipa": "u ɛ la ɡaʁ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "उ ऍ ल्अ ग्अऱ्",
+      "gloss": [
+        {
+          "ml": "où",
+          "roman": "où",
+          "gloss": "where"
+        },
+        {
+          "ml": "est",
+          "roman": "est",
+          "gloss": "be.PRS.3SG"
+        },
+        {
+          "ml": "la",
+          "roman": "la",
+          "gloss": "DEF.F.SG"
+        },
+        {
+          "ml": "gare",
+          "roman": "gare",
+          "gloss": "station.F"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Est-ce que forms a neutral yes/no question without changing subject–verb order. Est-ce que becomes est-ce qu’ before a vowel.",
+      "question": "Ask “where”: ___ est la gare ?",
+      "answer": "Où",
+      "options": [
+        "Où",
+        "Quand",
+        "Qui",
+        "Combien"
+      ],
+      "explanation": "In this frame, retain subject then verb. Use qu’ before il/elle; do not pronounce a separate final e of que there.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-negation-1",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Negate a sentence",
+      "title": "Negate a sentence",
+      "unitId": "fr-use-negation",
+      "ml": "Je n’ai pas de voiture.",
+      "roman": "Je n’ai pas de voiture.",
+      "meaning": "I do not have a car.",
+      "ipa": "ʒə ne pa də vwa.tyʁ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "झ़्अ न्ए प्अ द्अ व्व्अत्उ̈ऱ्",
+      "gloss": [
+        {
+          "ml": "je",
+          "roman": "je",
+          "gloss": "1SG"
+        },
+        {
+          "ml": "n’",
+          "roman": "ne",
+          "gloss": "NEG"
+        },
+        {
+          "ml": "ai",
+          "roman": "ai",
+          "gloss": "have.PRS.1SG"
+        },
+        {
+          "ml": "pas",
+          "roman": "pas",
+          "gloss": "NEG"
+        },
+        {
+          "ml": "de",
+          "roman": "de",
+          "gloss": "INDEF.NEG"
+        },
+        {
+          "ml": "voiture",
+          "roman": "voiture",
+          "gloss": "car.F"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Standard written negation places ne…pas around the finite verb. Un/une/des usually become de/d’ after a negative verb of possession, but not after être.",
+      "question": "Complete the usual negative possession pattern: Je n’ai pas ___ voiture.",
+      "answer": "de",
+      "options": [
+        "de",
+        "une",
+        "la",
+        "du"
+      ],
+      "explanation": "N’ is the elided form before a vowel. After être, keep the indefinite article: ce n’est pas un livre.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-negation-2",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Negate a sentence",
+      "title": "Negate a sentence",
+      "unitId": "fr-use-negation",
+      "ml": "Ce n’est pas un livre.",
+      "roman": "Ce n’est pas un livre.",
+      "meaning": "This is not a book.",
+      "ipa": "sə nɛ pa œ̃ livʁ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "स्अ न्ऍ प्अ अ̈ँ ल्इव्ऱ्",
+      "gloss": [
+        {
+          "ml": "ce",
+          "roman": "ce",
+          "gloss": "this"
+        },
+        {
+          "ml": "n’",
+          "roman": "ne",
+          "gloss": "NEG"
+        },
+        {
+          "ml": "est",
+          "roman": "est",
+          "gloss": "be.PRS.3SG"
+        },
+        {
+          "ml": "pas",
+          "roman": "pas",
+          "gloss": "NEG"
+        },
+        {
+          "ml": "un",
+          "roman": "un",
+          "gloss": "INDEF.M.SG"
+        },
+        {
+          "ml": "livre",
+          "roman": "livre",
+          "gloss": "book.M"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Standard written negation places ne…pas around the finite verb. Un/une/des usually become de/d’ after a negative verb of possession, but not after être.",
+      "question": "After être, choose: Ce n’est pas ___ livre.",
+      "answer": "un",
+      "options": [
+        "un",
+        "de",
+        "des livres",
+        "du"
+      ],
+      "explanation": "N’ is the elided form before a vowel. After être, keep the indefinite article: ce n’est pas un livre.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-requests-1",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Want, can, and polite requests",
+      "title": "Want, can, and polite requests",
+      "unitId": "fr-use-requests",
+      "ml": "Je peux venir demain.",
+      "roman": "Je peux venir demain.",
+      "meaning": "I can come tomorrow.",
+      "ipa": "ʒə pø və.niʁ də.mɛ̃",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "झ़्अ प्ए̈ व्अन्इऱ् द्अम्ऍँ",
+      "gloss": [
+        {
+          "ml": "je",
+          "roman": "je",
+          "gloss": "1SG"
+        },
+        {
+          "ml": "peux",
+          "roman": "peux",
+          "gloss": "can.PRS.1SG"
+        },
+        {
+          "ml": "venir",
+          "roman": "venir",
+          "gloss": "come.INF"
+        },
+        {
+          "ml": "demain",
+          "roman": "demain",
+          "gloss": "tomorrow"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "After vouloir, pouvoir, and devoir, a second verb is normally an infinitive. Je voudrais is a useful polite request frame.",
+      "question": "After peux, choose: Je peux ___ demain.",
+      "answer": "venir",
+      "options": [
+        "venir",
+        "viens",
+        "vient",
+        "venons"
+      ],
+      "explanation": "Conjugate the first verb, not both verbs. Voulez-vous…? and pourriez-vous…? are useful polite frames to learn as whole chunks.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-requests-2",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Want, can, and polite requests",
+      "title": "Want, can, and polite requests",
+      "unitId": "fr-use-requests",
+      "ml": "Je voudrais un café, s’il vous plaît.",
+      "roman": "Je voudrais un café, s’il vous plaît.",
+      "meaning": "I would like a coffee, please.",
+      "ipa": "ʒə vu.dʁɛ œ̃ ka.fe sil vu plɛ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "झ़्अ व्उद्ऱ्ऍ अ̈ँ क्अफ़्ए स्इल् व्उ प्ल्ऍ",
+      "gloss": [
+        {
+          "ml": "je",
+          "roman": "je",
+          "gloss": "1SG"
+        },
+        {
+          "ml": "voudrais",
+          "roman": "voudrais",
+          "gloss": "want.COND.1SG"
+        },
+        {
+          "ml": "un",
+          "roman": "un",
+          "gloss": "INDEF.M.SG"
+        },
+        {
+          "ml": "café",
+          "roman": "café",
+          "gloss": "coffee.M"
+        },
+        {
+          "ml": "s’il vous plaît",
+          "roman": "s’il vous plaît",
+          "gloss": "please (fixed expression)"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "After vouloir, pouvoir, and devoir, a second verb is normally an infinitive. Je voudrais is a useful polite request frame.",
+      "question": "Choose a polite request: Je ___ un café, s’il vous plaît.",
+      "answer": "voudrais",
+      "options": [
+        "voudrais",
+        "veux-tu",
+        "sommes",
+        "avez"
+      ],
+      "explanation": "Conjugate the first verb, not both verbs. Voulez-vous…? and pourriez-vous…? are useful polite frames to learn as whole chunks.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-prepositions-1",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "To, from, and contractions",
+      "title": "To, from, and contractions",
+      "unitId": "fr-use-prepositions",
+      "ml": "Je vais au café.",
+      "roman": "Je vais au café.",
+      "meaning": "I am going to the café.",
+      "ipa": "ʒə vɛ o ka.fe",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "झ़्अ व्ऍ ओ क्अफ़्ए",
+      "gloss": [
+        {
+          "ml": "je",
+          "roman": "je",
+          "gloss": "1SG"
+        },
+        {
+          "ml": "vais",
+          "roman": "vais",
+          "gloss": "go.PRS.1SG"
+        },
+        {
+          "ml": "à",
+          "roman": "à",
+          "gloss": "to"
+        },
+        {
+          "ml": "le",
+          "roman": "le",
+          "gloss": "DEF.M.SG"
+        },
+        {
+          "ml": "café",
+          "roman": "café",
+          "gloss": "café.M"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "À and de contract with le and les: au/aux, du/des. They do not contract with la or l’.",
+      "question": "Contract à + le: Je vais ___ café.",
+      "answer": "au",
+      "options": [
+        "au",
+        "à le",
+        "à la",
+        "du"
+      ],
+      "explanation": "Use à la gare, not au gare. Le café → au café / du café; contraction is required.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-prepositions-2",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "To, from, and contractions",
+      "title": "To, from, and contractions",
+      "unitId": "fr-use-prepositions",
+      "ml": "Je viens de la gare.",
+      "roman": "Je viens de la gare.",
+      "meaning": "I am coming from the station.",
+      "ipa": "ʒə vjɛ̃ də la ɡaʁ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "झ़्अ व्य्ऍँ द्अ ल्अ ग्अऱ्",
+      "gloss": [
+        {
+          "ml": "je",
+          "roman": "je",
+          "gloss": "1SG"
+        },
+        {
+          "ml": "viens",
+          "roman": "viens",
+          "gloss": "come.PRS.1SG"
+        },
+        {
+          "ml": "de",
+          "roman": "de",
+          "gloss": "from"
+        },
+        {
+          "ml": "la",
+          "roman": "la",
+          "gloss": "DEF.F.SG"
+        },
+        {
+          "ml": "gare",
+          "roman": "gare",
+          "gloss": "station.F"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "À and de contract with le and les: au/aux, du/des. They do not contract with la or l’.",
+      "question": "Choose “from the station”: Je viens ___ gare.",
+      "answer": "de la",
+      "options": [
+        "de la",
+        "du",
+        "au",
+        "de le"
+      ],
+      "explanation": "Use à la gare, not au gare. Le café → au café / du café; contraction is required.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-quantity-1",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Some, a little, and how much",
+      "title": "Some, a little, and how much",
+      "unitId": "fr-use-quantity",
+      "ml": "Je voudrais de l’eau.",
+      "roman": "Je voudrais de l’eau.",
+      "meaning": "I would like some water.",
+      "ipa": "ʒə vu.dʁɛ də lo",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "झ़्अ व्उद्ऱ्ऍ द्अ ल्ओ",
+      "gloss": [
+        {
+          "ml": "je",
+          "roman": "je",
+          "gloss": "1SG"
+        },
+        {
+          "ml": "voudrais",
+          "roman": "voudrais",
+          "gloss": "want.COND.1SG"
+        },
+        {
+          "ml": "de",
+          "roman": "de",
+          "gloss": "PART"
+        },
+        {
+          "ml": "l’",
+          "roman": "le/la",
+          "gloss": "DEF.before.vowel"
+        },
+        {
+          "ml": "eau",
+          "roman": "eau",
+          "gloss": "water.F"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Use du/de la/de l’ for an unspecified amount. After quantity expressions such as beaucoup or un peu, use de/d’.",
+      "question": "Choose the form before eau: Je voudrais ___ eau.",
+      "answer": "de l’",
+      "options": [
+        "de l’",
+        "du",
+        "de la",
+        "des"
+      ],
+      "explanation": "De l’ is used before a vowel or h muet. A quantity phrase normally takes de, not a second partitive article.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-quantity-2",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Some, a little, and how much",
+      "title": "Some, a little, and how much",
+      "unitId": "fr-use-quantity",
+      "ml": "Je bois beaucoup de café.",
+      "roman": "Je bois beaucoup de café.",
+      "meaning": "I drink a lot of coffee.",
+      "ipa": "ʒə bwa bo.ku də ka.fe",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "झ़्अ ब्व्अ ब्ओक्उ द्अ क्अफ़्ए",
+      "gloss": [
+        {
+          "ml": "je",
+          "roman": "je",
+          "gloss": "1SG"
+        },
+        {
+          "ml": "bois",
+          "roman": "bois",
+          "gloss": "drink.PRS.1SG"
+        },
+        {
+          "ml": "beaucoup",
+          "roman": "beaucoup",
+          "gloss": "much"
+        },
+        {
+          "ml": "de",
+          "roman": "de",
+          "gloss": "QUANT"
+        },
+        {
+          "ml": "café",
+          "roman": "café",
+          "gloss": "coffee.M"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Use du/de la/de l’ for an unspecified amount. After quantity expressions such as beaucoup or un peu, use de/d’.",
+      "question": "After beaucoup, choose: Je bois beaucoup ___ café.",
+      "answer": "de",
+      "options": [
+        "de",
+        "du",
+        "des",
+        "le"
+      ],
+      "explanation": "De l’ is used before a vowel or h muet. A quantity phrase normally takes de, not a second partitive article.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-pronouns-1",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Replace a direct object",
+      "title": "Replace a direct object",
+      "unitId": "fr-use-pronouns",
+      "ml": "Je la cherche.",
+      "roman": "Je la cherche.",
+      "meaning": "I am looking for her/it (feminine).",
+      "ipa": "ʒə la ʃɛʁʃ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "झ़्अ ल्अ श्ऍऱ्श्",
+      "gloss": [
+        {
+          "ml": "je",
+          "roman": "je",
+          "gloss": "1SG"
+        },
+        {
+          "ml": "la",
+          "roman": "la",
+          "gloss": "3SG.F.ACC"
+        },
+        {
+          "ml": "cherch",
+          "roman": "cherch-",
+          "gloss": "look.for"
+        },
+        {
+          "ml": "e",
+          "roman": "-e",
+          "gloss": "PRS.1SG"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Direct-object pronouns usually precede the finite verb. With a modal and infinitive, put the object pronoun before the infinitive it belongs to.",
+      "question": "Replace la gare with a pronoun: Je ___ cherche.",
+      "answer": "la",
+      "options": [
+        "la",
+        "lui",
+        "elle",
+        "leur"
+      ],
+      "explanation": "Pronoun gender/number follow the object noun. Do not apply this position rule to affirmative imperatives; those have a different order.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-pronouns-2",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Replace a direct object",
+      "title": "Replace a direct object",
+      "unitId": "fr-use-pronouns",
+      "ml": "Je peux le lire.",
+      "roman": "Je peux le lire.",
+      "meaning": "I can read it (masculine).",
+      "ipa": "ʒə pø lə liʁ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "झ़्अ प्ए̈ ल्अ ल्इऱ्",
+      "gloss": [
+        {
+          "ml": "je",
+          "roman": "je",
+          "gloss": "1SG"
+        },
+        {
+          "ml": "peux",
+          "roman": "peux",
+          "gloss": "can.PRS.1SG"
+        },
+        {
+          "ml": "le",
+          "roman": "le",
+          "gloss": "3SG.M.ACC"
+        },
+        {
+          "ml": "lire",
+          "roman": "lire",
+          "gloss": "read.INF"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Direct-object pronouns usually precede the finite verb. With a modal and infinitive, put the object pronoun before the infinitive it belongs to.",
+      "question": "Choose the usual order for “I can read it”.",
+      "answer": "Je peux le lire.",
+      "options": [
+        "Je peux le lire.",
+        "Je le peux lire.",
+        "Je peux lire le.",
+        "Je peux lui lire."
+      ],
+      "explanation": "Pronoun gender/number follow the object noun. Do not apply this position rule to affirmative imperatives; those have a different order.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-near-future-1",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "About to do; just did",
+      "title": "About to do; just did",
+      "unitId": "fr-use-near-future",
+      "ml": "Nous allons partir demain.",
+      "roman": "Nous allons partir demain.",
+      "meaning": "We are going to leave tomorrow.",
+      "ipa": "nu.z‿a.lɔ̃ paʁ.tiʁ də.mɛ̃",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "न्उज़्अल्ऑँ प्अऱ्त्इऱ् द्अम्ऍँ",
+      "gloss": [
+        {
+          "ml": "nous",
+          "roman": "nous",
+          "gloss": "1PL"
+        },
+        {
+          "ml": "allons",
+          "roman": "allons",
+          "gloss": "go.PRS.1PL"
+        },
+        {
+          "ml": "partir",
+          "roman": "partir",
+          "gloss": "leave.INF"
+        },
+        {
+          "ml": "demain",
+          "roman": "demain",
+          "gloss": "tomorrow"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "A conjugated form of aller plus an infinitive expresses a planned/near future. Venir de plus an infinitive expresses a recent past.",
+      "question": "Complete the near future: Nous allons ___ demain.",
+      "answer": "partir",
+      "options": [
+        "partir",
+        "partons",
+        "partent",
+        "parti"
+      ],
+      "explanation": "The second verb remains an infinitive. Venir de faire does not mean coming from a physical place in this construction.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-near-future-2",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "About to do; just did",
+      "title": "About to do; just did",
+      "unitId": "fr-use-near-future",
+      "ml": "Elle vient de manger.",
+      "roman": "Elle vient de manger.",
+      "meaning": "She has just eaten.",
+      "ipa": "ɛl vjɛ̃ də mɑ̃.ʒe",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "ऍल् व्य्ऍँ द्अ म्आँझ़्ए",
+      "gloss": [
+        {
+          "ml": "elle",
+          "roman": "elle",
+          "gloss": "3SG.F"
+        },
+        {
+          "ml": "vient",
+          "roman": "vient",
+          "gloss": "come.PRS.3SG"
+        },
+        {
+          "ml": "de",
+          "roman": "de",
+          "gloss": "RECENT.PST"
+        },
+        {
+          "ml": "mang",
+          "roman": "mang-",
+          "gloss": "eat"
+        },
+        {
+          "ml": "er",
+          "roman": "-er",
+          "gloss": "INF"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "A conjugated form of aller plus an infinitive expresses a planned/near future. Venir de plus an infinitive expresses a recent past.",
+      "question": "What does vient de manger mean here?",
+      "answer": "Has just eaten",
+      "options": [
+        "Has just eaten",
+        "Will eat tomorrow",
+        "Must never eat",
+        "Comes from a restaurant"
+      ],
+      "explanation": "The second verb remains an infinitive. Venir de faire does not mean coming from a physical place in this construction.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-completed-past-1",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Tell what happened",
+      "title": "Tell what happened",
+      "unitId": "fr-use-completed-past",
+      "ml": "J’ai mangé.",
+      "roman": "J’ai mangé.",
+      "meaning": "I ate / have eaten.",
+      "ipa": "ʒe mɑ̃.ʒe",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "झ़्ए म्आँझ़्ए",
+      "gloss": [
+        {
+          "ml": "j’",
+          "roman": "je",
+          "gloss": "1SG"
+        },
+        {
+          "ml": "ai",
+          "roman": "ai",
+          "gloss": "AUX.PRS.1SG"
+        },
+        {
+          "ml": "mang",
+          "roman": "mang-",
+          "gloss": "eat"
+        },
+        {
+          "ml": "é",
+          "roman": "-é",
+          "gloss": "PST.PTCP"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Passé composé uses an auxiliary and a past participle. With être, the participle agrees with the subject. With avoir it does not normally agree with the subject; a preceding direct object introduces a separate agreement rule.",
+      "question": "Choose the participle: J’ai ___.",
+      "answer": "mangé",
+      "options": [
+        "mangé",
+        "manger",
+        "mange",
+        "mangeons"
+      ],
+      "explanation": "Elle est arrivée needs written -e; elles sont arrivées needs -es. Silent agreement endings need written practice; ASR cannot reliably assess them.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-completed-past-2",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Tell what happened",
+      "title": "Tell what happened",
+      "unitId": "fr-use-completed-past",
+      "ml": "Elles sont arrivées.",
+      "roman": "Elles sont arrivées.",
+      "meaning": "They (female) arrived.",
+      "ipa": "ɛl sɔ̃.t‿a.ʁi.ve",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "ऍल् स्ऑँत्अऱ्इव्ए",
+      "gloss": [
+        {
+          "ml": "elles",
+          "roman": "elles",
+          "gloss": "3PL.F"
+        },
+        {
+          "ml": "sont",
+          "roman": "sont",
+          "gloss": "AUX.PRS.3PL"
+        },
+        {
+          "ml": "arriv",
+          "roman": "arriv-",
+          "gloss": "arrive"
+        },
+        {
+          "ml": "é",
+          "roman": "-é",
+          "gloss": "PST.PTCP"
+        },
+        {
+          "ml": "e",
+          "roman": "-e",
+          "gloss": "F"
+        },
+        {
+          "ml": "s",
+          "roman": "-s",
+          "gloss": "PL"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Passé composé uses an auxiliary and a past participle. With être, the participle agrees with the subject. With avoir it does not normally agree with the subject; a preceding direct object introduces a separate agreement rule.",
+      "question": "Agree with elles: Elles sont ___.",
+      "answer": "arrivées",
+      "options": [
+        "arrivées",
+        "arrivé",
+        "arrivée",
+        "arrivés"
+      ],
+      "explanation": "Elle est arrivée needs written -e; elles sont arrivées needs -es. Silent agreement endings need written practice; ASR cannot reliably assess them.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-relatives-1",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Join with qui and que",
+      "title": "Join with qui and que",
+      "unitId": "fr-use-relatives",
+      "ml": "J’ai un ami qui parle français.",
+      "roman": "J’ai un ami qui parle français.",
+      "meaning": "I have a friend who speaks French.",
+      "ipa": "ʒe œ̃.n‿a.mi ki paʁl fʁɑ̃.sɛ",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "झ़्ए अ̈ँन्अम्इ क्इ प्अऱ्ल् फ़्ऱ्आँस्ऍ",
+      "gloss": [
+        {
+          "ml": "j’",
+          "roman": "je",
+          "gloss": "1SG"
+        },
+        {
+          "ml": "ai",
+          "roman": "ai",
+          "gloss": "have.PRS.1SG"
+        },
+        {
+          "ml": "un",
+          "roman": "un",
+          "gloss": "INDEF.M.SG"
+        },
+        {
+          "ml": "ami",
+          "roman": "ami",
+          "gloss": "friend.M"
+        },
+        {
+          "ml": "qui",
+          "roman": "qui",
+          "gloss": "REL.SBJ"
+        },
+        {
+          "ml": "parl",
+          "roman": "parl-",
+          "gloss": "speak"
+        },
+        {
+          "ml": "e",
+          "roman": "-e",
+          "gloss": "PRS.3SG"
+        },
+        {
+          "ml": "français",
+          "roman": "français",
+          "gloss": "French"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Qui is the subject of the following relative clause. Que is its direct object; the relative clause then has another expressed subject.",
+      "question": "Choose the relative subject: J’ai un ami ___ parle français.",
+      "answer": "qui",
+      "options": [
+        "qui",
+        "que",
+        "où",
+        "dont"
+      ],
+      "explanation": "Choose by the grammatical role inside the relative clause, not by whether the noun is a person or thing. Que becomes qu’ before a vowel.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-relatives-2",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Join with qui and que",
+      "title": "Join with qui and que",
+      "unitId": "fr-use-relatives",
+      "ml": "Le livre que je lis est intéressant.",
+      "roman": "Le livre que je lis est intéressant.",
+      "meaning": "The book that I am reading is interesting.",
+      "ipa": "lə livʁ kə ʒə li ɛ ɛ̃.te.ʁe.sɑ̃",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "ल्अ ल्इव्ऱ् क्अ झ़्अ ल्इ ऍ ऍँत्एऱ्एस्आँ",
+      "gloss": [
+        {
+          "ml": "le",
+          "roman": "le",
+          "gloss": "DEF.M.SG"
+        },
+        {
+          "ml": "livre",
+          "roman": "livre",
+          "gloss": "book.M"
+        },
+        {
+          "ml": "que",
+          "roman": "que",
+          "gloss": "REL.OBJ"
+        },
+        {
+          "ml": "je",
+          "roman": "je",
+          "gloss": "1SG"
+        },
+        {
+          "ml": "lis",
+          "roman": "lis",
+          "gloss": "read.PRS.1SG"
+        },
+        {
+          "ml": "est",
+          "roman": "est",
+          "gloss": "be.PRS.3SG"
+        },
+        {
+          "ml": "intéressant",
+          "roman": "intéressant",
+          "gloss": "interesting.M.SG"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Qui is the subject of the following relative clause. Que is its direct object; the relative clause then has another expressed subject.",
+      "question": "Choose the relative object: Le livre ___ je lis est intéressant.",
+      "answer": "que",
+      "options": [
+        "que",
+        "qui",
+        "où",
+        "quand"
+      ],
+      "explanation": "Choose by the grammatical role inside the relative clause, not by whether the noun is a person or thing. Que becomes qu’ before a vowel.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-conditions-1",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Give a reason; set a condition",
+      "title": "Give a reason; set a condition",
+      "unitId": "fr-use-conditions",
+      "ml": "Je reste ici parce qu’il pleut.",
+      "roman": "Je reste ici parce qu’il pleut.",
+      "meaning": "I am staying here because it is raining.",
+      "ipa": "ʒə ʁɛst i.si paʁs kil plø",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "झ़्अ ऱ्ऍस्त् इस्इ प्अऱ्स् क्इल् प्ल्ए̈",
+      "gloss": [
+        {
+          "ml": "je",
+          "roman": "je",
+          "gloss": "1SG"
+        },
+        {
+          "ml": "rest",
+          "roman": "rest-",
+          "gloss": "stay"
+        },
+        {
+          "ml": "e",
+          "roman": "-e",
+          "gloss": "PRS.1SG"
+        },
+        {
+          "ml": "ici",
+          "roman": "ici",
+          "gloss": "here"
+        },
+        {
+          "ml": "parce qu’",
+          "roman": "parce que",
+          "gloss": "because"
+        },
+        {
+          "ml": "il",
+          "roman": "il",
+          "gloss": "IMPERSONAL"
+        },
+        {
+          "ml": "pleut",
+          "roman": "pleut",
+          "gloss": "rain.PRS.3SG"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Parce que gives a reason. For a real future condition, use present after si and a future form in the result clause.",
+      "question": "Choose the reason connector: Je reste ici ___ il pleut.",
+      "answer": "parce qu’",
+      "options": [
+        "parce qu’",
+        "mais",
+        "si demain",
+        "qui"
+      ],
+      "explanation": "Do not put a future tense directly after conditional si in this pattern. An indirect question with si is a different construction.",
+      "spokenVariants": []
+    },
+    {
+      "id": "fr-use-conditions-2",
+      "language": "fr",
+      "kind": "construction",
+      "section": "constructions",
+      "group": "Give a reason; set a condition",
+      "title": "Give a reason; set a condition",
+      "unitId": "fr-use-conditions",
+      "ml": "Si tu viens, nous partirons.",
+      "roman": "Si tu viens, nous partirons.",
+      "meaning": "If you come, we will leave.",
+      "ipa": "si ty vjɛ̃ nu paʁ.ti.ʁɔ̃",
+      "ipaType": "broad standard-French teaching pronunciation",
+      "devanagari": "स्इ त्उ̈ व्य्ऍँ न्उ प्अऱ्त्इऱ्ऑँ",
+      "gloss": [
+        {
+          "ml": "si",
+          "roman": "si",
+          "gloss": "if"
+        },
+        {
+          "ml": "tu",
+          "roman": "tu",
+          "gloss": "2SG"
+        },
+        {
+          "ml": "viens",
+          "roman": "viens",
+          "gloss": "come.PRS.2SG"
+        },
+        {
+          "ml": "nous",
+          "roman": "nous",
+          "gloss": "1PL"
+        },
+        {
+          "ml": "partir",
+          "roman": "partir-",
+          "gloss": "leave"
+        },
+        {
+          "ml": "ons",
+          "roman": "-ons",
+          "gloss": "FUT.1PL"
+        }
+      ],
+      "glossType": "simplified morpheme gloss",
+      "note": "Parce que gives a reason. For a real future condition, use present after si and a future form in the result clause.",
+      "question": "After conditional si, choose: Si tu ___, nous partirons.",
+      "answer": "viens",
+      "options": [
+        "viens",
+        "viendras",
+        "viendrais",
+        "venir"
+      ],
+      "explanation": "Do not put a future tense directly after conditional si in this pattern. An indirect question with si is a different construction.",
+      "spokenVariants": []
+    }
+  ],
+  "lessons": [
+    {
+      "id": "fr-start-vowels",
+      "title": "Start with French vowels",
+      "subtitle": "Read the letter names, then compare the example-word sounds.",
+      "items": [
+        "fr-letter-0",
+        "fr-letter-4",
+        "fr-letter-8",
+        "fr-letter-14",
+        "fr-letter-20",
+        "fr-letter-24"
+      ],
+      "note": "Read the letter names, then compare the example-word sounds.",
+      "tag": "French foundations",
+      "icon": "Aa"
+    },
+    {
+      "id": "fr-start-consonants",
+      "title": "Meet the consonants",
+      "subtitle": "Letter names and sounds are different; learn each letter in a word.",
+      "items": [
+        "fr-letter-1",
+        "fr-letter-2",
+        "fr-letter-3",
+        "fr-letter-5",
+        "fr-letter-6",
+        "fr-letter-7",
+        "fr-letter-9",
+        "fr-letter-10"
+      ],
+      "note": "Letter names and sounds are different; learn each letter in a word.",
+      "tag": "French foundations",
+      "icon": "Aa"
+    },
+    {
+      "id": "fr-start-accents",
+      "title": "Accents change the reading",
+      "subtitle": "Start with common accent marks before the rare ligatures.",
+      "items": [
+        "fr-sign-0",
+        "fr-sign-1",
+        "fr-sign-2",
+        "fr-sign-3",
+        "fr-sign-4",
+        "fr-sign-5"
+      ],
+      "note": "Start with common accent marks before the rare ligatures.",
+      "tag": "French foundations",
+      "icon": "Aa"
+    },
+    {
+      "id": "fr-start-everyday",
+      "title": "Everyday words",
+      "subtitle": "A few words you can use immediately.",
+      "items": [
+        "fr-word-1",
+        "fr-word-6",
+        "fr-word-12",
+        "fr-word-13",
+        "fr-word-14",
+        "fr-word-39",
+        "fr-word-40",
+        "fr-word-49"
+      ],
+      "note": "A few words you can use immediately.",
+      "tag": "French foundations",
+      "icon": "Aa"
+    },
+    {
+      "id": "fr-start-people",
+      "title": "People and little words",
+      "subtitle": "Function words help build whole sentences.",
+      "items": [
+        "fr-word-51",
+        "fr-word-52",
+        "fr-word-54",
+        "fr-word-55",
+        "fr-word-56",
+        "fr-word-59",
+        "fr-word-60",
+        "fr-word-61"
+      ],
+      "note": "Function words help build whole sentences.",
+      "tag": "French foundations",
+      "icon": "Aa"
+    },
+    {
+      "id": "fr-start-phrases",
+      "title": "Your first French phrases",
+      "subtitle": "Listen, understand the gloss, and then try speaking the whole phrase.",
+      "items": [
+        "fr-phrase-0",
+        "fr-phrase-1",
+        "fr-phrase-2",
+        "fr-phrase-3",
+        "fr-phrase-4",
+        "fr-phrase-5",
+        "fr-phrase-6",
+        "fr-phrase-7"
+      ],
+      "note": "Listen, understand the gloss, and then try speaking the whole phrase.",
+      "tag": "French foundations",
+      "icon": "Aa"
+    },
+    {
+      "id": "fr-use-identity",
+      "title": "Introduce yourself with être",
+      "subtitle": "subject pronoun + être + identity",
+      "tag": "Constructions · Start",
+      "icon": "Aa",
+      "note": "French normally needs an expressed subject. Être changes with the subject: je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont.",
+      "items": [
+        "fr-use-identity-1",
+        "fr-use-identity-2"
+      ]
+    },
+    {
+      "id": "fr-use-articles",
+      "title": "Choose an article",
+      "subtitle": "un/une/des; le/la/les + noun",
+      "tag": "Constructions · Start",
+      "icon": "Aa",
+      "note": "Learn a noun with its grammatical gender. Un/le are masculine singular, une/la feminine singular, and des/les plural. Le and la become l’ before a vowel or h muet.",
+      "items": [
+        "fr-use-articles-1",
+        "fr-use-articles-2"
+      ]
+    },
+    {
+      "id": "fr-use-avoir",
+      "title": "Have things; say your age",
+      "subtitle": "subject + avoir + noun / age",
+      "tag": "Constructions · Start",
+      "icon": "Aa",
+      "note": "Avoir changes with the subject: j’ai, tu as, il/elle a, nous avons, vous avez, ils/elles ont. French uses avoir, not être, for age.",
+      "items": [
+        "fr-use-avoir-1",
+        "fr-use-avoir-2"
+      ]
+    },
+    {
+      "id": "fr-use-agreement",
+      "title": "Match adjectives to nouns",
+      "subtitle": "noun + adjective agreeing in gender/number",
+      "tag": "Constructions · Build",
+      "icon": "Aa",
+      "note": "Many adjectives add -e for feminine and -s for plural. Some changes are irregular, and many written endings are silent. Learn the form and its pronunciation together.",
+      "items": [
+        "fr-use-agreement-1",
+        "fr-use-agreement-2"
+      ]
+    },
+    {
+      "id": "fr-use-possessives",
+      "title": "My, your, his, her",
+      "subtitle": "possessive determiner + noun",
+      "tag": "Constructions · Build",
+      "icon": "Aa",
+      "note": "Mon/ma/mes and son/sa/ses agree with the possessed noun, not the possessor’s gender. Before a feminine noun starting with a vowel or h muet, use mon/ton/son.",
+      "items": [
+        "fr-use-possessives-1",
+        "fr-use-possessives-2"
+      ]
+    },
+    {
+      "id": "fr-use-present",
+      "title": "Use a regular present verb",
+      "subtitle": "subject + regular -er verb",
+      "tag": "Constructions · Start",
+      "icon": "Aa",
+      "note": "For parler: je parle, tu parles, il/elle parle, nous parlons, vous parlez, ils/elles parlent. Written agreement matters even when several endings sound identical.",
+      "items": [
+        "fr-use-present-1",
+        "fr-use-present-2"
+      ]
+    },
+    {
+      "id": "fr-use-questions",
+      "title": "Ask without inversion",
+      "subtitle": "est-ce que + subject + verb; où / combien",
+      "tag": "Constructions · Start",
+      "icon": "Aa",
+      "note": "Est-ce que forms a neutral yes/no question without changing subject–verb order. Est-ce que becomes est-ce qu’ before a vowel.",
+      "items": [
+        "fr-use-questions-1",
+        "fr-use-questions-2"
+      ]
+    },
+    {
+      "id": "fr-use-negation",
+      "title": "Negate a sentence",
+      "subtitle": "ne/n’ + finite verb + pas",
+      "tag": "Constructions · Build",
+      "icon": "Aa",
+      "note": "Standard written negation places ne…pas around the finite verb. Un/une/des usually become de/d’ after a negative verb of possession, but not after être.",
+      "items": [
+        "fr-use-negation-1",
+        "fr-use-negation-2"
+      ]
+    },
+    {
+      "id": "fr-use-requests",
+      "title": "Want, can, and polite requests",
+      "subtitle": "modal verb + infinitive",
+      "tag": "Constructions · Start",
+      "icon": "Aa",
+      "note": "After vouloir, pouvoir, and devoir, a second verb is normally an infinitive. Je voudrais is a useful polite request frame.",
+      "items": [
+        "fr-use-requests-1",
+        "fr-use-requests-2"
+      ]
+    },
+    {
+      "id": "fr-use-prepositions",
+      "title": "To, from, and contractions",
+      "subtitle": "à + le → au; de + le → du",
+      "tag": "Constructions · Build",
+      "icon": "Aa",
+      "note": "À and de contract with le and les: au/aux, du/des. They do not contract with la or l’.",
+      "items": [
+        "fr-use-prepositions-1",
+        "fr-use-prepositions-2"
+      ]
+    },
+    {
+      "id": "fr-use-quantity",
+      "title": "Some, a little, and how much",
+      "subtitle": "partitive article; quantity + de",
+      "tag": "Constructions · Build",
+      "icon": "Aa",
+      "note": "Use du/de la/de l’ for an unspecified amount. After quantity expressions such as beaucoup or un peu, use de/d’.",
+      "items": [
+        "fr-use-quantity-1",
+        "fr-use-quantity-2"
+      ]
+    },
+    {
+      "id": "fr-use-pronouns",
+      "title": "Replace a direct object",
+      "subtitle": "le/la/les before the verb they belong to",
+      "tag": "Constructions · Build",
+      "icon": "Aa",
+      "note": "Direct-object pronouns usually precede the finite verb. With a modal and infinitive, put the object pronoun before the infinitive it belongs to.",
+      "items": [
+        "fr-use-pronouns-1",
+        "fr-use-pronouns-2"
+      ]
+    },
+    {
+      "id": "fr-use-near-future",
+      "title": "About to do; just did",
+      "subtitle": "aller + infinitive; venir de + infinitive",
+      "tag": "Constructions · Build",
+      "icon": "Aa",
+      "note": "A conjugated form of aller plus an infinitive expresses a planned/near future. Venir de plus an infinitive expresses a recent past.",
+      "items": [
+        "fr-use-near-future-1",
+        "fr-use-near-future-2"
+      ]
+    },
+    {
+      "id": "fr-use-completed-past",
+      "title": "Tell what happened",
+      "subtitle": "avoir / être + past participle",
+      "tag": "Constructions · Build",
+      "icon": "Aa",
+      "note": "Passé composé uses an auxiliary and a past participle. With être, the participle agrees with the subject. With avoir it does not normally agree with the subject; a preceding direct object introduces a separate agreement rule.",
+      "items": [
+        "fr-use-completed-past-1",
+        "fr-use-completed-past-2"
+      ]
+    },
+    {
+      "id": "fr-use-relatives",
+      "title": "Join with qui and que",
+      "subtitle": "noun + qui (subject) / que (object)",
+      "tag": "Constructions · Stretch",
+      "icon": "Aa",
+      "note": "Qui is the subject of the following relative clause. Que is its direct object; the relative clause then has another expressed subject.",
+      "items": [
+        "fr-use-relatives-1",
+        "fr-use-relatives-2"
+      ]
+    },
+    {
+      "id": "fr-use-conditions",
+      "title": "Give a reason; set a condition",
+      "subtitle": "parce que + clause; si + present, future",
+      "tag": "Constructions · Stretch",
+      "icon": "Aa",
+      "note": "Parce que gives a reason. For a real future condition, use present after si and a future form in the result clause.",
+      "items": [
+        "fr-use-conditions-1",
+        "fr-use-conditions-2"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "fr-use-identity",
+      "title": "Introduce yourself with être",
+      "level": "Start",
+      "pattern": "subject pronoun + être + identity",
+      "rule": "French normally needs an expressed subject. Être changes with the subject: je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont.",
+      "words": [
+        "je: I",
+        "tu: familiar singular you",
+        "vous: polite or plural you",
+        "être: be"
+      ],
+      "constraints": [
+        "Je takes suis; elle takes est.",
+        "Use vous with an unfamiliar adult unless invited to use tu."
+      ],
+      "items": [
+        "fr-use-identity-1",
+        "fr-use-identity-2"
+      ]
+    },
+    {
+      "id": "fr-use-articles",
+      "title": "Choose an article",
+      "level": "Start",
+      "pattern": "un/une/des; le/la/les + noun",
+      "rule": "Learn a noun with its grammatical gender. Un/le are masculine singular, une/la feminine singular, and des/les plural. Le and la become l’ before a vowel or h muet.",
+      "words": [
+        "un / une: a",
+        "des: plural indefinite",
+        "le / la / les: the"
+      ],
+      "constraints": [
+        "Gender belongs to the noun, not to the person using it.",
+        "L’ hides gender in the surface form; learn the underlying noun gender."
+      ],
+      "items": [
+        "fr-use-articles-1",
+        "fr-use-articles-2"
+      ]
+    },
+    {
+      "id": "fr-use-avoir",
+      "title": "Have things; say your age",
+      "level": "Start",
+      "pattern": "subject + avoir + noun / age",
+      "rule": "Avoir changes with the subject: j’ai, tu as, il/elle a, nous avons, vous avez, ils/elles ont. French uses avoir, not être, for age.",
+      "words": [
+        "avoir: have",
+        "ans: years (for age)",
+        "j’: elided je"
+      ],
+      "constraints": [
+        "Je becomes j’ before ai.",
+        "Use avoir to give an age: j’ai vingt ans."
+      ],
+      "items": [
+        "fr-use-avoir-1",
+        "fr-use-avoir-2"
+      ]
+    },
+    {
+      "id": "fr-use-agreement",
+      "title": "Match adjectives to nouns",
+      "level": "Build",
+      "pattern": "noun + adjective agreeing in gender/number",
+      "rule": "Many adjectives add -e for feminine and -s for plural. Some changes are irregular, and many written endings are silent. Learn the form and its pronunciation together.",
+      "words": [
+        "petit / petite: small",
+        "grand / grande: big/tall",
+        "-s: common written plural"
+      ],
+      "constraints": [
+        "The adjective agrees with the noun it describes.",
+        "A written -s often cannot be checked by speech recognition alone."
+      ],
+      "items": [
+        "fr-use-agreement-1",
+        "fr-use-agreement-2"
+      ]
+    },
+    {
+      "id": "fr-use-possessives",
+      "title": "My, your, his, her",
+      "level": "Build",
+      "pattern": "possessive determiner + noun",
+      "rule": "Mon/ma/mes and son/sa/ses agree with the possessed noun, not the possessor’s gender. Before a feminine noun starting with a vowel or h muet, use mon/ton/son.",
+      "words": [
+        "mon / ma / mes: my",
+        "son / sa / ses: his/her",
+        "notre / nos: our"
+      ],
+      "constraints": [
+        "Son livre can mean his book or her book.",
+        "Use mon amie, even though amie is feminine."
+      ],
+      "items": [
+        "fr-use-possessives-1",
+        "fr-use-possessives-2"
+      ]
+    },
+    {
+      "id": "fr-use-present",
+      "title": "Use a regular present verb",
+      "level": "Start",
+      "pattern": "subject + regular -er verb",
+      "rule": "For parler: je parle, tu parles, il/elle parle, nous parlons, vous parlez, ils/elles parlent. Written agreement matters even when several endings sound identical.",
+      "words": [
+        "parler: speak",
+        "nous: we",
+        "ils / elles: they"
+      ],
+      "constraints": [
+        "Keep nous parlons and vous parlez distinct.",
+        "The -ent of parlent is silent, not pronounced like the noun ending in enfant."
+      ],
+      "items": [
+        "fr-use-present-1",
+        "fr-use-present-2"
+      ]
+    },
+    {
+      "id": "fr-use-questions",
+      "title": "Ask without inversion",
+      "level": "Start",
+      "pattern": "est-ce que + subject + verb; où / combien",
+      "rule": "Est-ce que forms a neutral yes/no question without changing subject–verb order. Est-ce que becomes est-ce qu’ before a vowel.",
+      "words": [
+        "où: where",
+        "quand: when",
+        "combien: how much/many",
+        "est-ce que: question frame"
+      ],
+      "constraints": [
+        "In this frame, retain subject then verb.",
+        "Use qu’ before il/elle; do not pronounce a separate final e of que there."
+      ],
+      "items": [
+        "fr-use-questions-1",
+        "fr-use-questions-2"
+      ]
+    },
+    {
+      "id": "fr-use-negation",
+      "title": "Negate a sentence",
+      "level": "Build",
+      "pattern": "ne/n’ + finite verb + pas",
+      "rule": "Standard written negation places ne…pas around the finite verb. Un/une/des usually become de/d’ after a negative verb of possession, but not after être.",
+      "words": [
+        "ne…pas: not",
+        "de / d’: after many negative quantities",
+        "pas de: no / not any"
+      ],
+      "constraints": [
+        "N’ is the elided form before a vowel.",
+        "After être, keep the indefinite article: ce n’est pas un livre."
+      ],
+      "items": [
+        "fr-use-negation-1",
+        "fr-use-negation-2"
+      ]
+    },
+    {
+      "id": "fr-use-requests",
+      "title": "Want, can, and polite requests",
+      "level": "Start",
+      "pattern": "modal verb + infinitive",
+      "rule": "After vouloir, pouvoir, and devoir, a second verb is normally an infinitive. Je voudrais is a useful polite request frame.",
+      "words": [
+        "vouloir: want",
+        "pouvoir: can",
+        "devoir: must / have to",
+        "je voudrais: I would like"
+      ],
+      "constraints": [
+        "Conjugate the first verb, not both verbs.",
+        "Voulez-vous…? and pourriez-vous…? are useful polite frames to learn as whole chunks."
+      ],
+      "items": [
+        "fr-use-requests-1",
+        "fr-use-requests-2"
+      ]
+    },
+    {
+      "id": "fr-use-prepositions",
+      "title": "To, from, and contractions",
+      "level": "Build",
+      "pattern": "à + le → au; de + le → du",
+      "rule": "À and de contract with le and les: au/aux, du/des. They do not contract with la or l’.",
+      "words": [
+        "à: to / at",
+        "de: from / of",
+        "au: à + le",
+        "du: de + le"
+      ],
+      "constraints": [
+        "Use à la gare, not au gare.",
+        "Le café → au café / du café; contraction is required."
+      ],
+      "items": [
+        "fr-use-prepositions-1",
+        "fr-use-prepositions-2"
+      ]
+    },
+    {
+      "id": "fr-use-quantity",
+      "title": "Some, a little, and how much",
+      "level": "Build",
+      "pattern": "partitive article; quantity + de",
+      "rule": "Use du/de la/de l’ for an unspecified amount. After quantity expressions such as beaucoup or un peu, use de/d’.",
+      "words": [
+        "du / de la / de l’: some",
+        "beaucoup de: a lot of",
+        "un peu de: a little",
+        "combien de: how much/many"
+      ],
+      "constraints": [
+        "De l’ is used before a vowel or h muet.",
+        "A quantity phrase normally takes de, not a second partitive article."
+      ],
+      "items": [
+        "fr-use-quantity-1",
+        "fr-use-quantity-2"
+      ]
+    },
+    {
+      "id": "fr-use-pronouns",
+      "title": "Replace a direct object",
+      "level": "Build",
+      "pattern": "le/la/les before the verb they belong to",
+      "rule": "Direct-object pronouns usually precede the finite verb. With a modal and infinitive, put the object pronoun before the infinitive it belongs to.",
+      "words": [
+        "le: him / it (masculine)",
+        "la: her / it (feminine)",
+        "les: them"
+      ],
+      "constraints": [
+        "Pronoun gender/number follow the object noun.",
+        "Do not apply this position rule to affirmative imperatives; those have a different order."
+      ],
+      "items": [
+        "fr-use-pronouns-1",
+        "fr-use-pronouns-2"
+      ]
+    },
+    {
+      "id": "fr-use-near-future",
+      "title": "About to do; just did",
+      "level": "Build",
+      "pattern": "aller + infinitive; venir de + infinitive",
+      "rule": "A conjugated form of aller plus an infinitive expresses a planned/near future. Venir de plus an infinitive expresses a recent past.",
+      "words": [
+        "aller: go",
+        "venir de: have just",
+        "demain: tomorrow"
+      ],
+      "constraints": [
+        "The second verb remains an infinitive.",
+        "Venir de faire does not mean coming from a physical place in this construction."
+      ],
+      "items": [
+        "fr-use-near-future-1",
+        "fr-use-near-future-2"
+      ]
+    },
+    {
+      "id": "fr-use-completed-past",
+      "title": "Tell what happened",
+      "level": "Build",
+      "pattern": "avoir / être + past participle",
+      "rule": "Passé composé uses an auxiliary and a past participle. With être, the participle agrees with the subject. With avoir it does not normally agree with the subject; a preceding direct object introduces a separate agreement rule.",
+      "words": [
+        "ai / a / avons: forms of avoir",
+        "suis / est / sont: forms of être",
+        "mangé: eaten",
+        "arrivé(e)(s): arrived"
+      ],
+      "constraints": [
+        "Elle est arrivée needs written -e; elles sont arrivées needs -es.",
+        "Silent agreement endings need written practice; ASR cannot reliably assess them."
+      ],
+      "items": [
+        "fr-use-completed-past-1",
+        "fr-use-completed-past-2"
+      ]
+    },
+    {
+      "id": "fr-use-relatives",
+      "title": "Join with qui and que",
+      "level": "Stretch",
+      "pattern": "noun + qui (subject) / que (object)",
+      "rule": "Qui is the subject of the following relative clause. Que is its direct object; the relative clause then has another expressed subject.",
+      "words": [
+        "qui: relative subject",
+        "que / qu’: relative object"
+      ],
+      "constraints": [
+        "Choose by the grammatical role inside the relative clause, not by whether the noun is a person or thing.",
+        "Que becomes qu’ before a vowel."
+      ],
+      "items": [
+        "fr-use-relatives-1",
+        "fr-use-relatives-2"
+      ]
+    },
+    {
+      "id": "fr-use-conditions",
+      "title": "Give a reason; set a condition",
+      "level": "Stretch",
+      "pattern": "parce que + clause; si + present, future",
+      "rule": "Parce que gives a reason. For a real future condition, use present after si and a future form in the result clause.",
+      "words": [
+        "parce que: because",
+        "si: if",
+        "demain: tomorrow"
+      ],
+      "constraints": [
+        "Do not put a future tense directly after conditional si in this pattern.",
+        "An indirect question with si is a different construction."
+      ],
+      "items": [
+        "fr-use-conditions-1",
+        "fr-use-conditions-2"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "rounded",
+      "title": "U and ou are different",
+      "body": "French u /y/ is front and rounded; ou /u/ is back and rounded. Keep the tongue position distinct.",
+      "examples": [
+        "une",
+        "où"
+      ],
+      "question": "Which sound is the usual French u?",
+      "answer": "/y/: front and rounded",
+      "options": [
+        "/y/: front and rounded",
+        "/u/: always back",
+        "A silent letter in every word",
+        "An English-style diphthong"
+      ]
+    },
+    {
+      "id": "nasals",
+      "title": "Nasal vowels",
+      "body": "Air passes through mouth and nose for /ɑ̃ ɛ̃ ɔ̃ œ̃/. A following n or m often marks nasalization rather than a separate consonant; regional mergers occur.",
+      "examples": [
+        "vin",
+        "non"
+      ],
+      "question": "What happens in the vowel of vin?",
+      "answer": "Nasal airflow accompanies the vowel",
+      "options": [
+        "Nasal airflow accompanies the vowel",
+        "Always add a final pronounced n",
+        "The vowel must be voiced twice",
+        "It becomes a consonant"
+      ]
+    },
+    {
+      "id": "mid",
+      "title": "Close and open mid vowels",
+      "body": "É often represents close-mid /e/; è and ê often represent open-mid /ɛ/. These are steady vowels, with regional variation in some contrasts.",
+      "examples": [
+        "école",
+        "mère"
+      ],
+      "question": "How do /e/ and /ɛ/ differ?",
+      "answer": "/ɛ/ is more open than /e/",
+      "options": [
+        "/ɛ/ is more open than /e/",
+        "Only /e/ is voiced",
+        "Both are always nasal",
+        "/e/ is a stop consonant"
+      ]
+    },
+    {
+      "id": "liaison",
+      "title": "Link selected words",
+      "body": "Liaison can pronounce an otherwise silent final consonant before a vowel, for example les enfants /le.z‿ɑ̃.fɑ̃/. It depends on grammar and register; do not add a consonant at every word boundary.",
+      "examples": [
+        "enfant",
+        "ami"
+      ],
+      "question": "What is liaison?",
+      "answer": "A final consonant may be pronounced before a vowel",
+      "options": [
+        "A final consonant may be pronounced before a vowel",
+        "Every final consonant is always pronounced",
+        "An obligatory glottal stop between all words",
+        "A written accent on an adjective"
+      ]
+    },
+    {
+      "id": "endings",
+      "title": "Written endings can be silent",
+      "body": "Parle, parles, and parlent commonly sound alike. Written grammar practice checks distinctions that ASR cannot hear. Petite has an audible /t/ that petit normally lacks.",
+      "examples": [
+        "petit",
+        "petite"
+      ],
+      "question": "Can ASR alone verify silent -s or -ent agreement?",
+      "answer": "No; written practice is also needed",
+      "options": [
+        "No; written practice is also needed",
+        "Yes, every written ending is audible",
+        "Only if the microphone is louder",
+        "Only by adding an English vowel"
+      ]
+    },
+    {
+      "id": "r",
+      "title": "French r and voiced fricatives",
+      "body": "A common French r /ʁ/ uses the back of the tongue near the uvula. /ʒ/ in jour is voiced; avoid replacing it with English /dʒ/.",
+      "examples": [
+        "rue",
+        "jour"
+      ],
+      "question": "Where is common French /ʁ/ made?",
+      "answer": "Near the uvula, at the back of the mouth",
+      "options": [
+        "Near the uvula, at the back of the mouth",
+        "Only between both lips",
+        "Only with a tongue-tip English r",
+        "With the vocal folds completely closed"
+      ]
+    }
+  ]
+}

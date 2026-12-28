@@ -15,7 +15,7 @@ Work only in LanguageLearningData. Treat [LanguageLearning](https://github.com/b
 
 ## Verified baseline
 
-The implementation was pushed to main at [1549538](https://github.com/bhaashik/LanguageLearningData/commit/1549538d62baece7ff3a2e6f5aa33b3cf2715261). The checked-in build derives from LanguageLearning revision `1fadf4f5384a69368f0a1a5593bf7a885808aa8c`. It includes 1,328 curriculum cards, 100 Malayalam numbers, tracing guides, selected configuration defaults and 11 recording plans.
+Studio builds independently from [its course sources](content/README.md). The initial content snapshot came from LanguageLearning revision `1fadf4f5384a69368f0a1a5593bf7a885808aa8c`. It includes 1,328 curriculum cards, 100 Malayalam numbers, tracing guides, selected configuration defaults and 11 recording plans.
 
 | Mode | Tasks | Input and output |
 | --- | ---: | --- |
@@ -38,12 +38,10 @@ node test.mjs
 python3 -m http.server 8080 --directory docs
 ```
 
-Open http://localhost:8080/. Use the checked-in docs build for the first test. For a rebuild, use a separate clean reference clone at the pinned revision.
+Open http://localhost:8080/. Use the checked-in docs build for the first test. For a rebuild, use this repository alone.
 
 ```sh
-git clone https://github.com/bhaashik/LanguageLearning.git ../LanguageLearning-reference
-git -C ../LanguageLearning-reference switch --detach 1fadf4f5384a69368f0a1a5593bf7a885808aa8c
-node build.mjs ../LanguageLearning-reference
+node build.mjs
 node test.mjs
 git status --short
 ```

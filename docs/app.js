@@ -1,3 +1,4 @@
+import {identity,compatible} from './compatibility.js'
 import {waveform,monitor} from './waveform.js'
 import {reviewTask} from './review.js'
 import {firebaseTask} from './firebase-tasks.js'
@@ -12,11 +13,16 @@ const request=req=>new Promise((ok,fail)=>{
  req.onerror=()=>fail(req.error)
 })
 const data=await (await fetch('data.json')).json()
+let workIdentity
+try{workIdentity=identity(data)}catch(error){
+ $('notice').textContent=error.message
+ throw error
+}
 const open=indexedDB.open('bhaasa-data-studio',1)
 open.onupgradeneeded=()=>open.result.createObjectStore('work')
 const db=await request(open)
 const store=()=>db.transaction('work').objectStore('work')
-const prefix=data.revision+'/'
+const prefix=workIdentity.revision+'/'
 const saved=new Set(await request(store().getAllKeys()))
 const reviewed=new Set()
 let mode='audio',input=null,sourceUrl='',recording=null, recorded=null, controller=null, collection=[]
@@ -578,7 +584,7 @@ async function exportWork(list,bhaasa=false){
  }
  if(!entries.length&&!inputs.length)return notify('No saved tasks to export')
  if(bhaasa)entries.push({name:'manifest.json',data:bytes({format:'bhaasa-audio-v1',clips})})
- else entries.push({name:'work.json',data:bytes({revision:data.revision,source:'en',files,inputs,versions})})
+ else entries.push({name:'work.json',data:bytes({...workIdentity,source:'en',files,inputs,versions})})
  if(entries.reduce((n,e)=>n+e.data.length,0)>119*1024*1024)throw Error('Use smaller filtered exports.')
  download(entries,bhaasa?'bhaasa-audio-'+language:'bhaasa-work')
 }
@@ -589,7 +595,7 @@ $('manifest').onclick=async()=>{
   id:t.key,label:t.label,status:state(t),source:t.source,reference:t.reference||t.clip?.text,
   prompt:(await request(store().get(drafts+t.key)))?.prompt||t.prompt
  })))
- download([{name:'tasks.json',data:bytes({revision:data.revision,records})}],'task-manifest')
+ download([{name:'tasks.json',data:bytes({...workIdentity,records})}],'task-manifest')
 }
 $('export').onclick=()=>exportWork(all.values())
 $('bundle').textContent='Export current list ↓'
@@ -627,7 +633,7 @@ $('archive').onchange=async()=>{
  }
  if(!zip.has('work.json'))throw Error('Select a studio work ZIP.')
  const manifest=read('work.json')
- if(manifest.revision!==data.revision||manifest.source!=='en'||!Array.isArray(manifest.files))throw Error('Different course revision or invalid backup')
+ if(!compatible(manifest,workIdentity)||!Array.isArray(manifest.files))throw Error('Different course revision or invalid backup')
  const rows=[]
  for(const d of manifest.inputs||[]){
   if(!all.has(d.name)||typeof d.prompt!=='string'||d.prompt.length>90000)throw Error('Invalid input')
