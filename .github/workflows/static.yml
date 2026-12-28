@@ -75,3 +75,5 @@ jobs:
         run: bash tests/pages.sh workspace
       - name: Verify published editors
         run: bash tests/pages.sh editors
+      - name: Verify approved-only audio exports
+        run: bash tests/pages.sh approval

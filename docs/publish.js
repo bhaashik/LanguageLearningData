@@ -1,6 +1,8 @@
+import {collectionOf,pilot} from './collections.js';
 import {repository,packName,readApproved,approvedPack} from './approved-pack.js';
 
 export async function publish(clips,jobs,token,confirmWrite,send=fetch){
+  if(collectionOf(jobs)!==pilot)throw Error('Private publishing supports Malayalam Sounds only.');
   if(!/^github_pat_[A-Za-z0-9_]+$/.test(token))throw Error('Enter a fine-grained token for BhaasaAudio.');
   await approvedPack(clips,jobs);
   const path='/contents/'+packName;

@@ -133,7 +133,15 @@ node test.mjs
 The builder writes only to docs/. Tests check card coverage, validation and path uniqueness. They do not establish linguistic accuracy.
 
 Run `bash tests/standalone.sh` after committing to compare a clean build of HEAD with docs/. See [the compatibility checks](content/README.md) for browser upgrade testing.
-## Phase 7 · Malayalam Sounds
+## Phase 4C · Approved audio
+
+In Audio, choose a language and collection, save a take, then follow the review link below the recording controls. Select **Load Studio takes**. The reviewer uses the entire collection regardless of search or voice filters. It loads active saved recordings only. Uncommitted recordings and alternate versions stay in Studio.
+
+Listen, choose **Approve**, **Reject** or **Mark pending**, then **Export approved ZIP**. Only approve audio you have permission to distribute. Replacing the audio requires fresh approval. Reload the reviewer after editing. Decisions live in this browser. Keep approved ZIPs separately from work backups.
+
+All 11 collections support local review and export. Each ZIP uses `bhaasa-audio-v1` with a collection-specific approval marker, e.g. `fr-words-v1`. Reopen it in the same collection to review elsewhere. The 90 MB approved-pack limit applies. The ordinary **Bhaasa audio ZIP** remains a separate interchange format and may include unreviewed audio.
+
+### Malayalam Sounds · learner Phase 7
 
 Use [Review & publish](docs/sounds.html) after saving takes. Studio review flags do not grant permission to publish. Listen and approve individual takes, or explicitly accept approvals from the learner. Same-browser sharing uses IndexedDB on a common origin. Export an approved ZIP when the devices, origins or browser profiles differ. Decisions are local to the browser and bound to the audio bytes and slot. Load Studio takes again after editing.
 

@@ -7,23 +7,25 @@ main{max-width:800px;margin:24px auto;padding:0 16px}section{background:white;bo
 h1{font-size:26px}audio,select,input{width:100%;max-width:100%;margin:8px 0}button{min-height:44px;white-space:normal}a{color:#13675c}p{line-height:1.5}fieldset{border:none;padding:0;min-width:0}#message{position:sticky;bottom:0;background:#e0f3e7;padding:12px}#message:empty{display:none}
 </style>
 <main>
-<div class="row"><a href="./#ml-phonetics">Record in Data Studio</a><a href="../LanguageLearning/#library/phonetics">Open learner Audio Library</a></div>
-<h1>Malayalam Sounds</h1>
-<p>13 entries · Malayalam and English · two voices each. Listen to each take before approving it. Nothing uploads until you confirm publication.</p>
+<div class="row"><a id="back" href="./#ml-phonetics">Record in Data Studio</a><a class="pilot" href="../LanguageLearning/#library/phonetics">Open learner Audio Library</a></div>
+<h1 id="heading">Malayalam Sounds</h1>
+<label>Recording collection<select id="collection" disabled></select></label>
+<p id="localOnly" hidden>Export approved clips for this collection locally. Private publishing and learner retrieval currently support Malayalam Sounds only.</p>
+<p><span id="coverage">13 entries · Malayalam and English · two voices each.</span> Listen to each take before approving it. Nothing uploads until you confirm publication.</p>
 <fieldset id="tools" disabled>
 <section><h2>1. Choose recordings</h2>
-<p>Load the current Studio takes or open one ZIP from the generator or learner. Switching sources keeps your decisions for identical takes in this browser.</p>
-<div class="row"><button id="studio">Load Studio takes</button><button id="learner">Load learner approvals</button><button id="clear">Clear shared copy</button></div>
-<p>Use the same browser for shared approvals. On another device, export the approved ZIP in the learner.</p>
-<label>Generator or approved ZIP<input id="file" type="file" accept=".zip"></label></section>
+<p class="pilot">Load the current Studio takes or open one ZIP from the generator or learner. Switching sources keeps your decisions for identical takes in this browser.</p>
+<div class="row"><button id="studio">Load Studio takes</button><button class="pilot" id="learner">Load learner approvals</button><button class="pilot" id="clear">Clear shared copy</button></div>
+<p class="pilot">Use the same browser for shared approvals. On another device, export the approved ZIP in the learner.</p>
+<label>Approved ZIP or Malayalam Sounds generator ZIP<input id="file" type="file" accept=".zip"></label></section>
 <section><h2>2. Listen and decide</h2>
 <p id="count"></p><label>Recording<select id="take"></select></label>
 <audio id="player" controls preload="metadata"></audio>
 <div class="row"><button id="approve" class="primary">Approve</button><button id="reject">Reject</button><button id="undo">Mark pending</button><button id="next">Next pending</button></div>
-<p>Re-record rejected takes in Studio or regenerate them in the learner. A changed recording needs fresh approval.</p></section>
+<p>Re-record rejected takes in Studio. A changed recording needs fresh approval.</p></section>
 <section><h2>3. Approved clips</h2>
-<button id="export">Export approved ZIP</button>
-<details><summary>Publish to private BhaasaAudio</summary>
+<p>Only export recordings you have permission to distribute. Review decisions apply to the loaded snapshot.</p><button id="export">Export approved ZIP</button>
+<details class="pilot"><summary>Publish to private BhaasaAudio</summary>
 <p>Use a fine-grained token restricted to BhaasaAudio with Contents read and write. The token is cleared on use. Only publish voices you have permission to share.</p>
 <label>GitHub token<input id="token" type="password" autocomplete="off"></label>
 <button id="publish">Preview merge and publish</button>

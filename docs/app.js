@@ -31,7 +31,10 @@ const modes=['practice','audio','asr','ocr','mt']
 const all=new Map()
 for(const id in data.plans)for(const mode of modes)for(const task of units(data,...id.split("-"),mode))all.set(task.key,task)
 await new Promise(resolve=>{const cursor=store().openCursor();cursor.onsuccess=()=>{const c=cursor.result;if(!c)return resolve();if(c.value.reviewed)reviewed.add(c.key);c.continue()}})
-let lang='ml',section=location.hash==='#ml-phonetics'?'phonetics':'words',audio=true,index=0,jobs,current,record,timer
+const initial=Object.hasOwn(data.plans,location.hash.slice(1))?location.hash.slice(1):'ml-words'
+let [lang,section]=initial.split('-')
+$('lang').value=lang
+let audio=true,index=0,jobs,current,record,timer
 function notify(msg){
  $('notice').textContent=msg
  clearTimeout(timer)
@@ -123,6 +126,10 @@ window.onbeforeunload=e=>{
  if(pendingWrites||recording||takes.size){e.preventDefault();e.returnValue=true}
 }
 function render(reset=true){
+ const collectionId=lang+'-'+section
+ $('approvalLink').hidden=!audio
+ $('approvalLink').href='sounds.html#'+collectionId
+ $('approvalLink').textContent=collectionId==='ml-phonetics'?'Malayalam Sounds · Review & publish':'Review & export approved recordings'
  for(const id of ['deck','saving','job','pending','tools','instructions','response','json','source','identifier','responseTitle','status'])$(id).inert=false
  $('empty').hidden=true
  $('editorBody').hidden=$('status').hidden=false
@@ -404,7 +411,7 @@ async function save(mark,advance=false){
  const value=mark?record.value:audio?await checkWav(recorded||$('file').files[0]):parse(task,$('response').value)
  if(task!==current)return
  await keep()
- const row={value,reviewed:mark,updated:new Date().toISOString(),model:mark?record.model:takes.get(task.key)?.model||'manual'}
+ const row={...(mark&&record.provider?{provider:record.provider}:{}),value,reviewed:mark,updated:new Date().toISOString(),model:mark?record.model:takes.get(task.key)?.model||'manual'}
  const changes=[[task.key,row],[editPrefix+task.key,null]]
  if(audio&&recorded===value)changes.push([takePrefix+task.key,null])
  await commit(changes)
@@ -650,7 +657,7 @@ $('archive').onchange=async()=>{
   if(!task||!zip.has(task.key)||typeof item.reviewed!=='boolean')throw Error('Invalid backup task')
   if(saved.has(prefix+task.key))continue
   const value=task.clip?await checkWav(new Blob([zip.get(task.key)],{type:'audio/wav'})):parse(task,task.batch?JSON.stringify(read(task.key)):read(task.key))
-  rows.push([task.key,{value,reviewed:item.reviewed,updated:item.updated,model:typeof item.model==='string'?item.model.slice(0,150):'manual'}])
+  rows.push([task.key,{...(['firebase','gateway'].includes(item.provider)?{provider:item.provider}:{}),value,reviewed:item.reviewed,updated:item.updated,model:typeof item.model==='string'?item.model.slice(0,150):'manual'}])
  }
  if(manifest.versions?.length){
   const records=[]

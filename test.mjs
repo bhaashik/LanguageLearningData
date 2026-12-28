@@ -1,3 +1,4 @@
+import './tests/sounds.mjs'
 import './tests/contract.mjs'
 import assert from 'node:assert/strict'
 import data from './docs/data.json' with {type:'json'}

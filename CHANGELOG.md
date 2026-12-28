@@ -1,5 +1,15 @@
 # Changelog
 
+## Phase 4C · Approved audio integration · Unreleased
+
+- Extended the Malayalam Sounds reviewer to support collection-specific approval and ZIP export for all 11 collections. Private publication remains limited to the learner's Malayalam Sounds pilot.
+- Bound decisions to collection, slot and recording bytes. Check for replacements and revoked decisions before export or publication. Preserve known Firebase and gateway provenance.
+- Added offline assets, browser coverage for changed takes and approval-only exports, and a bidirectional learner interoperability check.
+
+## Malayalam Sounds pilot integration
+
+- Integrated the existing reviewer, private merge workflow and phone navigation fixes into the independent build. Generate the 52-slot pilot directly from the local contract.
+
 ## Independent course sources and compatibility contract · Phases 4A and 4B
 
 - Moved the two course catalogs, number forms, tracing guides, recording selections and plan builder into this repository. A clean Node 24 build also includes local Firebase and ZIP utilities and test audio.

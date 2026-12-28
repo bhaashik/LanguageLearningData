@@ -337,7 +337,7 @@ export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,no
      }
      signal.throwIfAborted()
      j.state='saved'
-     await save([[file(j.id),{value,model:j.model,updated:new Date().toISOString(),reviewed:false}]])
+     await save([[file(j.id),{value,provider:j.provider,model:j.model,updated:new Date().toISOString(),reviewed:false}]])
      setStatus('Ready to listen · '+j.label+' · open saved takes or queue history.')
      break
     }
@@ -402,7 +402,7 @@ export async function speechQueue({prefix,read,commit,view,jump,refresh,pause,no
    const old=await read(j.key)
    if(j.prompt&&j.prompt.trim()!==$('prompt').value.trim()&&!confirm('This take used a different prompt. Use it anyway?'))return
    if(old&&!confirm('Use this take and keep the current audio in saved versions?'))return
-   const extra=[[j.key,{...row,reviewed:false,updated:new Date().toISOString()}]]
+   const extra=[[j.key,{...row,provider:row.provider||j.provider,reviewed:false,updated:new Date().toISOString()}]]
    if(old){
     const archive={id:crypto.randomUUID(),key:j.key,label:j.label,model:old.model||'manual',created:Date.now(),state:'saved',batch:'archive'}
     queue.items.unshift(archive)

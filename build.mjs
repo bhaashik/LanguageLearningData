@@ -1,3 +1,4 @@
+import {slots,pilot} from './web/collections.js'
 import {cp,mkdir,writeFile,readFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import {catalog,sources} from './content/catalog.mjs'
@@ -28,13 +29,4 @@ for(const [name,files] of Object.entries({...archives,practice:prompts})){
 }
 console.log('Built Studio',contract.contentVersion,fingerprint)
 
-// Preserve the learner's entry-first audition order across all four voice tracks.
-const pilot=plans['ml-phonetics']
-const items=new Map(courses.ml.items.map(item=>[item.id,item]))
-const jobs=[...pilot.clips].sort((a,b)=>a.order-b.order).map(clip=>{
- const item=items.get(pilot.entries[clip.order-1].id)
- const languageCode=clip.language.split('-')[0]
- return {...clip,section:item.section,scope:languageCode==='en'?'translation':item.kind,
-  languageCode,voiceName:clip.gender==='male'?'Charon':'Kore'}
-})
-await writeFile('docs/sounds-plan.json',JSON.stringify(jobs))
+await writeFile('docs/sounds-plan.json',JSON.stringify(slots(data,pilot)))
