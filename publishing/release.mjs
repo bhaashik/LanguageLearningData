@@ -24,8 +24,8 @@ export async function load(dir){
  return bundle
 }
 
-export async function writeVersion(parent,bundle){
- const {version}=await verify(bundle)
+export async function writeVersion(parent,bundle,candidate){
+ const {version}=await verify(bundle,candidate)
  const dir=join(parent,'v'+version)
  await mkdir(parent,{recursive:true})
  await mkdir(dir) // refuse replacement, including an existing incomplete build

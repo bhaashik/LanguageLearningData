@@ -34,3 +34,28 @@ In the main Studio, select Firebase AI Logic and save the web settings and text 
 - **Draft up to five** takes up to five pending entries with all seven vocabulary fields blank, starting at the selected position in the filtered queue. Review the terms before confirming. Each request runs separately. Valid responses are saved immediately as pending drafts. Stop cancels outstanding work where possible. Already saved rows remain available. Stopping cannot reverse charges for submitted requests. Errors stop the batch without automatic retries.
 - The model cannot set review decisions or reviewer names. Check spelling, pronunciation, meaning, usage and example quality. Keep uncertain entries pending or defer them. Only manually accepted or linked entries appear in accepted exports.
 - Assisted lists include an optional aiModel CSV column so model provenance survives reimport. Earlier CSV inputs are supported. The model label describes the source of a draft, not its accuracy.
+
+## Phase 5E · Prepare a private course
+
+In Vocabulary review use **Export accepted** for each language. Keep the CSV, original source JSON, attribution and approval evidence together in private storage. Use trusted, independently checked exports. A CSV decision does not authenticate its author or confer distribution rights.
+
+From the Data repository with Node 24, run the preview first. Supply one or more files. Use the same inputs in the same order for the build.
+
+```sh
+node vocabulary/import.mjs check 1.1.0 /private/ml-accepted.csv /private/fr-accepted.csv
+node vocabulary/import.mjs build 1.1.0 /private/ml-accepted.csv /private/fr-accepted.csv
+```
+
+Compare the counts and index SHA-256. The build writes a new private index and core ZIP in the ignored vocabulary-work/v1.1.0 directory. It refuses to overwrite an existing version. It does not modify the checked-in content, the public Studio, stored work or recordings. Keep the private candidate off Pages. The ordinary release verifier rejects this different curriculum.
+
+- **Accept** adds a word under Words with a category and lesson matching the chosen topic. A reviewed example, sense and part of speech accompany it. The supplied pronunciation is used as the Malayalam reading aid. Only include text intended for learners. The importer omits reviewer, notes, frequency counts, model names and audio.
+- **Link** references the original word in a new lesson, preserving its gloss, recording and progress. A stale or repeated link, duplicate word and meaning, unsupported row or incomplete approval stops the import.
+- Each CSV closes its own lesson sets of up to five words per topic. Word IDs depend on language, lemma, part of speech and sense. Lesson IDs depend on topic and ordered IDs. Each new word appends four recording slots after the existing selections. There are no new audio files or generated practice sets in this core.
+
+For subsequent versions, preserve each prior CSV unchanged and supply them in original order before the new exports. Use the last verified private directory as a comparison baseline. The following command rejects lost or rewritten words, lessons and recording positions. Substitute build for check after inspection.
+
+```sh
+node vocabulary/import.mjs check 1.2.0 --previous vocabulary-work/v1.1.0 /private/ml-accepted.csv /private/fr-accepted.csv /private/ml-next.csv
+```
+
+Hand off the independently reviewed version and index digest to the private learner build. Follow docs/COURSE-PACKS.md in LanguageLearning. The standard Studio task and review keys remain unchanged. New authoring batches and media need their own review before any future supplemental release.

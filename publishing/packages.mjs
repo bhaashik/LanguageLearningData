@@ -7,8 +7,8 @@ import {slots} from '../web/collections.js'
 import {readApproved} from '../web/approved-pack.js'
 import {identity,compatible,storageKey} from '../web/compatibility.js'
 
-const {courses,plans,contract,numbers,tracing,fingerprint}=await snapshot()
-const {contentVersion,sourceLanguage,sections,provenance}=contract
+const baseline=await snapshot()
+const {courses,plans,contract,fingerprint}=baseline
 const data={courses,plans}
 const work=identity({revision:storageKey,contract:{...contract,storageVersion:1,fingerprint}})
 const batches=new Map()
@@ -22,8 +22,8 @@ export const versionPattern=/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
 const file=(name,data)=>({name,data})
 const inventory=({name,data})=>({name,bytes:data.length,sha256:sha(data)})
 const pick=(obj,keys)=>Object.fromEntries(keys.filter(k=>Object.hasOwn(obj,k)).map(k=>[k,obj[k]]))
-const coreFiles=[
- file('sections.json',json(sections)),file('numbers.json',json(numbers)),
+const coreFiles=({courses,plans,contract,numbers,tracing})=>[
+ file('sections.json',json(contract.sections)),file('numbers.json',json(numbers)),
  file('tracing-guides.json',tracing),
  ...Object.entries(courses).map(([lang,course])=>file('courses/'+lang+'.json',json(course))),
  ...Object.entries(plans).map(([id,plan])=>file('plans/'+id+'.json',json({
@@ -80,7 +80,11 @@ async function archive(files){
 }
 
 // Recreate canonical payloads on verification. No extraction to the filesystem.
-export async function build(version,inputs=[]){
+export async function build(version,inputs=[],candidate=baseline){
+ // Optional media and practice inputs must match the exact authoring snapshot.
+ assert(candidate===baseline||!inputs.length,'Vocabulary candidates are core-only')
+ const {courses,plans,contract,fingerprint}=candidate
+ const {contentVersion,sourceLanguage,provenance}=contract
  assert(typeof version==='string'&&versionPattern.test(version),'Expected a numeric release version')
  const packages=[]
  async function add(id,kind,langs,files,counts,collection=null){
@@ -98,7 +102,7 @@ export async function build(version,inputs=[]){
   const name=id+'-v'+version+'.zip'
   packages.push({meta:{...meta,...inventory(file(name,data))},data})
  }
- await add('bhaasa-core','core',Object.keys(courses),coreFiles,{
+ await add('bhaasa-core','core',Object.keys(courses),coreFiles(candidate),{
   items:Object.values(courses).reduce((n,c)=>n+c.items.length,0),plans:Object.keys(plans).length,
   slots:Object.values(plans).reduce((n,p)=>n+p.clips.length,0)
  })
@@ -143,7 +147,7 @@ export async function build(version,inputs=[]){
  return new Map([['index.json',json(index)],...packages.map(p=>[p.meta.name,p.data])])
 }
 
-export async function verify(bundle){
+export async function verify(bundle,candidate=baseline){
  const index=parse(bundle.get('index.json'))
  assert(index.format==='bhaasa-course-index'&&index.schemaVersion===1&&index.packages?.length,'Invalid index')
  const inputs=[]
@@ -163,7 +167,7 @@ export async function verify(bundle){
   }
   inputs.push(packZip([...files].map(([name,data])=>file(name,data))))
  }
- const expected=await build(index.version,inputs)
+ const expected=await build(index.version,inputs,candidate)
  assert.equal(expected.size,bundle.size,'Unexpected release files')
  for(const [name,bytes] of expected)assert(bytes.equals(bundle.get(name)),'Noncanonical or incompatible '+name)
  return index
