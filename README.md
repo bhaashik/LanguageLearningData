@@ -152,3 +152,16 @@ Use [Review & publish](docs/sounds.html) after saving takes. Studio review flags
 Publication uses a separate fine-grained GitHub token with Contents read and write limited to private bhaashik/BhaasaAudio. Confirm the replacements in the preview. Unselected published entries are preserved. Rejection does not remove previously published clips. Each learner uses read-only access and chooses when to refresh its offline copy.
 
 The independent build generates all 52 pilot jobs. Run `node tests/sounds.mjs` for approval tests. Optionally run `node sync-sounds.mjs /path/to/current/LanguageLearning` for a read-only interoperability check.
+
+### Private vocabulary practice and audio
+
+Use an unused version and a dedicated loopback port. Keep the same CSVs, order and version throughout. Studio refuses to overwrite an existing build.
+
+    node vocabulary/import.mjs studio 1.1.0 ml.csv fr.csv
+    python3 -m http.server 8791 --bind 127.0.0.1 --directory vocabulary-work/studio-v1.1.0
+
+Open http://127.0.0.1:8791/ and choose a language, Practice or Audio, then **New vocabulary**. This filters new IDs, excluding links to existing words. A practice batch can also contain older words. Review the whole batch. Use manual entry or configure a provider on this origin only if the material may be sent to it. Export work for reviewed practice. For speech, generate or record WAV, then review and export approved clips. Keep work backups private, as they can contain recordings. Only include audio ZIPs intended for the course.
+
+    node vocabulary/import.mjs build 1.1.0 ml.csv fr.csv --supplements work.zip ml-words-approved.zip
+
+Practice must match the Studio fingerprint. Audio must match the collection, text, item and voice slots. Pin the final index digest in the learner as for a private core. The earlier Studio command prints the core-only digest. Keep vocabulary-work local and never serve the parent directory.

@@ -22,6 +22,17 @@ const open=indexedDB.open('bhaasa-data-studio',1)
 open.onupgradeneeded=()=>open.result.createObjectStore('work')
 const db=await request(open)
 const store=()=>db.transaction('work').objectStore('work')
+const privateStudio=data.revision.startsWith('private-')
+if(privateStudio){
+ document.title='Private vocabulary · '+document.title
+ $('addedWords').hidden=false
+ $('addedWords').onclick=()=>{
+  if(section!=='words'){section='words';render()}
+  $('find').value='-vocab-'
+  $('filter').selectedIndex=0
+  filter()
+ }
+}
 const prefix=workIdentity.revision+'/'
 const saved=new Set(await request(store().getAllKeys()))
 const reviewed=new Set()
@@ -870,7 +881,7 @@ speech=await speechQueue({
  view:()=>({audio,current,jobs,takes}),
  refresh:async key=>{if(!key)render();else if(jobs.length&&(current.key===key||$('filter').selectedIndex))await refreshView()}
 })
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js')
+if(!privateStudio&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js')
 
 $('stopRecording').onclick=()=>$('record').click()
 let listening

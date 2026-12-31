@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 5F · Private vocabulary practice and speech · Unreleased
+
+- Build a separate Studio from accepted CSVs. New vocabulary filters practice batches and recording slots for existing manual and AI tools.
+- Package reviewed practice and approved WAV exports against the candidate catalog. Keep drafts, reviewer metadata and private Studio builds out of Pages.
+
 ## Phase 5E · Approved vocabulary import
 
 - Build a verified private core from approved vocabulary CSVs. Reuse linked IDs, append lessons and recording selections, and optionally check continuity against a previous private release. Keep editorial metadata, private recordings and source CSVs out of the package.

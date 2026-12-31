@@ -1,6 +1,7 @@
 // Build a private, reproducible core without rewriting Studio's authoring files.
 import assert from 'node:assert/strict'
-import {readFile,stat} from 'node:fs/promises'
+import {writeStudio} from '../build.mjs'
+import {mkdir,readFile,stat} from 'node:fs/promises'
 import {join} from 'node:path'
 import {unpackZip} from '../web/zip.js'
 import {pathToFileURL} from 'node:url'
@@ -71,10 +72,10 @@ export function extend(files,version){
  return {source,summary}
 }
 
-export async function prepare(files,version){
+export async function prepare(files,version,inputs=[]){
  const {source,summary}=extend(files,version)
  const candidate=await snapshot(source)
- const bundle=await build(version,[],candidate)
+ const bundle=await build(version,inputs,candidate)
  await verify(bundle,candidate)
  return {candidate,bundle,summary}
 }
@@ -102,14 +103,23 @@ export async function checkAppend(previous,candidate){
 }
 
 async function main([command,version,...paths]){
- assert(['check','build'].includes(command),'Use check or build, version and accepted CSV files')
+ assert(['check','studio','build'].includes(command),'Use check, studio or build, version and accepted CSV files')
  const previous=paths[0]==='--previous'?paths.splice(0,2)[1]:null
+ const inputs=[]
+ const split=paths.indexOf('--supplements')
+ if(split>=0){
+  assert(command!=='studio'&&split+1<paths.length,'Supply supplements to check or build')
+  for(const path of paths.splice(split).slice(1)){
+   assert((await stat(path)).size<=120*1024*1024,'Supplement too large')
+   inputs.push(new Blob([await readFile(path)]))
+  }
+ }
  const files=[]
  for(const path of paths){
   assert((await stat(path)).size<=20*1024*1024,'CSV exceeds 20 MB')
   files.push(new TextDecoder('utf-8',{fatal:true}).decode(await readFile(path)))
  }
- const {candidate,bundle,summary}=await prepare(files,version)
+ const {candidate,bundle,summary}=await prepare(files,version,inputs)
  if(previous){
   const index=await readFile(join(previous,'index.json'))
   const old=parse(index).version
@@ -121,6 +131,13 @@ async function main([command,version,...paths]){
  }
  console.table(summary)
  console.log('Index SHA-256',sha(bundle.get('index.json')))
- if(command==='build')console.log('Private core',await writeVersion('vocabulary-work',bundle,candidate))
+ if(command==='studio'){
+  const dir='vocabulary-work/studio-v'+version
+  await mkdir('vocabulary-work',{recursive:true})
+  await mkdir(dir)
+  await writeStudio(candidate,dir)
+  console.log('Private Studio',dir)
+ }
+ if(command==='build')console.log('Private course',await writeVersion('vocabulary-work',bundle,candidate))
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)await main(process.argv.slice(2))

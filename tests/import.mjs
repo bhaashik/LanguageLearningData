@@ -49,3 +49,28 @@ await assert.rejects(checkAppend(bundle,reordered),/previous recording order cha
 if(process.env.FIXTURE_DIR)for(const [i,csv] of files.entries())
  await writeFile(process.env.FIXTURE_DIR+'/'+['ml','fr'][i]+'.csv',csv,{flag:'wx'})
 console.log('Approved vocabulary, stable lessons, recording slots, private metadata and release isolation passed.')
+
+import {tasks} from '../web/tasks.js'
+import {slots} from '../web/collections.js'
+import {approvedPack} from '../web/approved-pack.js'
+import {packZip} from '../web/zip.js'
+import {identity,privateRevision} from '../web/compatibility.js'
+import {json,build} from '../publishing/packages.mjs'
+const {contract,fingerprint}=candidate
+const work=identity({revision:privateRevision(fingerprint),contract:{...contract,fingerprint,storageVersion:1}})
+const {key,batch}=tasks(candidate,'fr','words',false).at(-1)
+assert(batch.some(i=>i.id.startsWith('fr-vocab-')))
+const rows=batch.map(({id,ml,meaning})=>({id,target:ml,answer:ml,english:meaning,
+ question:'Recall',choices:[ml,'x','y','z'],hint:'Tip',custom:secret}))
+const backup=reviewed=>packZip([{name:'work.json',data:json({...work,source:'en',files:[{name:key,reviewed}]})},
+ {name:key,data:json(rows)}])
+const jobs=slots(candidate,'ml-words'),j=jobs.find(j=>j.id.startsWith('ml-vocab-'))
+const wav=Buffer.from('UklGRigAAABXQVZFZm10IBAAAAABAAEAwF0AAIC7AAACABAAZGF0YQQAAAAAAAAA','base64')
+const audio=await approvedPack([{itemId:j.id,text:j.text,section:j.section,language:j.languageCode,gender:j.gender,
+ scope:j.scope,provider:'studio',voice:j.voice,model:'manual',mime:'audio/wav',blob:new Blob([wav]),review:{status:'approved'}}],jobs)
+await assert.rejects(build(version,[backup(false)],candidate),/No reviewed/)
+await assert.rejects(build(version,[backup(true)]),/Incompatible/)
+const enriched=await build(version,[backup(true),audio],candidate)
+assert.deepEqual((await verify(enriched,candidate)).packages.map(p=>p.kind),['core','practice','audio'])
+for(const bytes of enriched.values())assert(!bytes.includes(secret))
+if(process.env.FIXTURE_DIR)for(const [name,bytes] of enriched)await writeFile(process.env.FIXTURE_DIR+'/'+name,bytes)

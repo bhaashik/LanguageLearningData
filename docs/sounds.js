@@ -34,7 +34,7 @@ async function run(fn){
 }
 async function decisionKey(job,blob){
   const digest=await crypto.subtle.digest('SHA-256',await blob.arrayBuffer());
-  return 'bhaasa.decision.v1/'+(isPilot?'':collection+'/')+job.file+'/'+job.id+'/'+job.text+'/'+Array.from(new Uint8Array(digest)).join('.');
+  return (data.revision.startsWith('private-')?data.revision+'/':'')+'bhaasa.decision.v1/'+(isPilot?'':collection+'/')+job.file+'/'+job.id+'/'+job.text+'/'+Array.from(new Uint8Array(digest)).join('.');
 }
 async function load(clips,name,prior=false){
   const next=[];
@@ -136,6 +136,7 @@ $('export').onclick=()=>run(async()=>{
 $('publish').onclick=()=>run(async()=>{
   const token=$('token').value.trim();$('token').value='';
   if(!approved().length)throw Error('Approve a recording first.');
+  if(data.revision.startsWith('private-'))throw Error('Private Studio is export only.')
   const version=await publish(await selection(),jobs,token,text=>confirm(text));
   if(!version)return 'Publication cancelled.';
   try{localStorage.setItem('bhaasa.sounds.published',version);}catch{}
@@ -153,7 +154,7 @@ await run(async()=>{
   window.onhashchange=()=>location.reload();
   $('back').href='./#'+collection;
   $('localOnly').hidden=isPilot;
-  for(const el of document.querySelectorAll('.pilot'))el.hidden=!isPilot;
+  for(const el of document.querySelectorAll('.pilot'))el.hidden=!isPilot||data.revision.startsWith('private-');
   if(!isPilot){
     document.title=$('heading').textContent=label(collection);
     $('coverage').textContent=jobs.length/4+' entries · two voices per language.';

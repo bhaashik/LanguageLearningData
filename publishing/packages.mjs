@@ -5,15 +5,18 @@ import {packZip,unpackZip} from '../web/zip.js'
 import {tasks,validate} from '../web/tasks.js'
 import {slots} from '../web/collections.js'
 import {readApproved} from '../web/approved-pack.js'
-import {identity,compatible,storageKey} from '../web/compatibility.js'
+import {identity,compatible,storageKey,privateRevision} from '../web/compatibility.js'
 
 const baseline=await snapshot()
-const {courses,plans,contract,fingerprint}=baseline
+function context(candidate){
+const {courses,plans,contract,fingerprint}=candidate
 const data={courses,plans}
-const work=identity({revision:storageKey,contract:{...contract,storageVersion:1,fingerprint}})
+const work=identity({revision:candidate===baseline?storageKey:privateRevision(fingerprint),contract:{...contract,storageVersion:1,fingerprint}})
 const batches=new Map()
 for(const key of Object.keys(plans)){
  for(const task of tasks(data,...key.split('-'),false))batches.set(task.key,task.batch)
+}
+return {data,work,batches}
 }
 export const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
 export const json=value=>Buffer.from(JSON.stringify(value)+'\n')
@@ -31,7 +34,7 @@ const coreFiles=({courses,plans,contract,numbers,tracing})=>[
  })))
 ]
 
-function practiceFiles(lang,files){
+function practiceFiles(lang,files,batches){
  const result=[]
  for(const [key,batch] of batches){
   if(!key.startsWith(lang+'/')||!files.has(key))continue
@@ -56,7 +59,7 @@ function validateWav(bytes){
   &&(bytes.length-44)%frame===0,'Invalid WAV sample format')
 }
 
-async function audioFiles(id,blob){
+async function audioFiles(id,blob,data){
  const jobs=slots(data,id)
  const clips=await readApproved(blob,jobs)
  const order=new Map(jobs.map((j,i)=>[j.file,i]))
@@ -82,7 +85,7 @@ async function archive(files){
 // Recreate canonical payloads on verification. No extraction to the filesystem.
 export async function build(version,inputs=[],candidate=baseline){
  // Optional media and practice inputs must match the exact authoring snapshot.
- assert(candidate===baseline||!inputs.length,'Vocabulary candidates are core-only')
+ const {data,work,batches}=context(candidate)
  const {courses,plans,contract,fingerprint}=candidate
  const {contentVersion,sourceLanguage,provenance}=contract
  assert(typeof version==='string'&&versionPattern.test(version),'Expected a numeric release version')
@@ -132,13 +135,13 @@ export async function build(version,inputs=[],candidate=baseline){
  }
  for(const lang of Object.keys(courses)){
   if(![...practice.keys()].some(k=>k.startsWith(lang+'/')))continue
-  const files=practiceFiles(lang,practice)
+  const files=practiceFiles(lang,practice,batches)
   await add('bhaasa-'+lang+'-practice','practice',[lang],files,{
    batches:files.length,cards:files.reduce((n,f)=>n+batches.get(f.name).length,0)
   })
  }
  for(const id of [...audio.keys()].sort()){
-  const files=await audioFiles(id,audio.get(id))
+  const files=await audioFiles(id,audio.get(id),data)
   await add('bhaasa-'+id+'-audio','audio',[id.split('-')[0]],files,{clips:files.length-1},id)
  }
  const index={format:'bhaasa-course-index',schemaVersion:1,version,contentVersion,fingerprint,
@@ -148,6 +151,7 @@ export async function build(version,inputs=[],candidate=baseline){
 }
 
 export async function verify(bundle,candidate=baseline){
+ const {work}=context(candidate)
  const index=parse(bundle.get('index.json'))
  assert(index.format==='bhaasa-course-index'&&index.schemaVersion===1&&index.packages?.length,'Invalid index')
  const inputs=[]
