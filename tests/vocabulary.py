@@ -33,8 +33,14 @@ with sync_playwright() as pw:
                 data+=f'{lang},{i},test{i},10,test{i},,,,,,,,,,,pending,,\n'
             source=dict(name=lang+'.csv',mimeType='text/csv',buffer=data.encode())
             total=3
+        expect(p.locator('#file')).to_be_enabled()
+        p.wait_for_function("!document.querySelector('main').inert")
         p.set_input_files('#file',source)
-        expect(p.locator('#project')).to_have_value(str(number))
+        try:
+            expect(p.locator('#project')).to_have_value(str(number),timeout=15000)
+        except AssertionError:
+            print('::error::Import',lang,p.inner_text('#message'),[str(e) for e in errors])
+            raise
         expect(p.locator('#queue option')).to_have_count(total)
         for width in [1280,768,390,320]:
             p.set_viewport_size({'width':width,'height':800})
@@ -61,7 +67,7 @@ with sync_playwright() as pw:
             rows=list(csv.DictReader(io.StringIO(d.value.path().read_text(encoding='utf-8-sig'))))
             assert len(rows)==n and rows[0]['notes']=='one\ntwo'
         p.set_input_files('#file',dict(name='bad.csv',mimeType='text/csv',buffer=b'bad'))
-        expect(p.locator('#message')).to_contain_text('CSV')
+        expect(p.locator('#message')).to_contain_text('nonempty Phase 5A')
         expect(p.locator('#project')).to_have_value(str(number))
         assert t.evaluate("localStorage.getItem('bhaasa.progress.v2')")=='sentinel'
         print(lang,total,'rows passed')
