@@ -9,14 +9,14 @@ import {identity,compatible,storageKey,privateRevision} from '../web/compatibili
 
 const baseline=await snapshot()
 function context(candidate){
-const {courses,plans,contract,fingerprint}=candidate
-const data={courses,plans}
-const work=identity({revision:candidate===baseline?storageKey:privateRevision(fingerprint),contract:{...contract,storageVersion:1,fingerprint}})
-const batches=new Map()
-for(const key of Object.keys(plans)){
- for(const task of tasks(data,...key.split('-'),false))batches.set(task.key,task.batch)
-}
-return {data,work,batches}
+ const {courses,plans,contract,fingerprint}=candidate
+ const data={courses,plans}
+ const work=identity({revision:candidate===baseline?storageKey:privateRevision(fingerprint),contract:{...contract,storageVersion:1,fingerprint}})
+ const batches=new Map()
+ for(const key of Object.keys(plans)){
+  for(const task of tasks(data,...key.split('-'),false))batches.set(task.key,task.batch)
+ }
+ return {data,work,batches}
 }
 export const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
 export const json=value=>Buffer.from(JSON.stringify(value)+'\n')
