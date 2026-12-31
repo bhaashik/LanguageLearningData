@@ -1,5 +1,7 @@
 # Bhaasa Data Studio
 
+Use [Vocabulary review](vocabulary/README.md) to check locally imported frequency lists and export editorial decisions.
+
 [Download the standalone studio preview](https://raw.githubusercontent.com/bhaashik/LanguageLearningData/main/downloads/Bhaasa-Studio.zip). Extract the ZIP and open Bhaasa-Studio.html in desktop Chrome. Allow microphone access when asked. If local files are restricted, serve the extracted folder on localhost. Export work before switching browsers or moving to Pages. Use the [live Studio](https://bhaashik.github.io/LanguageLearningData/) for direct Firebase generation. The standalone preview primarily supports offline recording. The ZIP includes the gateway script.
 
 An installable web app for preparing English → Malayalam and English → French data with Gemini in Google AI Studio. The mobile and desktop versions use the browser's Install app or Add to Home Screen option. Use HTTPS or localhost. After the first complete load the studio works offline. Gemini still needs a connection.

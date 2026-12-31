@@ -77,3 +77,5 @@ jobs:
         run: bash tests/pages.sh editors
       - name: Verify approved-only audio exports
         run: bash tests/pages.sh approval
+      - name: Verify local vocabulary review with synthetic rows
+        run: bash tests/pages.sh vocabulary

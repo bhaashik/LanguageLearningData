@@ -9,3 +9,19 @@ The review file preserves token ranks and counts and proposes exact existing wor
 For new words reserve ml-vocab- or fr-vocab- followed by an immutable lowercase slug. Use ml-set- or fr-set- for new lessons. Never derive IDs from frequency position. Append word rows to content and lesson rows after existing rows. Append recording selections at the end of the words collection. Keep old slots and lesson membership stable. Review any partially filled practice batch affected by the addition. Verify backups and rollback before pinning a new candidate.
 
 If both pilot subsets reach 50 entries, pilot.json contains just the ordered existing IDs for a local learner build. Use a 2,500-row window with this catalog. Keep the attribution files alongside the private prototype. From LanguageLearning run `node scripts/build.mjs --pilot ../LanguageLearningData/vocabulary-work/<run>/pilot.json` and `python3 tests/guided.py`. Restore a standard build with `npm run build`. No frequency data or edit decisions are automatically published.
+
+## Reviewing a list in Studio
+
+Open **Vocabulary review** in the Collections sidebar. On short phones use **Files & backups → Vocabulary review**. This opens a separate page. Import a UTF-8 review or pilot CSV produced by the extraction command. The first visit to Studio needs a connection to cache the app. A list stays in this browser's IndexedDB. A second import creates another copy. Choose **Resume saved work** to reopen an existing list.
+
+Search by spelling, gloss, ID or rank. Filter by matches, flags or decision. **Fill blanks from match** copies a single match's headword, gloss, pronunciation and section without replacing your entries. Verify the sense and pronunciation, including any approximate IPA. A match is a suggestion.
+
+- **Pending** saves an unfinished draft.
+- **Accept** marks a new vocabulary candidate. **Link** associates a verified sense with an existing catalog ID. Both require the vocabulary fields and reviewer.
+- **Defer** and **Reject** require the reviewer's name and a reason in Notes.
+
+**Save & next pending** searches the entire list, clears filters when it advances and wraps at the end. The progress bar counts distinct NFC lowercase headwords across linked and accepted entries in this list. Homographs count once. The counter does not merge lists or languages.
+
+**Export all** includes drafts, decisions and linked IDs. Keep a backup and the corresponding source JSON outside the browser. **Export accepted** includes accepted and linked rows across all filters. Both CSV exports can be imported as new lists. Formula-like cells are escaped for spreadsheets. Closing without saving loses unsaved edits. On a conflicting save from another tab, copy the edits, reload and reapply them to the latest revision.
+
+None of these actions updates the curriculum, learner history, Studio work ZIPs, private audio or remote services. Course integration and distribution still require separate review.

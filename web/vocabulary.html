@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vocabulary review · Bhaasa Studio</title>
+<link rel="stylesheet" href="vocabulary.css">
+<header><div><a href="./">← Bhaasa Studio</a><span>Local workspace</span></div></header>
+<main>
+<h1>Vocabulary review</h1>
+<p>Import a Phase 5A review or pilot CSV. Each import creates a separate copy on this device. Keep the source attribution file with your exports.</p>
+<div class="tools">
+<label>Import CSV<input type="file" id="file" accept=".csv,text/csv" disabled></label>
+<label>Resume saved work<select id="project" disabled><option value="">Choose a list</option></select></label>
+</div>
+<p role="status" id="message">Opening local storage…</p>
+<div hidden id="workspace">
+<div class="summary"><strong id="stats"></strong><progress id="goal" max="500" aria-label="Distinct accepted headwords out of 500"></progress></div>
+<div class="layout">
+<section>
+<h2>Review queue</h2>
+<label>Search words, meanings or IDs<input id="search" type="search"></label>
+<label>Show<select id="filter"><option value="all">All entries</option><option value="matched">Catalog matches</option><option value="new">No match</option><option value="flags">Flagged entries</option></select></label>
+<label><span id="position"></span><select id="queue" size="8"></select></label>
+<div class="actions"><button id="prev">Previous</button><button id="next">Next</button></div>
+<p>Export the complete list to back up all decisions. Accepted exports include linked words. Neither export changes the learner catalog.</p>
+<div class="actions"><button id="backup">Export all</button><button id="approved">Export accepted</button></div>
+</section>
+<form id="editor">
+<div class="card">
+<span id="rank"></span><h2 tabindex="-1" id="term"></h2>
+<div id="flags"></div><p id="match"></p>
+<button type="button" id="fill">Fill blanks from match</button>
+</div>
+<div class="fields">
+<label>Headword<input name="lemma"></label>
+<label>English gloss<input name="english"></label>
+<label>Sense<input name="sense"></label>
+<label>Part of speech<input name="partOfSpeech" placeholder="e.g. noun"></label>
+<label>Section<select name="section"><option value="">Choose section</option></select></label>
+<label>Pronunciation<input name="pronunciation"></label>
+<label class="wide">Example in the target language<textarea name="example"></textarea></label>
+<label class="wide">Notes · reason required to defer or reject<textarea name="notes"></textarea></label>
+<label>Reviewer<input name="reviewer"></label>
+<label>Decision<select name="decision"></select></label>
+<label class="wide" id="linkField">Existing catalog entry<select name="linkedId"></select></label>
+</div>
+<p>Use Pending for drafts. Accept creates a candidate for a new word. Link confirms an existing sense. Complete all vocabulary fields for either decision.</p>
+<div class="actions"><button type="submit">Save</button><button type="submit" class="primary" value="advance">Save &amp; next pending</button><button type="button" id="undo">Discard edits</button></div>
+<p id="feedback" role="status"></p>
+</form>
+</div></div>
+</main>
+<script type="module" src="vocabulary.js"></script>
+</html>
