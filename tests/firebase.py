@@ -35,13 +35,19 @@ with sync_playwright() as p:
         data=request.post_data_json;calls.append({'url':request.url,'body':data})
         if mode['value']=='quota':route.fulfill(status=429,json={'error':{'message':'quota fixture','status':'RESOURCE_EXHAUSTED'}},headers={'Access-Control-Allow-Origin':'*'});return
         content=data['contents'][0]['parts']
-        if mode['value'] in ('practice','asr','ocr','mt'):
+        if mode['value'] in ('practice','asr','ocr','mt','vocabulary'):
             kind=mode['value']
             assert 'gemini-2.5-flash:' in request.url
             assert data['generationConfig']['responseMimeType']==('text/plain' if kind=='mt' else 'application/json')
             assert len(content)==(2 if kind in ('asr','ocr') else 1)
             prompt=content[0]['text']
-            if kind=='practice':
+            if kind=='vocabulary':
+                entry=json.loads(prompt)
+                assert entry=={'language':'French','term':entry['term']}
+                assert entry['term'] in ['mot1','mot2','mot3']
+                text=json.dumps(dict(term=entry['term'],lemma='mot',english='word',sense='unit of speech',
+                    partOfSpeech='noun',section='words',example='Un mot.',pronunciation='mo',decision='accept'))
+            elif kind=='practice':
                 cards=json.loads(prompt.split('\n',1)[1])
                 rows=[dict(id=c['id'],target=c['ml'],answer=c['ml'],english='example',question='Choose',hint='hint',choices=[c['ml'],'A1','B2','C3']) for c in cards]
                 text=json.dumps(rows if valid else [])
@@ -155,9 +161,37 @@ with sync_playwright() as p:
         page.click('#one')
         expect(page.locator('#notice')).to_contain_text('Saved work is protected')
         print('Verified Firebase',kind)
+    mode['value']='vocabulary'
+    page.goto(BASE+'vocabulary.html',timeout=60000)
+    csv='lang,rank,raw,count,form,flags,matchedIds,glosses,lemma,sense,partOfSpeech,section,example,english,pronunciation,decision,reviewer,notes\n'
+    for i in range(1,4):
+        csv+=f'fr,{i},mot{i},10,mot{i},,,,,,,,,,,pending,local reviewer,private notes\n'
+    page.set_input_files('#file',dict(name='fixture.csv',mimeType='text/csv',buffer=csv.encode()))
+    page.click('#assistant summary')
+    count=len(calls)
+    page.fill('[name=english]','keep this')
+    page.click('#suggest')
+    expect(page.locator('#aiStatus')).to_contain_text('Draft ready',timeout=20000)
+    assert len(calls)==count+1
+    assert page.input_value('[name=english]')=='keep this'
+    assert page.input_value('[name=lemma]')=='mot'
+    assert page.input_value('[name=decision]')=='pending'
+    assert page.input_value('[name=notes]')=='private notes'
+    page.click('button[type=submit] >> nth=0')
+    expect(page.locator('#message')).to_contain_text('Saved rank')
+    page.click('#batch')
+    expect(page.locator('#aiStatus')).to_contain_text('2 pending drafts saved',timeout=20000)
+    assert len(calls)==count+3
+    assert page.locator('#approved').is_disabled()
+    page.reload()
+    page.select_option('#project','1')
+    expect(page.locator('[name=lemma]')).to_have_value('mot')
+    expect(page.locator('#origin')).to_contain_text('AI-assisted')
+    page.goto(BASE,timeout=60000)
+    page.click('#connect')
     page.click('#clearFirebase')
     expect(page.locator('#checkResult')).to_contain_text('cleared')
     assert page.evaluate("localStorage.getItem('bhaasa.studio.firebase.web.v1')") is None
     assert not unexpected, unexpected
     assert not errors, errors
-    print('All five Firebase modes passed using intercepted App Check and Gemini responses.')
+    print('All six Firebase modes passed using intercepted App Check and Gemini responses.')

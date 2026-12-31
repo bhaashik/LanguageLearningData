@@ -25,3 +25,12 @@ Search by spelling, gloss, ID or rank. Filter by matches, flags or decision. **F
 **Export all** includes drafts, decisions and linked IDs. Keep a backup and the corresponding source JSON outside the browser. **Export accepted** includes accepted and linked rows across all filters. Both CSV exports can be imported as new lists. Formula-like cells are escaped for spreadsheets. Closing without saving loses unsaved edits. On a conflicting save from another tab, copy the edits, reload and reapply them to the latest revision.
 
 None of these actions updates the curriculum, learner history, Studio work ZIPs, private audio or remote services. Course integration and distribution still require separate review.
+
+## Optional assisted drafting · Phase 5D
+
+In the main Studio, select Firebase AI Logic and save the web settings and text model. Return to Vocabulary review in the same browser and open **Draft with Firebase AI Logic**. Manual review still works offline without Firebase. A draft request needs network access, a working Firebase project and App Check. Model charges may apply.
+
+- **Draft this word** proposes values for empty vocabulary fields on a pending entry. Only the language and original term are sent as vocabulary input. No glossary, reviewer, notes, decisions or other rows are attached. Check that the generated sense agrees with your existing fields. Edit, save or discard the unsaved suggestion.
+- **Draft up to five** takes up to five pending entries with all seven vocabulary fields blank, starting at the selected position in the filtered queue. Review the terms before confirming. Each request runs separately. Valid responses are saved immediately as pending drafts. Stop cancels outstanding work where possible. Already saved rows remain available. Stopping cannot reverse charges for submitted requests. Errors stop the batch without automatic retries.
+- The model cannot set review decisions or reviewer names. Check spelling, pronunciation, meaning, usage and example quality. Keep uncertain entries pending or defer them. Only manually accepted or linked entries appear in accepted exports.
+- Assisted lists include an optional aiModel CSV column so model provenance survives reimport. Earlier CSV inputs are supported. The model label describes the source of a draft, not its accuracy.

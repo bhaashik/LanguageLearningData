@@ -28,9 +28,16 @@
 <form id="editor">
 <div class="card">
 <span id="rank"></span><h2 tabindex="-1" id="term"></h2>
-<div id="flags"></div><p id="match"></p>
+<p id="origin" hidden></p><div id="flags"></div><p id="match"></p>
 <button type="button" id="fill">Fill blanks from match</button>
 </div>
+<details id="assistant">
+<summary>Draft with Firebase AI Logic</summary>
+<p>Uses the text model saved in <a href="./" target="_blank" rel="noopener">Studio settings</a>. Only the term and language are sent after confirmation. Charges may apply.</p>
+<p>One draft fills empty fields for inspection. Batch mode saves up to five blank pending rows from this position in the filtered queue. Verify every suggestion before accepting it.</p>
+<div class="actions"><button type="button" id="suggest">Draft this word</button><button type="button" id="batch">Draft up to five</button><button type="button" id="cancel" hidden>Stop</button></div>
+<p role="status" id="aiStatus"></p>
+</details>
 <div class="fields">
 <label>Headword<input name="lemma"></label>
 <label>English gloss<input name="english"></label>

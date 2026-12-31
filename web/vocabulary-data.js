@@ -1,5 +1,6 @@
 const base='lang rank raw count form flags matchedIds glosses lemma sense partOfSpeech section example english pronunciation decision reviewer notes'.split(' ')
 const fields=[...base,'linkedId']
+const assisted=[...fields,'aiModel']
 export const decisions=['pending','accept','link','defer','reject']
 export const sections=['words','phrases','grammar','constructions','phonetics','script']
 export const accepted=row=>['accept','link'].includes(row.decision)
@@ -41,7 +42,7 @@ function parse(text){
   else if(c==='"'&&!cell)quoted=true
   else if(c==='"')throw Error('Unexpected CSV quote.')
   else cell+=c
-  if(cell.length>8000||row.length>fields.length||rows.length>50001)throw Error('CSV exceeds review limits.')
+  if(cell.length>8000||row.length>assisted.length||rows.length>50001)throw Error('CSV exceeds review limits.')
  }
  return rows
 }
@@ -66,9 +67,10 @@ export function readReview(text,courses){
  })
 }
 function rowsMatch(header){
- return [base,fields].some(keys=>header?.length===keys.length&&keys.every((k,i)=>header[i]===k))
+ return [base,fields,assisted].some(keys=>header?.length===keys.length&&keys.every((k,i)=>header[i]===k))
 }
 export function reviewCSV(rows){
  const quote=s=>'"'+(/^\s*[=+@-]/.test(s)?"'":'')+s.replaceAll('"','""')+'"'
- return '\uFEFF'+[fields,...rows.map(r=>fields.map(k=>r[k]))].map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n'
+ const columns=rows.some(row=>row.aiModel)?assisted:fields
+ return '\uFEFF'+[columns,...rows.map(r=>columns.map(k=>r[k]??''))].map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n'
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 5D · Firebase vocabulary drafts · Unreleased
+
+- Reused Studio’s saved Firebase AI Logic text model and App Check for optional single-word and five-entry drafts. Requests require confirmation and send only the selected term and language as vocabulary input.
+- Preserved manual fields and decisions. Added cancellation, pending-only batch saves, draft provenance in review CSVs and tests with intercepted Firebase responses.
+
 ## Phase 5C · Vocabulary review interface
 
 - Added a separate offline review page for private Malayalam and French CSV lists with search, decision filters, catalog matches, editable fields and a 500-headword counter.

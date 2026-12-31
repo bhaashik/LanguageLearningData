@@ -1,3 +1,5 @@
+import {configuredModel,candidates,suggest} from './vocabulary-ai.js'
+import {vocabularyFields} from './firebase-tasks.js'
 import {readReview,reviewCSV,validate,accepted,sections,decisions} from './vocabulary-data.js'
 
 const $=id=>document.getElementById(id)
@@ -90,7 +92,15 @@ function refresh(current){
  queue.replaceChildren(...visible.map(r=>new Option(r.rank+' · '+r.raw+' · '+r.decision,r.rank)))
  show(visible.find(r=>r.rank===current)||visible[0])
 }
+let draftModel=''
+function provenance(model){
+ draftModel=model||''
+ $('origin').hidden=!model
+ $('origin').textContent=model?'AI-assisted · '+model+' · Check all fields':''
+}
 function show(row){
+ provenance(row?.aiModel)
+ $('aiStatus').textContent=''
  selected=row
  dirty=false
  for(const el of [search,filter])el.disabled=false
@@ -144,9 +154,10 @@ $('fill').onclick=()=>{
 $('undo').onclick=()=>{show(selected);report('Reverted to the last saved values.')}
 form.onsubmit=async e=>{
  e.preventDefault()
+ if(busy)return
  const advance=e.submitter?.value==='advance'
  await run(async()=>{
-  const updated={...selected,...Object.fromEntries(new FormData(form))}
+  const updated={...selected,...Object.fromEntries(new FormData(form)),aiModel:draftModel}
   if(updated.decision!=='link')updated.linkedId=''
   validate(updated)
   const rows=list.rows.map(r=>r===selected?updated:r)
@@ -202,5 +213,67 @@ try{
  })
  for(const record of await store('getAll'))addOption(record)
  project.disabled=$('file').disabled=false
- report('Ready · CSV files and decisions stay in this browser until you export them.')
+ report('Ready · Local review · Firebase drafts require separate confirmation.')
 }catch(e){report('Cannot open local vocabulary storage. '+e.message,true)}
+
+let controller
+$('suggest').onclick=()=>enrich(false)
+$('batch').onclick=()=>enrich(true)
+$('cancel').onclick=()=>controller?.abort()
+function lockDraft(active){
+ busy=active
+ for(const el of document.querySelectorAll('.tools,.layout>section,#editor>:not(#assistant)'))el.inert=active
+ $('suggest').disabled=$('batch').disabled=active
+ $('cancel').hidden=!active
+}
+async function enrich(batch){
+ if(busy||!selected)return
+ const status=$('aiStatus')
+ const current={...selected,...Object.fromEntries(new FormData(form))}
+ if(batch&&dirty){status.textContent='Save or discard current edits before starting a batch.';return}
+ if(!batch&&(selected.decision!=='pending'||current.decision!=='pending'||vocabularyFields.every(k=>current[k].trim()))){
+  status.textContent='Choose a pending word with blank fields.'
+  return
+ }
+ const jobs=batch?candidates(visible,selected):[current]
+ if(jobs.some(r=>r.raw.length>150||/[\r\n]/.test(r.raw))){status.textContent='Skip multiline or oversized terms before requesting drafts.';return}
+ if(!jobs.length){status.textContent='No blank pending entries remain in this view.';return}
+ let model
+ try{model=configuredModel()}catch(e){status.textContent=e.message;return}
+ if(!confirm('Send these '+(selected.lang==='ml'?'Malayalam':'French')+' terms to Firebase AI Logic using '+model+'? Charges may apply.\n'+jobs.map(r=>r.raw).join(' · ')))return
+ controller=new AbortController()
+ const {signal}=controller
+ lockDraft(true)
+ let saved=0,message=''
+ try{
+  for(const row of jobs){
+   status.textContent='Drafting rank '+row.rank+' · '+(saved+1)+' of '+jobs.length
+   if(configuredModel()!==model)throw Error('Firebase settings changed. Start again.')
+   const draft=await suggest(row,model,signal)
+   signal.throwIfAborted()
+   if(!batch){
+    for(const key of vocabularyFields)fields[key].value=draft[key]
+    provenance(model)
+    form.oninput()
+    message='Draft ready. Check the entries, then save or discard your edits.'
+   }else{
+    const record={...list,rows:list.rows.map(r=>r===row?draft:r),current:jobs[0].rank}
+    await store('put',record)
+    list={...record,revision:record.revision+1}
+    saved++
+    signal.throwIfAborted()
+   }
+  }
+ }catch(e){
+  message=signal.aborted?'Stopped.':e.message
+ }finally{
+  if(saved){
+   search.value=''
+   filter.value='pending'
+   refresh(list.current)
+  }
+  lockDraft(false)
+  controller=null
+  status.textContent=(batch?saved+' pending drafts saved. ':'')+message
+ }
+}

@@ -28,3 +28,9 @@ progress{accent-color:#146555;max-width:100%}
 #queue option{padding:6px}
 [hidden]{display:none!important}
 @media(max-width:740px){.layout,.tools,.fields{grid-template-columns:minmax(0,1fr)}#queue{height:48px}main{padding:12px}section,form{padding:14px}}
+#assistant{background:#eef4ec;border-radius:12px;margin-bottom:16px;padding:14px}
+#assistant summary{font-weight:700;cursor:pointer}
+#assistant a{color:#126256}
+#assistant p{margin:10px 0}
+#aiStatus{overflow-wrap:anywhere}
+#cancel{background:#983f32;color:white}
