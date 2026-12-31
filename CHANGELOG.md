@@ -1,6 +1,6 @@
 # Changelog
 
-## Phase 5A · Frequency review · Unreleased
+## Phase 5A · Frequency review
 
 - Added a [reproducible vocabulary review workflow](vocabulary/README.md) for pinned Malayalam and French subtitle frequency lists. It emits private CSV files, provenance and optional 50-word pilot selections using existing IDs.
 - Added tests for normalization, variant flags, malformed counts and spreadsheet safety. Generated lists stay outside Studio and public builds.
