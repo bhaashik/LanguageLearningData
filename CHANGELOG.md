@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 4E · Learner compatibility · Unreleased
+
+- Verified core candidate 1.0.0 against the learner reader, including catalog parity, stable recording targets, offline installation and rollback. The learner compatibility workflow pins Data commit 193118a. No new public package or distribution clearance is included.
+
 ## Phase 4D · Versioned course packages
 
 - Added a deterministic core ZIP and optional language practice and collection audio packages. All share the Studio catalog fingerprint and stable IDs.

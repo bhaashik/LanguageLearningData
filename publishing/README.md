@@ -24,11 +24,11 @@ An editor's review and an archive's approval marker describe their source. Neith
 
 ## Index and validation
 
-`index.json` uses `bhaasa-course-index` schema 1. The numeric release version names an immutable set of files. The content version and fingerprint identify the underlying catalog independently. The minimum reader capability is `courseReader: 1`. No current learner application version is assumed to implement this interface.
+`index.json` uses `bhaasa-course-index` schema 1. The numeric release version names an immutable set of files. The content version and fingerprint identify the underlying catalog independently. The minimum reader capability is `courseReader: 1`. The Phase 4E learner integration reads the core only. It pins the v1.0.0 candidate index for local testing.
 
 Each ZIP includes a `bhaasa-course-pack` manifest with filenames, byte counts, SHA-256 digests, counts, source provenance, language IDs and locales, review status and exact core dependency for supplemental packages. Each index record includes the complete ZIP digest and length. Files use ZIP STORE. The verifier checks the exact inventory against the current source checkout, rebuilds canonical bytes and rejects additional or modified files. Reproduce historic packs from their tagged source.
 
-For Phase 4E, pin the index digest in the learner build, verify schema and reader support, verify each package and dependency before installation, then switch versions atomically. A checksum from the same untrusted download cannot establish authenticity. Never install an authoring backup or a local candidate through the update channel.
+For each future learner release, pin the index digest in the learner build, verify schema and reader support, verify each package and dependency before installation, then switch versions atomically. A checksum from the same untrusted download cannot establish authenticity. Never install an authoring backup or a local candidate through the update channel.
 
 ## Public release procedure
 
