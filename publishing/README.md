@@ -24,7 +24,7 @@ An editor's review and an archive's approval marker describe their source. Neith
 
 ## Index and validation
 
-`index.json` uses `bhaasa-course-index` schema 1. The numeric release version names an immutable set of files. The content version and fingerprint identify the underlying catalog independently. The minimum reader capability is `courseReader: 1`. The Phase 4E learner integration reads the core only. It pins the v1.0.0 candidate index for local testing.
+`index.json` uses `bhaasa-course-index` schema 1. The numeric release version names an immutable set of files. The content version and fingerprint identify the underlying catalog independently. The minimum reader capability is `courseReader: 1`. The learner pins the core-only v1.0.0 candidate index for local testing. Phase 4F also accepts optional reviewed practice ZIPs from a separately pinned release. Install the matching index, core and chosen practice ZIPs together in Progress → Course data. The learner verifies the core dependency and batch order before changing the active course.
 
 Each ZIP includes a `bhaasa-course-pack` manifest with filenames, byte counts, SHA-256 digests, counts, source provenance, language IDs and locales, review status and exact core dependency for supplemental packages. Each index record includes the complete ZIP digest and length. Files use ZIP STORE. The verifier checks the exact inventory against the current source checkout, rebuilds canonical bytes and rejects additional or modified files. Reproduce historic packs from their tagged source.
 
