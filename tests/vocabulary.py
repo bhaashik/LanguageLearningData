@@ -22,6 +22,7 @@ with sync_playwright() as pw:
     expect(p.locator('#file')).to_be_enabled()
     p.context.set_offline(True)
     p.reload()
+    expect(p.locator('#file')).to_be_enabled(timeout=30000)
     for number,lang in enumerate(['ml','fr'],1):
         if folder:
             source=Path(folder)/(lang+'-review.csv')

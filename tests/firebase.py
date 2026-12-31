@@ -163,10 +163,12 @@ with sync_playwright() as p:
         print('Verified Firebase',kind)
     mode['value']='vocabulary'
     page.goto(BASE+'vocabulary.html',timeout=60000)
+    expect(page.locator('#file')).to_be_enabled(timeout=30000)
     csv='lang,rank,raw,count,form,flags,matchedIds,glosses,lemma,sense,partOfSpeech,section,example,english,pronunciation,decision,reviewer,notes\n'
     for i in range(1,4):
         csv+=f'fr,{i},mot{i},10,mot{i},,,,,,,,,,,pending,local reviewer,private notes\n'
     page.set_input_files('#file',dict(name='fixture.csv',mimeType='text/csv',buffer=csv.encode()))
+    expect(page.locator('#queue option')).to_have_count(3,timeout=15000)
     page.click('#assistant summary')
     count=len(calls)
     page.fill('[name=english]','keep this')
