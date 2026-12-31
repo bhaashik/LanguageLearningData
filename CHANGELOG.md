@@ -1,6 +1,6 @@
 # Changelog
 
-## Phase 4G · Approved course audio · Unreleased
+## Phase 4G · Approved course audio
 
 - Documented private handoff to the learner and exercised all 11 collection formats with synthetic approved clips. Existing public release restrictions and BhaasaAudio publishing remain unchanged.
 
