@@ -1,6 +1,6 @@
 # Changelog
 
-## Phase 5C · Vocabulary review interface · Unreleased
+## Phase 5C · Vocabulary review interface
 
 - Added a separate offline review page for private Malayalam and French CSV lists with search, decision filters, catalog matches, editable fields and a 500-headword counter.
 - Added local list storage, conflicting-save detection, draft protection, complete CSV backups and accepted-only exports. No automatic learner catalog changes.
