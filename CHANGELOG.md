@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 4G · Approved course audio · Unreleased
+
+- Documented private handoff to the learner and exercised all 11 collection formats with synthetic approved clips. Existing public release restrictions and BhaasaAudio publishing remain unchanged.
+
 ## Phase 4F · Reviewed practice
 
 - Tested the existing practice package format against the learner with synthetic reviewed sets in both languages. The original core candidate remains unchanged. No practice content has been published.
