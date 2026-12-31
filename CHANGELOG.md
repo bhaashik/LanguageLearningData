@@ -1,10 +1,10 @@
 # Changelog
 
-## Phase 4F · Reviewed practice · Unreleased
+## Phase 4F · Reviewed practice
 
 - Tested the existing practice package format against the learner with synthetic reviewed sets in both languages. The original core candidate remains unchanged. No practice content has been published.
 
-## Phase 4E · Learner compatibility · Unreleased
+## Phase 4E · Learner compatibility
 
 - Verified core candidate 1.0.0 against the learner reader, including catalog parity, stable recording targets, offline installation and rollback. The learner compatibility workflow pins Data commit 193118a. No new public package or distribution clearance is included.
 
