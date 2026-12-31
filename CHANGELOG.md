@@ -1,6 +1,6 @@
 # Changelog
 
-## Phase 5E · Approved vocabulary import · Unreleased
+## Phase 5E · Approved vocabulary import
 
 - Build a verified private core from approved vocabulary CSVs. Reuse linked IDs, append lessons and recording selections, and optionally check continuity against a previous private release. Keep editorial metadata, private recordings and source CSVs out of the package.
 
