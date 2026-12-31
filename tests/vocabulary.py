@@ -7,7 +7,7 @@ url=os.getenv('STUDIO_URL','http://127.0.0.1:4367/')
 folder=os.getenv('REVIEW_DIR')
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=os.getenv('STUDIO_BROWSER','/usr/bin/chromium'))
-    t=b.new_page()
+    t=b.new_context().new_page()
     t.set_default_timeout(12000)
     errors=[]
     t.on('pageerror',lambda e:errors.append(str(e)))
