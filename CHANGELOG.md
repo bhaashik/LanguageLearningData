@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 6D · Guided checkpoint compatibility · Unreleased
+
+- Added Malayalam and French import tests to verify that appending vocabulary preserves earlier lesson IDs and checkpoint boundaries, including short lessons. The course format is unchanged.
+
 ## Phase 5F · Private vocabulary practice and speech
 
 - Build a separate Studio from accepted CSVs. New vocabulary filters practice batches and recording slots for existing manual and AI tools.

@@ -17,6 +17,15 @@ for(const lang of ['ml','fr']){
   sense:'rain protection',pronunciation:lang==='fr'?'paʁaplyi':'kuṭa',decision:'accept',reviewer:secret,notes:secret,aiModel:secret}
  const link={...row,decision:'link',rank:'2',matchedIds:existing.id,linkedId:existing.id,raw:existing.ml,form:existing.ml.normalize().toLowerCase()}
  const csv=reviewCSV([row,link])
+ // A partial lesson must keep its checkpoint ID when later CSVs are appended.
+ const more=sources[lang].items.filter(i=>i.kind==='word'&&i.id!==existing.id).slice(0,6)
+ const appendix=reviewCSV(more.map((i,n)=>({...link,rank:String(n+3),raw:i.ml,
+  form:i.ml.normalize().toLowerCase(),linkedId:i.id,matchedIds:i.id})))
+ const original=extend([csv],version).source[lang].lessons
+ const expanded=extend([csv,appendix],'1.2.0').source[lang].lessons
+ assert.deepEqual(expanded.slice(0,original.length),original)
+ assert.deepEqual(expanded.slice(-2).map(l=>l.items.length),[5,1])
+ assert.equal(new Set(expanded.map(l=>l.id)).size,expanded.length)
  files.push(csv)
  for(const change of [{decision:'pending'},{decision:'reject'},{reviewer:''},{example:'<b>unsafe</b>'},{decision:'link',linkedId:'stale'}])
   assert.throws(()=>extend([reviewCSV([{...row,...change}])],version))
