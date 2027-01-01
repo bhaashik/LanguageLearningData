@@ -1,6 +1,6 @@
 # Changelog
 
-## Phase 6E · Linked vocabulary review compatibility · Unreleased
+## Phase 6E · Linked vocabulary review compatibility
 
 - Added tests for lessons built entirely from existing vocabulary. Linked words keep the same review IDs and recording slots in both languages.
 
