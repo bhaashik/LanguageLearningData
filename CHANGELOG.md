@@ -1,6 +1,6 @@
 # Changelog
 
-## Phase 5F · Private vocabulary practice and speech · Unreleased
+## Phase 5F · Private vocabulary practice and speech
 
 - Build a separate Studio from accepted CSVs. New vocabulary filters practice batches and recording slots for existing manual and AI tools.
 - Package reviewed practice and approved WAV exports against the candidate catalog. Keep drafts, reviewer metadata and private Studio builds out of Pages.
