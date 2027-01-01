@@ -165,3 +165,9 @@ Open http://127.0.0.1:8791/ and choose a language, Practice or Audio, then **New
     node vocabulary/import.mjs build 1.1.0 ml.csv fr.csv --supplements work.zip ml-words-approved.zip
 
 Practice must match the Studio fingerprint. Audio must match the collection, text, item and voice slots. Pin the final index digest in the learner as for a private core. The earlier Studio command prints the core-only digest. Keep vocabulary-work local and never serve the parent directory.
+
+### Continuous lesson timelines
+
+Select Malayalam or French, then **Files & backups → Lesson timeline**. The ZIP contains only `timeline.json`. Treat private course text as private. Each `bhaasa-timeline-v1` index includes the catalog fingerprint, ordered entries keyed by lesson and item, optional comparisons keyed by language or script, and cue descriptions. Insert matching comparisons after the lesson title. Cue durations are determined at playback except for explicit pauses. This export contains neither recordings nor rendered video.
+
+Keep `web/timeline.js` synchronized with the standalone learner copy. Test both catalogs and appended lessons before changing the contract.

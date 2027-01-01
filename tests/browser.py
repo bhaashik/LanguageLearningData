@@ -11,6 +11,7 @@ with sync_playwright() as p:
  response=t.goto(url,wait_until='networkidle',timeout=60000)
  assert response.ok and t.url==url, (response.status,t.url)
 
+ t.wait_for_function("typeof document.getElementById('record').onclick==='function'")
  t.click('#record')
  t.wait_for_selector('#stopRecording')
  t.wait_for_timeout(700)
@@ -70,5 +71,13 @@ with sync_playwright() as p:
  t.context.set_offline(True)
  t.reload()
  t.wait_for_selector('#status:text("Reviewed")')
+ import json,zipfile
+ t.evaluate("document.querySelector('#files').open=true")
+ with t.expect_download() as export:
+  t.click('#timeline')
+ with zipfile.ZipFile(export.value.path()) as bundle:
+  assert bundle.namelist()==['timeline.json']
+  course=json.loads(bundle.read('timeline.json'))
+  assert course['lang']=='ml' and course['entries'][0]['comparisons']['deva']
  assert not errors, errors
  print('Studio browser checks passed')

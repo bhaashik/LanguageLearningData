@@ -1,3 +1,4 @@
+import {productionIndex} from './timeline.js'
 import {identity,compatible} from './compatibility.js'
 import {waveform,monitor} from './waveform.js'
 import {reviewTask} from './review.js'
@@ -607,6 +608,7 @@ async function exportWork(list,bhaasa=false){
  download(entries,bhaasa?'bhaasa-audio-'+language:'bhaasa-work')
 }
 $('individual').onclick=()=>exportWork([current])
+$('timeline').onclick=()=>download([{name:'timeline.json',data:bytes(productionIndex(data.courses[lang],lang,workIdentity.fingerprint))}],'timeline-'+lang)
 $('manifest').onclick=async()=>{
  const list=jobs
  const records=await Promise.all(list.map(async t=>({

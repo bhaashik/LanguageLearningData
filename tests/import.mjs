@@ -89,3 +89,14 @@ const enriched=await build(version,[backup(true),audio],candidate)
 assert.deepEqual((await verify(enriched,candidate)).packages.map(p=>p.kind),['core','practice','audio'])
 for(const bytes of enriched.values())assert(!bytes.includes(secret))
 if(process.env.FIXTURE_DIR)for(const [name,bytes] of enriched)await writeFile(process.env.FIXTURE_DIR+'/'+name,bytes)
+
+import {productionIndex} from '../web/timeline.js'
+for(const lang of ['ml','fr']){
+ const course=candidate.courses[lang]
+ const {entries}=productionIndex(course,lang,fingerprint)
+ assert.deepEqual(entries.map(e=>e.itemId),course.lessons.flatMap(l=>l.items))
+ assert.equal(new Set(entries.map(e=>e.id)).size,entries.length)
+ assert(entries[0].comparisons.deva)
+ assert(!JSON.stringify(entries).includes(secret))
+ assert.equal(entries.at(-1).cues.at(-1).kind,'Repeat')
+}

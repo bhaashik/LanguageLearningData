@@ -1,5 +1,9 @@
 # Changelog
 
+## Phases 7A–7C · Continuous course pilot · Unreleased
+
+- Export a lesson timeline ZIP for the selected language from Files & backups. Include stable cue references and optional comparisons, excluding personal data and audio.
+
 ## Phase 6E · Linked vocabulary review compatibility
 
 - Added tests for lessons built entirely from existing vocabulary. Linked words keep the same review IDs and recording slots in both languages.
