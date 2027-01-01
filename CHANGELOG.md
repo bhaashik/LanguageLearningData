@@ -1,6 +1,6 @@
 # Changelog
 
-## Phase 6D · Guided checkpoint compatibility · Unreleased
+## Phase 6D · Guided checkpoint compatibility
 
 - Added Malayalam and French import tests to verify that appending vocabulary preserves earlier lesson IDs and checkpoint boundaries, including short lessons. The course format is unchanged.
 
