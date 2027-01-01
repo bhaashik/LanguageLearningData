@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Course production · Bhaasa Studio</title>
+<link rel="stylesheet" href="production.css">
+<header><a href="./">← Data Studio</a><span id="saved"></span></header>
+<main>
+<h1>Course production</h1>
+<p>Prepare a listening course. Edit the narration, fill gaps in the audio and review each line.</p>
+<p role="status" id="status">Loading course…</p>
+<div class="layout">
+<aside>
+<h2>Course setup</h2>
+<label>Course<select id="lang"><option value="ml">Malayalam</option><option value="fr">French</option></select></label>
+<label>Lesson<select id="lesson"></select></label>
+<div class="pair"><label>Target voice<select id="target"></select></label><label>English voice<select id="english"></select></label></div>
+<label>Recall pause in seconds<select id="pause"><option>2</option><option selected>4</option><option>6</option><option>10</option></select></label>
+<details><summary>Familiar languages and scripts</summary><div id="known"></div>
+<p>Include matching comparisons after lesson titles.</p></details>
+<hr>
+<h2>Approved recordings</h2>
+<label>Collection<select id="collection"></select></label>
+<label>Add approved ZIP<input id="pack" type="file" accept=".zip"></label>
+<p id="imports"></p>
+<p>Use Review &amp; export in the recording studio. Imported takes stay in this tab.</p>
+<hr>
+<label>Work on<select id="scope"><option value="lesson">Selected lesson</option><option value="all">Entire course</option></select></label>
+<button id="export">Download production script</button>
+<p>JSON with cue references and review status. No recordings or credentials.</p>
+</aside>
+<section>
+<div class="panel">
+<h2 id="title"></h2>
+<p id="coverage"></p>
+<progress id="progress" aria-label="Reviewed or approved audio"></progress>
+<div class="tools"><button id="preview" class="primary">Preview</button><button id="stop" disabled>Stop</button><button id="generate">Generate missing audio</button></div>
+<p id="now" aria-live="polite"></p>
+<p>Preview plays imported and draft audio, with timed text for gaps. Generation uses the saved Firebase AI Logic settings and may incur charges.</p>
+</div>
+<div class="tools"><h2>Script</h2><label><input type="checkbox" id="gaps"> Missing audio only</label></div>
+<div id="rows"></div>
+</section>
+</div>
+</main>
+<script type="module" src="production-ui.js"></script>
+</html>

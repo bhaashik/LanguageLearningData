@@ -171,3 +171,16 @@ Practice must match the Studio fingerprint. Audio must match the collection, tex
 Select Malayalam or French, then **Files & backups → Lesson timeline**. The ZIP contains only `timeline.json`. Treat private course text as private. Each `bhaasa-timeline-v1` index includes the catalog fingerprint, ordered entries keyed by lesson and item, optional comparisons keyed by language or script, and cue descriptions. Insert matching comparisons after the lesson title. Cue durations are determined at playback except for explicit pauses. This export contains neither recordings nor rendered video.
 
 Keep `web/timeline.js` synchronized with the standalone learner copy. Test both catalogs and appended lessons before changing the contract.
+
+### Course production
+
+Open **Course production** in Studio or load `production.html` on the same origin. On short phone screens the link is under **Files & backups**.
+
+1. Choose Malayalam or French and a lesson. Set target and English voices, recall pause and optional comparisons. **Edit** changes English narration in this production only. Restore the supplied line with **Reset to original**.
+2. Choose a collection and load its approved ZIP. Imported clips stay in the tab and take precedence over generated drafts. Reload the ZIP after reopening the workspace. **Record or generate** opens the matching recording slot when available. Review new recordings there and bring them back using the approved ZIP.
+3. Preview individual lines, the selected lesson or the entire course. Missing audio appears as timed text. **Missing audio only** filters the list. The scope selector controls preview, generation and export.
+4. To generate missing lines, save Firebase AI Logic settings in Studio first. Review the line and character counts before confirming. Each unique missing line for that voice is sent to Firebase. Use only authorized material. Generation runs sequentially while the tab is open. Stop or close the tab to interrupt it. Requests already sent may still incur charges. Select **Generate missing audio** again to continue. Use one generation tab at a time.
+5. Preview drafts and mark them reviewed. The original and repeat share a take. Changing the text or voice selects a different take. Settings and generated audio are local to this browser, course fingerprint and language. Existing Studio recordings and work backups remain separate.
+6. **Download production script** saves the ordered `bhaasa-production-v1` JSON, including text, voice settings, pauses, recording references and status. It contains no audio bytes or credentials. Keep private scripts local. This is a production handoff, not a backup, a learner installation package or a rendered audio file.
+
+Run `node build.mjs`, `node test.mjs` and `python3 tests/production.py` with Chromium and Playwright. The browser test uses simulated speech and a temporary local server.

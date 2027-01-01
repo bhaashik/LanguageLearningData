@@ -1,3 +1,4 @@
+import './tests/production.mjs'
 import './tests/import.mjs'
 import './tests/vocabulary.mjs'
 import './tests/packages.mjs'

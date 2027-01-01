@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 7D · Course production · Unreleased
+
+- Prepare multilingual lessons or the full course with editable English narration, familiar-language comparisons, voice choices and timed recall. Preview scripts and export cue references and review status as JSON.
+- Match approved ZIPs, open recording slots directly and generate missing lines with Firebase AI Logic. Store drafts separately and reuse completed takes when resuming.
+
 ## Phases 7A–7C · Continuous course pilot · Unreleased
 
 - Export a lesson timeline ZIP for the selected language from Files & backups. Include stable cue references and optional comparisons, excluding personal data and audio.

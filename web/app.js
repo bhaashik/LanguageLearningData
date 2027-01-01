@@ -43,7 +43,8 @@ const modes=['practice','audio','asr','ocr','mt']
 const all=new Map()
 for(const id in data.plans)for(const mode of modes)for(const task of units(data,...id.split("-"),mode))all.set(task.key,task)
 await new Promise(resolve=>{const cursor=store().openCursor();cursor.onsuccess=()=>{const c=cursor.result;if(!c)return resolve();if(c.value.reviewed)reviewed.add(c.key);c.continue()}})
-const initial=Object.hasOwn(data.plans,location.hash.slice(1))?location.hash.slice(1):'ml-words'
+const [requested,params]=location.hash.slice(1).split('?')
+const initial=Object.hasOwn(data.plans,requested)?requested:'ml-words'
 let [lang,section]=initial.split('-')
 $('lang').value=lang
 let audio=true,index=0,jobs,current,record,timer
@@ -138,6 +139,7 @@ window.onbeforeunload=e=>{
  if(pendingWrites||recording||takes.size){e.preventDefault();e.returnValue=true}
 }
 function render(reset=true){
+ for(const id of ['production','productionSmall'])$(id).href='production.html#'+lang
  const collectionId=lang+'-'+section
  $('approvalLink').hidden=!audio
  $('approvalLink').href='sounds.html#'+collectionId
@@ -878,6 +880,8 @@ document.addEventListener('keydown',e=>{
 })
 let speech
 render()
+const slot=new URLSearchParams(params).get('slot')
+if(slot&&jobs.some(t=>t.key===slot))jump(slot)
 speech=await speechQueue({
  prefix,read:key=>request(store().get(prefix+key)),commit,jump,pause,notify,
  view:()=>({audio,current,jobs,takes}),
