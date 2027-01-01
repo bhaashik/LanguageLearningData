@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 6E · Linked vocabulary review compatibility · Unreleased
+
+- Added tests for lessons built entirely from existing vocabulary. Linked words keep the same review IDs and recording slots in both languages.
+
 ## Phase 6D · Guided checkpoint compatibility
 
 - Added Malayalam and French import tests to verify that appending vocabulary preserves earlier lesson IDs and checkpoint boundaries, including short lessons. The course format is unchanged.

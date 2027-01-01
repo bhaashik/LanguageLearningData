@@ -21,6 +21,12 @@ for(const lang of ['ml','fr']){
  const more=sources[lang].items.filter(i=>i.kind==='word'&&i.id!==existing.id).slice(0,6)
  const appendix=reviewCSV(more.map((i,n)=>({...link,rank:String(n+3),raw:i.ml,
   form:i.ml.normalize().toLowerCase(),linkedId:i.id,matchedIds:i.id})))
+ // A lesson composed entirely of links must reuse the existing review keys.
+ const linked=extend([appendix],version)
+ assert.deepEqual(linked.source[lang].items,sources[lang].items)
+ assert.deepEqual(linked.source[lang].lessons.slice(-2).flatMap(l=>l.items),more.map(i=>i.id))
+ assert.deepEqual(linked.source.recordings,sources.recordings)
+ assert.equal(linked.summary[0].newRecordingSlots,0)
  const original=extend([csv],version).source[lang].lessons
  const expanded=extend([csv,appendix],'1.2.0').source[lang].lessons
  assert.deepEqual(expanded.slice(0,original.length),original)
