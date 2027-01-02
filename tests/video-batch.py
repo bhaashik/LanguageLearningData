@@ -1,5 +1,5 @@
 """Exercise real video encoding in a disposable browser sandbox folder."""
-import shutil
+import os,shutil
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from threading import Thread
 from playwright.sync_api import sync_playwright
@@ -7,9 +7,9 @@ from playwright.sync_api import sync_playwright
 server=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)
 Thread(target=server.serve_forever,daemon=True).start()
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(executable_path=shutil.which('chromium'))
+    browser=pw.chromium.launch(executable_path=os.getenv('STUDIO_BROWSER') or shutil.which('chromium'))
     page=browser.new_page()
-    page.goto(f'http://127.0.0.1:{server.server_port}/docs/production.html')
+    page.goto(os.getenv('STUDIO_URL',f'http://127.0.0.1:{server.server_port}/docs/')+'production.html')
     page.wait_for_selector('#rows article')
     page.select_option('#scope','all')
     assert page.is_visible('#batch') and page.is_disabled('#batch')
@@ -22,7 +22,7 @@ with sync_playwright() as pw:
         const control=new AbortController()
         try{
           const result=await batchVideos({lang:'fr'},rows,()=>({status,blob:new Blob()}),dir,
-            control.signal,i=>{if(cancel&&i===2)control.abort()},undefined,async()=>new Uint8Array(48000))
+            control.signal,i=>{if(cancel&&i===2)control.abort()},undefined,async()=>new Uint8Array(96000))
           if(result.done!==2||cancel||status==='draft')throw Error('Unexpected completion')
         }catch(e){
           if(status==='draft'&&e.message.includes('Review all'))return

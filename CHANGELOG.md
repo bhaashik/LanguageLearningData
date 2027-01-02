@@ -1,6 +1,6 @@
 # Changelog
 
-## Phase 7I · Course video batches · Unreleased
+## Phase 7I · Course video batches
 
 - Render reviewed lessons sequentially into a new local folder with an ordered playlist. Keep finished videos when interrupted and flag timing differences at completion.
 

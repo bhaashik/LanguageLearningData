@@ -79,3 +79,5 @@ jobs:
         run: bash tests/pages.sh approval
       - name: Verify local vocabulary review with synthetic rows
         run: bash tests/pages.sh vocabulary
+      - name: Verify course video batches in disposable browser storage
+        run: bash tests/pages.sh video-batch
