@@ -223,3 +223,9 @@ Select **Entire course** in Course production. Once every spoken line is reviewe
 Keep the tab visible and allow the full listening time. Studio renders one lesson at a time, independent of the combined audio ZIP limit. The individual lesson limit still applies. Stop retains finished files and their playlist. A new run starts from lesson one in another folder. Browsers without folder access can still offer individual lesson downloads.
 
 Run `python3 tests/video-batch.py` after building to test two short lessons and interruption in Chromium's temporary storage.
+
+### Resume a batch
+
+For batches started with Phase 7J or later, choose **Entire course → Resume from batch folder**. Restore the original course settings and reimport any approved ZIPs used in the original session. Select the generated subfolder containing `bhaasa-batch.json`. Keep the tab visible. Studio checks the inputs and finished videos, skips verified lessons and restarts the interrupted lesson from its beginning. Selecting a finished batch skips all lessons.
+
+The local checkpoint contains a course and narration checksum, video filenames, lesson titles, file checksums and timing flags. It contains no audio, credentials or folder permissions. Keep it with the playlist and videos. Changed inputs, conflicting files or an older folder without a checkpoint require restoring the originals or starting a new export in a separate folder. If capture finished before a playlist update, Studio can rebuild the missing playlist entry from the verified video.

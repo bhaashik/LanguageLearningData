@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 7J · Resume course video batches · Unreleased
+
+- Resume a stopped export from its original folder. Verify the course, narration and finished videos before continuing. Carry forward timing warnings and keep verified videos intact. Older folders without checkpoints remain untouched.
+
 ## Phase 7I · Course video batches
 
 - Render reviewed lessons sequentially into a new local folder with an ordered playlist. Keep finished videos when interrupted and flag timing differences at completion.

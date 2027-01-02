@@ -115,9 +115,9 @@ function render(keepDownloads=false){
  $('prepare').disabled=ready!==speech.length
  $('batch-panel').hidden=$('scope').value!=='all'
  const supported=videoType()&&window.showDirectoryPicker
- $('batch').disabled=!supported||ready!==speech.length
+ $('resume').disabled=$('batch').disabled=!supported||ready!==speech.length
  $('batch-note').textContent=supported?
-  'Save one video per lesson and a playlist in a new subfolder. Keep this tab visible throughout playback. Stop keeps completed videos.':
+  'Save one video per lesson and a playlist in a new subfolder. Keep this tab visible throughout playback. Stop keeps completed videos. To resume, select the generated subfolder with bhaasa-batch.json and use the same recordings and settings.':
   'Folder export requires a desktop browser with folder access and video recording, such as Chrome or Edge.'
  $('requirement').textContent=ready===speech.length?'Includes reviewed and approved audio. Keep private material local.':'Complete all spoken cues and review every draft to enable audio export.'
  $('imports').textContent=approved.size+' approved clips loaded across courses'
@@ -285,29 +285,37 @@ function downloadFile(file,label){
  $('downloads').append(link)
  return link.href
 }
-$('batch').onclick=run(async()=>{
+$('batch').onclick=run(()=>exportVideos(false))
+$('resume').onclick=run(()=>exportVideos(true))
+async function exportVideos(resume){
  let folder,result
- const name='Bhaasa-'+base.lang+'-'+crypto.randomUUID()
+ let name='Bhaasa-'+base.lang+'-'+crypto.randomUUID()
  try{
   await busy(async signal=>{
    const parent=await window.showDirectoryPicker({mode:'readwrite'})
    signal.throwIfAborted()
-   folder=await parent.getDirectoryHandle(name,{create:true})
-   result=await batchVideos(base,selected(),source,folder,signal,(i,count,title,percent)=>{
-    const label='Lesson '+i+' / '+count+' · '+title+' · '+percent+'%'
-    $('now').textContent=label
-    $('batch-note').textContent=label
-   })
+   folder=resume?parent:await parent.getDirectoryHandle(name,{create:true})
+   name=folder.name
+   $('batch-note').textContent='Checking narration and completed files…'
+   const start=async lock=>{
+    if(!lock)throw Error('A video batch is already running in another tab.')
+    result=await batchVideos(base,selected(),source,folder,signal,(i,count,title,percent)=>{
+     const label='Lesson '+i+' / '+count+' · '+title+' · '+percent+'%'
+     $('now').textContent=label
+     $('batch-note').textContent=label
+    },undefined,undefined,resume)
+   }
+   await navigator.locks.request('bhaasa-video-export',{ifAvailable:true},start)
   })
  }catch(error){
   if(error.name==='AbortError'&&!folder)return
   throw Error(error.message+(folder?' Check completed files in '+name+'.':''))
  }
  if(!folder)return
- const summary=result?'Saved '+result.done+' videos and playlist in ':'Stopped. Find completed files in '
+ const summary=result?'Kept '+result.skipped+' and rendered '+(result.done-result.skipped)+' videos in ':'Stopped. Find completed files in '
  const warning=result?.warnings.length?' Check timing in '+result.warnings.join(', ')+'.':''
  status(summary+name+'.'+warning)
-})
+}
 $('prepare').onclick=run(async()=>{
  let output
  await busy(async signal=>{
