@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 7H · Lesson video export · Unreleased
+
+- Render a reviewed lesson locally as a 720p video with synchronized captions, pronunciation guides and recall prompts. Preview, cancel, retry and download in Course production. Audio ZIPs and learner data remain unchanged.
+
 ## Phase 7G · Synchronized lesson text · Unreleased
 
 - Include one WebVTT caption file per lesson and optional romanization, IPA, pronunciation and Devanagari fields in the chapter index. Keep audio timing and existing chapter references intact.

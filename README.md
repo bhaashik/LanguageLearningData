@@ -207,3 +207,11 @@ With alternating voices the first and third plays use the selected target voice,
 ### Captions and visual guides
 
 The audio ZIP includes one UTF-8 WebVTT file per WAV, with the same base name. Choose it as a subtitle track in a compatible player. Caption times use the actual decoded sample offsets, rounded to milliseconds. Pauses include their recall prompt. The text follows the edited production script, so verify that recorded speech matches the script before distribution. The chapter index also carries available pronunciation fields for offline presentation. No extra speech requests are made.
+
+### Lesson videos
+
+In **Course production**, choose **Selected lesson**, review every spoken line and select **Prepare audio export → Render lesson video**. Keep the tab visible until the preview appears. Rendering runs locally in real time and takes about as long as listening to the lesson. **Stop** cancels rendering and keeps the prepared audio available. Preview and download before changing settings.
+
+Videos contain the reviewed audio mix, 1280 × 720 slides, visible cue text, available pronunciation guides and recall pauses. A translation appears alongside its prompt once both have been heard. Companion VTT files remain in the audio ZIP. Studio uses WebM with VP8 and Opus when supported and otherwise tries MP4. Browser support and seeking vary. A busy device can stretch real-time capture. Check timing before sharing, especially if Studio reports a discrepancy. No screen or microphone capture, uploads or extra AI calls are required. Treat each exported video as a copy of the included recordings.
+
+Run `node tests/video.mjs` and `python3 tests/production.py` after building. Set `EXPORT_TEST_VIDEO` to keep the test video.

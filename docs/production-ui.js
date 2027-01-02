@@ -1,3 +1,4 @@
+import {renderVideo,videoType} from './video.js'
 import {renderCourse} from './course-audio.js'
 import {identity} from './compatibility.js'
 import {backgrounds,practiceControls,practiceSettings} from './timeline.js'
@@ -99,8 +100,8 @@ function button(parent,title,fn){
 function selected(){
  return $('scope').value==='all'?rows:rows.filter(r=>r.lessonId===$('lesson').value)
 }
-function render(){
- clearDownloads()
+function render(keepDownloads=false){
+ if(keepDownloads!==true)clearDownloads()
  rows=assemble(base,prefs)
  const batch=selected(),speech=batch.filter(r=>!r.seconds)
  const ready=speech.filter(r=>['approved','reviewed'].includes(source(r)?.status)).length
@@ -175,7 +176,7 @@ function lock(on){
  $('stop').disabled=!on
  $('rows').inert=on
 }
-async function busy(fn){
+async function busy(fn,keepDownloads=false){
  if(controller)return
  controller=new AbortController()
  const {signal}=controller
@@ -191,7 +192,7 @@ async function busy(fn){
   lock(false)
   showPractice(prefs)
   $('now').textContent=''
-  render()
+  render(keepDownloads)
  }
 }
 function play(row,signal){
@@ -265,6 +266,7 @@ $('pack').onchange=run(async()=>{
 const urls=[]
 function clearDownloads(){
  $('downloads').querySelector('audio')?.pause()
+ $('downloads').querySelector('video')?.pause()
  $('downloads').replaceChildren()
  urls.splice(0).forEach(url=>URL.revokeObjectURL(url))
 }
@@ -293,6 +295,35 @@ $('prepare').onclick=run(async()=>{
   audio.controls=true
   audio.src=downloadFile(file,'Download WAV')
   $('downloads').append(audio)
+  if(videoType()){
+   const track=index.tracks[0]
+   const info=node('p','720p · Keep this tab visible for about '+Math.ceil(track.samples/24000)+' seconds. Use Stop to cancel.')
+   $('downloads').append(info)
+   button($('downloads'),'Render lesson video',async()=>{
+    audio.pause()
+    let result
+    await busy(async signal=>{
+     result=await renderVideo(wav,track,signal,n=>{
+      info.textContent='Rendering video · '+n+'% · Keep this tab visible.'
+      $('now').textContent=info.textContent
+     })
+    },true).finally(()=>{info.textContent='720p · Keep this tab visible during rendering.'})
+    if(!result)return
+    info.nextElementSibling.remove()
+    info.remove()
+    const video=document.createElement('video')
+    video.controls=true
+    video.playsInline=true
+    const {blob,drift}=result
+    const ext=blob.type.split('/')[1]
+    video.src=downloadFile(new File([blob],stem+'.'+ext,{type:blob.type}),'Download video · '+ext.toUpperCase())
+    $('downloads').append(video)
+    if(drift>0.5){
+     video.after(node('p','Timing varied by about '+drift.toFixed(1)+' s during capture. Check playback and retry with other apps closed if needed.'))
+    }
+    status('Video ready. Download before changing the selection.')
+   })
+  }else $('downloads').append(node('p','Video export unavailable. Try a current Chromium browser.'))
   if(navigator.share&&navigator.canShare?.({files:[file]})){
    button($('downloads'),'Share / open with…',async()=>{
     try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')throw e}

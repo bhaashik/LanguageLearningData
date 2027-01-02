@@ -34,3 +34,6 @@ dialog button{margin:.3rem}
 dialog::backdrop{background:#123a3566}
 #downloads a,#downloads button,#export{display:block;margin:.5rem 0;text-align:center}
 #downloads audio{width:100%}
+@font-face{font-family:LessonML;src:url(malayalam.ttf)}
+@font-face{font-family:LessonHI;src:url(devanagari.ttf)}
+#downloads video{width:100%;background:#102d32}

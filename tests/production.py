@@ -96,6 +96,16 @@ with sync_playwright() as pw:
         assert meta['lang']=='ml' and len(meta['tracks'])==1
         assert z.read('ml-001.wav').startswith(b'RIFF')
         assert b'fixture' not in z.read('chapters.json')
+    render=p.get_by_text("Render lesson video",exact=True)
+    render.click()
+    p.click("#stop")
+    expect(render).to_be_enabled()
+    render.click()
+    expect(p.locator("#downloads video")).to_be_visible(timeout=120000)
+    with p.expect_download() as movie:
+        p.get_by_text("Download video",exact=False).first.click()
+    if os.getenv("EXPORT_TEST_VIDEO"):
+        movie.value.save_as(os.environ["EXPORT_TEST_VIDEO"])
     if os.getenv('EXPORT_TEST_ZIP'):
         package.value.save_as(os.environ['EXPORT_TEST_ZIP'])
     p.select_option('#english','male')
