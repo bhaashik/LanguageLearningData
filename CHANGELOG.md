@@ -1,6 +1,6 @@
 # Changelog
 
-## Phase 7J · Resume course video batches · Unreleased
+## Phase 7J · Resume course video batches
 
 - Resume a stopped export from its original folder. Verify the course, narration and finished videos before continuing. Carry forward timing warnings and keep verified videos intact. Older folders without checkpoints remain untouched.
 
