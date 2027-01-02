@@ -52,6 +52,20 @@ function wave(parts,samples,chapters){
  return bytes
 }
 
+// Use the same frame offsets as the player, including explicit recall pauses.
+export function captions(cues,samples){
+ const time=frame=>{
+  const ms=Math.round(frame*1000/rate)
+  return [Math.floor(ms/3600000),Math.floor(ms/60000)%60,Math.floor(ms/1000)%60]
+   .map(pad).join(':')+'.'+String(ms%1000).padStart(3,'0')
+ }
+ return 'WEBVTT\n\n'+cues.map((cue,i)=>{
+  const end=cues[i+1]?.start??samples
+  const text=cue.text.replace(/\s+/g,' ').trim().replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+  return time(cue.start)+' --> '+time(end)+'\n'+text+'\n\n'
+ }).join('')
+}
+
 export async function renderCourse(base,rows,source,{signal,decode=decoder(),report=()=>{}}={}){
  if(!rows.length||rows.some(r=>!r.seconds&&!['approved','reviewed'].includes(source(r)?.status)))
   throw Error('Fill every gap and review all drafts before exporting audio.')
@@ -60,6 +74,8 @@ export async function renderCourse(base,rows,source,{signal,decode=decoder(),rep
   if(!lessons.has(row.lessonId))lessons.set(row.lessonId,[])
   lessons.get(row.lessonId).push(row)
  }
+ const guides=new Map((base.entries||[]).map(({itemId,roman,ipa,devanagari,pronunciation})=>
+  [itemId,{roman,ipa,devanagari,pronunciation}]))
  const tracks=[],files=[],playlist=['#EXTM3U']
  let size=0,number=0
  for(const [lessonId,lines] of lessons){
@@ -74,7 +90,7 @@ export async function renderCourse(base,rows,source,{signal,decode=decoder(),rep
    signal?.throwIfAborted()
    if(chapters.at(-1)?.itemId!==row.itemId){
     const target=lines.find(r=>r.itemId===row.itemId&&r.kind==='Listen')
-    chapters.push({itemId:row.itemId,title:clean(target?.text||row.text),start:samples})
+    chapters.push({itemId:row.itemId,title:clean(target?.text||row.text),start:samples,...guides.get(row.itemId)})
    }
    let pcm
    if(row.seconds)pcm=new Uint8Array(rate*2*row.seconds)
@@ -92,7 +108,7 @@ export async function renderCourse(base,rows,source,{signal,decode=decoder(),rep
   }
   const data=wave(parts,samples,chapters)
   size+=data.length
-  files.push({name,data})
+  files.push({name,data},{name:stem+'.vtt',data:encode(captions(cues,samples))})
   const sheet=['TITLE "'+title+'"','FILE "'+name+'" WAVE']
   chapters.forEach((ch,i)=>sheet.push('  TRACK '+pad(i+1)+' AUDIO','    TITLE "'+ch.title+'"','    INDEX 01 '+stamp(ch.start)))
   files.push({name:stem+'.cue',data:encode(sheet.join('\r\n')+'\r\n')})

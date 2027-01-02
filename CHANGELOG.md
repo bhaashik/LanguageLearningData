@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 7G · Synchronized lesson text · Unreleased
+
+- Include one WebVTT caption file per lesson and optional romanization, IPA, pronunciation and Devanagari fields in the chapter index. Keep audio timing and existing chapter references intact.
+
 ## Phase 7F · Listening variations · Unreleased
 
 - Choose seven presets or adjust translation direction, plays, pauses and alternating voices in Course production. Preview, generation and WAV exports follow the selected sequence. Reuse existing audio and narration edits when switching styles.

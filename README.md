@@ -203,3 +203,7 @@ Run `python3 tests/production.py` after building. Set `EXPORT_TEST_ZIP` to a tem
 **Course production → Learning style** provides Listen and repeat, Recall the target, Recall the meaning, Two-way review, Dictation, Immersion and Quick revision. The sequence summary follows your settings. Target plays count the original plus repetitions. Choose 1, 2, 3 or 5. Place a 2, 4, 6 or 10 second pause before the answer or after the pair, or switch it off. Target only omits all English speech, including comparisons. Two-way review alternates the translation direction in course item order.
 
 With alternating voices the first and third plays use the selected target voice, the second and fourth use the other voice. The English voice remains independent. Each distinct voice needs a matching approved or reviewed take for WAV export. Changing a style leaves existing recordings and edits in local storage. A rendered WAV has fixed timing and voices. Select another style and render again for a different edition.
+
+### Captions and visual guides
+
+The audio ZIP includes one UTF-8 WebVTT file per WAV, with the same base name. Choose it as a subtitle track in a compatible player. Caption times use the actual decoded sample offsets, rounded to milliseconds. Pauses include their recall prompt. The text follows the edited production script, so verify that recorded speech matches the script before distribution. The chapter index also carries available pronunciation fields for offline presentation. No extra speech requests are made.

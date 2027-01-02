@@ -299,7 +299,7 @@ $('prepare').onclick=run(async()=>{
    })
   }
  }
- $('downloads').append(node('p','Extract the ZIP and open course.m3u8 in a player such as VLC. Use a lesson’s CUE file for chapters.'))
+ $('downloads').append(node('p','Extract the ZIP and open course.m3u8 in a player such as VLC. Use the CUE file for chapters and the VTT file for captions.'))
  status('Audio ready. Download before changing the selection.')
 })
 $('export').onclick=()=>{

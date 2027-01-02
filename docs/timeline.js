@@ -184,6 +184,7 @@ export function productionIndex(course,lang,fingerprint){
   const lessons=course.lessons.map(l=>({...l,items:l.items.map(id=>byId.get(id))}));
   const entries=timeline(lessons,lang).map(({id,lesson,item,cues,offset})=>({
     id,lessonId:lesson.id,title:lesson.title,itemId:item.id,roman:item.roman,
+    ipa:item.ipa,devanagari:item.devanagari,pronunciation:item.pronunciation,
     comparisons:offset?undefined:Object.fromEntries(
       Object.keys({...backgrounds.languages,...backgrounds.scripts}).flatMap(key=>{
         const [line]=comparisons(lang,item.section,[key],lesson.id);
