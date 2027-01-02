@@ -1,5 +1,5 @@
 """Serve docs on loopback. Speech is intercepted before any provider request."""
-import json,shutil
+import json,shutil,os
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from threading import Thread
 from functools import partial
@@ -32,6 +32,17 @@ with sync_playwright() as pw:
     p.click('#preview')
     p.click('#stop')
     expect(p.locator('#stop')).to_be_disabled()
+    # Manual narration works without a provider and must start unreviewed.
+    import io,wave
+    wav=io.BytesIO()
+    with wave.open(wav,'wb') as w:
+        w.setparams((2,2,48000,0,'NONE','none'))
+        w.writeframes(bytes(4800*4))
+    with p.expect_file_chooser() as chooser:
+        p.get_by_text('Add WAV',exact=True).nth(1).click()
+    chooser.value.set_files({'name':'private-test.wav','mimeType':'audio/wav','buffer':wav.getvalue()})
+    expect(p.locator('article').nth(1)).to_contain_text('draft')
+    expect(p.locator('#prepare')).to_be_disabled()
     p.click('#generate')
     expect(p.locator('#status')).to_contain_text('Save Firebase')
     p.evaluate("""async()=>{
@@ -57,7 +68,26 @@ with sync_playwright() as pw:
     expect(p.locator('article').first).to_contain_text('Undo review')
     p.reload()
     expect(p.locator('article').first).to_contain_text('Undo review')
+    expect(p.locator('#prepare')).to_be_disabled()
+    review=p.get_by_text('Mark reviewed',exact=True)
+    while review.count():
+        before=review.count()
+        review.first.click()
+        p.wait_for_function("n=>[...document.querySelectorAll('button')].filter(b=>b.textContent==='Mark reviewed').length<n",arg=before)
+    p.click('#prepare')
+    expect(p.locator('#downloads audio')).to_be_visible()
+    with p.expect_download() as package:
+        p.locator('#downloads a').first.click()
+    import zipfile
+    with zipfile.ZipFile(package.value.path()) as z:
+        meta=json.loads(z.read('chapters.json'))
+        assert meta['lang']=='ml' and len(meta['tracks'])==1
+        assert z.read('ml-001.wav').startswith(b'RIFF')
+        assert b'fixture' not in z.read('chapters.json')
+    if os.getenv('EXPORT_TEST_ZIP'):
+        package.value.save_as(os.environ['EXPORT_TEST_ZIP'])
     p.select_option('#english','male')
+    expect(p.locator('#downloads a')).to_have_count(0)
     expect(p.locator('article').first).to_contain_text('missing')
     p.select_option('#english','female')
     with p.expect_download() as download:

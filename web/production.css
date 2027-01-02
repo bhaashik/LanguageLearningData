@@ -32,3 +32,5 @@ dialog{border:0;border-radius:1rem;width:min(92vw,35rem);padding:1.3rem;color:in
 dialog textarea{min-height:9rem}
 dialog button{margin:.3rem}
 dialog::backdrop{background:#123a3566}
+#downloads a,#downloads button,#export{display:block;margin:.5rem 0;text-align:center}
+#downloads audio{width:100%}

@@ -1,3 +1,4 @@
+import './tests/course-audio.mjs'
 import './tests/production.mjs'
 import './tests/import.mjs'
 import './tests/vocabulary.mjs'

@@ -184,3 +184,16 @@ Open **Course production** in Studio or load `production.html` on the same origi
 6. **Download production script** saves the ordered `bhaasa-production-v1` JSON, including text, voice settings, pauses, recording references and status. It contains no audio bytes or credentials. Keep private scripts local. This is a production handoff, not a backup, a learner installation package or a rendered audio file.
 
 Run `node build.mjs`, `node test.mjs` and `python3 tests/production.py` with Chromium and Playwright. The browser test uses simulated speech and a temporary local server.
+
+### Export audio for listening
+
+In **Course production**, use **Add WAV** for any missing line if you have a local recording. This saves a separate draft under the selected voice slot. Preview and review the draft before export. Only include recordings you have permission to distribute. The exported files contain the audible speech and the script text, including edits.
+
+Select one lesson or the entire course and choose **Prepare audio export**. Every spoken cue in scope must have a reviewed draft or matching approved clip. The preview's silent placeholders cannot be exported. Rendering happens on this device. Stop cancels the operation without discarding takes. The renderer mixes channels to mono, converts to 24 kHz 16-bit PCM and includes the configured recall pauses. It copies no input file headers.
+
+- For a lesson, play the rendered WAV, download it or use **Share / open with…** on devices that support sharing WAV files.
+- For a course, download the ZIP. In Bhaasa, use **Listen & Watch → Open recorded course ZIP**. For another player, extract all files together and open **course.m3u8**. The relative file names must stay unchanged.
+- Each WAV includes RIFF cue points and labels. A companion CUE sheet provides item navigation in compatible players. The **chapters.json** index records chapter and cue offsets in sample frames relative to each lesson. The format is **bhaasa-listening-v1**. The script-only download remains separate.
+- A ZIP is limited to 120 MiB to fit the learner's offline reader. Allow about 2.9 MB per minute of WAV audio and additional working memory. For larger courses or memory-constrained devices, export individual lessons.
+
+Run `python3 tests/production.py` after building. Set `EXPORT_TEST_ZIP` to a temporary file path to keep the synthetic lesson for testing in the learner.

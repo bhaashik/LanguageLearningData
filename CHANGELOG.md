@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 7E · Downloadable course audio · Unreleased
+
+- Add local WAV drafts and render reviewed or approved speech into mono WAV lessons with timed pauses and embedded chapters. Download a lesson, use supported device sharing or export a playlist ZIP with CUE sheets and a timed index.
+
 ## Phase 7D · Course production · Unreleased
 
 - Prepare multilingual lessons or the full course with editable English narration, familiar-language comparisons, voice choices and timed recall. Preview scripts and export cue references and review status as JSON.

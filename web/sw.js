@@ -1,5 +1,5 @@
-const cache='language-learning-data-20'
-const assets=['production.html','production.css','production.js','production-ui.js','timeline.js','vocabulary-ai.js','vocabulary.html','vocabulary.css','vocabulary.js','vocabulary-data.js','collections.js','sounds.html','sounds.js','publish.js','sounds-plan.json','approved-pack.js','./','index.html','style.css','app.js','compatibility.js','generation.js','firebase-client.js','firebase-tasks.js','studio.js','split.js','playlist.js','tasks.js','review.js','waveform.js','media.js','zip.js','data.json','app.webmanifest','192.png','512.png','tracing-guides.json','practice.zip']
+const cache='language-learning-data-21'
+const assets=['course-audio.js','production.html','production.css','production.js','production-ui.js','timeline.js','vocabulary-ai.js','vocabulary.html','vocabulary.css','vocabulary.js','vocabulary-data.js','collections.js','sounds.html','sounds.js','publish.js','sounds-plan.json','approved-pack.js','./','index.html','style.css','app.js','compatibility.js','generation.js','firebase-client.js','firebase-tasks.js','studio.js','split.js','playlist.js','tasks.js','review.js','waveform.js','media.js','zip.js','data.json','app.webmanifest','192.png','512.png','tracing-guides.json','practice.zip']
 self.oninstall=e=>e.waitUntil((async()=>{
  const storage=await caches.open(cache)
  await storage.addAll(assets)

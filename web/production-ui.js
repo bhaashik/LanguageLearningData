@@ -1,3 +1,4 @@
+import {renderCourse} from './course-audio.js'
 import {identity} from './compatibility.js'
 import {backgrounds} from './timeline.js'
 import {assemble,plan,missing,clipKey,script,voices} from './production.js'
@@ -96,6 +97,7 @@ function selected(){
  return $('scope').value==='all'?rows:rows.filter(r=>r.lessonId===$('lesson').value)
 }
 function render(){
+ clearDownloads()
  rows=assemble(base,prefs)
  const batch=selected(),speech=batch.filter(r=>!r.seconds)
  const ready=speech.filter(r=>['approved','reviewed'].includes(source(r)?.status)).length
@@ -105,6 +107,8 @@ function render(){
  $('progress').value=ready
  $('coverage').textContent=ready+' of '+speech.length+' spoken cues reviewed or approved · '+count+' unique lines missing'
  $('generate').disabled=!count||!db
+ $('prepare').disabled=ready!==speech.length
+ $('requirement').textContent=ready===speech.length?'Includes reviewed and approved audio. Keep private material local.':'Complete all spoken cues and review every draft to enable audio export.'
  $('imports').textContent=approved.size+' approved clips loaded across courses'
  $('rows').replaceChildren()
  const visible=batch.filter(r=>!$('gaps').checked||(!r.seconds&&!source(r)))
@@ -122,6 +126,20 @@ function render(){
   if(!row.seconds){
    button(tools,'Preview line',()=>preview([row]))
    if(row.language==='en')button(tools,'Edit',()=>edit(row))
+   if(!take&&db)button(tools,'Add WAV',()=>{
+    const input=document.createElement('input')
+    input.type='file'
+    input.accept='.wav,audio/wav'
+    input.onchange=run(async()=>{
+     const file=input.files[0]
+     if(!file)return
+     await busy(async signal=>{
+      const blob=await checkWav(file)
+      if(!signal.aborted&&!source(row))await saveTake(row,{blob,status:'draft'})
+     })
+    })
+    input.click()
+   })
    if(row.slot){
     const a=node('a','Record or generate ↗')
     a.href='./#'+row.collection+'?slot='+encodeURIComponent(row.slot)
@@ -135,7 +153,7 @@ function render(){
      render()
     })
     button(tools,'Discard take',async()=>{
-     if(confirm('Remove this generated take from all matching cues?')){
+     if(confirm('Remove this local take from all matching cues?')){
       await saveTake(row,null)
       render()
      }
@@ -237,6 +255,46 @@ $('pack').onchange=run(async()=>{
   for(const c of clips)approved.set(clipKey(c),{blob:c.blob,status:'approved'})
   status('Loaded '+clips.length+' approved clips.')
  })
+})
+const urls=[]
+function clearDownloads(){
+ $('downloads').querySelector('audio')?.pause()
+ $('downloads').replaceChildren()
+ urls.splice(0).forEach(url=>URL.revokeObjectURL(url))
+}
+function downloadFile(file,label){
+ const link=node('a',label)
+ link.download=file.name
+ link.href=URL.createObjectURL(file)
+ urls.push(link.href)
+ $('downloads').append(link)
+ return link.href
+}
+$('prepare').onclick=run(async()=>{
+ let output
+ await busy(async signal=>{
+  output=await renderCourse(base,selected(),source,{signal,report:(i,n,title)=>{
+   $('now').textContent='Rendering '+i+' / '+n+' · '+title
+  }})
+ })
+ if(!output)return
+ const {index,zip,wav}=output
+ const stem=base.lang+'-'+(wav?index.tracks[0].lessonId:'course')
+ downloadFile(new File([zip],stem+'.zip',{type:zip.type}),'Download ZIP · '+(zip.size/1048576).toFixed(1)+' MB')
+ if(wav){
+  const file=new File([wav],stem+'.wav',{type:wav.type})
+  const audio=document.createElement('audio')
+  audio.controls=true
+  audio.src=downloadFile(file,'Download WAV')
+  $('downloads').append(audio)
+  if(navigator.share&&navigator.canShare?.({files:[file]})){
+   button($('downloads'),'Share / open with…',async()=>{
+    try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')throw e}
+   })
+  }
+ }
+ $('downloads').append(node('p','Extract the ZIP and open course.m3u8 in a player such as VLC. Use a lesson’s CUE file for chapters.'))
+ status('Audio ready. Download before changing the selection.')
 })
 $('export').onclick=()=>{
  const blob=new Blob([JSON.stringify(script(base,selected(),source),null,2)],{type:'application/json'})
