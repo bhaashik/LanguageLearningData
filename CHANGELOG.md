@@ -1,27 +1,27 @@
 # Changelog
 
-## Phase 7H · Lesson video export · Unreleased
+## Phase 7H · Lesson video export
 
 - Render a reviewed lesson locally as a 720p video with synchronized captions, pronunciation guides and recall prompts. Preview, cancel, retry and download in Course production. Audio ZIPs and learner data remain unchanged.
 
-## Phase 7G · Synchronized lesson text · Unreleased
+## Phase 7G · Synchronized lesson text
 
 - Include one WebVTT caption file per lesson and optional romanization, IPA, pronunciation and Devanagari fields in the chapter index. Keep audio timing and existing chapter references intact.
 
-## Phase 7F · Listening variations · Unreleased
+## Phase 7F · Listening variations
 
 - Choose seven presets or adjust translation direction, plays, pauses and alternating voices in Course production. Preview, generation and WAV exports follow the selected sequence. Reuse existing audio and narration edits when switching styles.
 
-## Phase 7E · Downloadable course audio · Unreleased
+## Phase 7E · Downloadable course audio
 
 - Add local WAV drafts and render reviewed or approved speech into mono WAV lessons with timed pauses and embedded chapters. Download a lesson, use supported device sharing or export a playlist ZIP with CUE sheets and a timed index.
 
-## Phase 7D · Course production · Unreleased
+## Phase 7D · Course production
 
 - Prepare multilingual lessons or the full course with editable English narration, familiar-language comparisons, voice choices and timed recall. Preview scripts and export cue references and review status as JSON.
 - Match approved ZIPs, open recording slots directly and generate missing lines with Firebase AI Logic. Store drafts separately and reuse completed takes when resuming.
 
-## Phases 7A–7C · Continuous course pilot · Unreleased
+## Phases 7A–7C · Continuous course pilot
 
 - Export a lesson timeline ZIP for the selected language from Files & backups. Include stable cue references and optional comparisons, excluding personal data and audio.
 
