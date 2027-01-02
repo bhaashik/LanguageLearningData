@@ -14,8 +14,15 @@ with sync_playwright() as pw:
     t.goto(url)
     t.evaluate("localStorage.setItem('bhaasa.progress.v2','sentinel')")
     t.evaluate('navigator.serviceWorker.ready.then(()=>true)')
+    with t.expect_popup() as production:
+        t.click('#production')
+    studio=production.value
+    expect(studio.locator('#rows article').first).to_be_visible(timeout=30000)
+    expect(studio.locator('#prepare')).to_be_disabled()
+    assert studio.evaluate("async()=>typeof (await import('./video.js')).renderVideo==='function'")
+    studio.close()
     with t.expect_popup() as popup:
-        t.click('.vocab-link')
+        t.get_by_role('link',name='Vocabulary review').first.click()
     p=popup.value
     p.on('pageerror',lambda e:errors.append(str(e)))
     p.set_default_timeout(12000)
