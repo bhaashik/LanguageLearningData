@@ -64,7 +64,8 @@ export async function renderCourse(base,rows,source,{signal,decode=decoder(),rep
  let size=0,number=0
  for(const [lessonId,lines] of lessons){
   const parts=[],chapters=[],cues=[],cache=new Map()
-  const title=clean(lines[0].text)
+  const title=clean(lines[0].kind==='Lesson'?lines[0].text:
+   base.entries?.find(e=>e.lessonId===lessonId)?.title||lessonId)
   const stem=base.lang+'-'+String(++number).padStart(3,'0')
   const name=stem+'.wav'
   let samples=0

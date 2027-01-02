@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 7F · Listening variations · Unreleased
+
+- Choose seven presets or adjust translation direction, plays, pauses and alternating voices in Course production. Preview, generation and WAV exports follow the selected sequence. Reuse existing audio and narration edits when switching styles.
+
 ## Phase 7E · Downloadable course audio · Unreleased
 
 - Add local WAV drafts and render reviewed or approved speech into mono WAV lessons with timed pauses and embedded chapters. Download a lesson, use supported device sharing or export a playlist ZIP with CUE sheets and a timed index.

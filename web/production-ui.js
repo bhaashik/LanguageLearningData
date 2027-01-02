@@ -1,6 +1,6 @@
 import {renderCourse} from './course-audio.js'
 import {identity} from './compatibility.js'
-import {backgrounds} from './timeline.js'
+import {backgrounds,practiceControls,practiceSettings} from './timeline.js'
 import {assemble,plan,missing,clipKey,script,voices} from './production.js'
 import {slots} from './collections.js'
 import {readApproved} from './approved-pack.js'
@@ -13,7 +13,8 @@ const status=text=>$('status').textContent=text
 const run=fn=>async()=>{try{await fn()}catch(e){status(e.message)}}
 const approved=new Map(),takes=new Map()
 const source=row=>approved.get(row.track)||takes.get(row.key)
-const fields=['target','english','pause']
+const fields=['target','english']
+let showPractice
 let data,db,base,prefs,rows,settingsKey,controller
 
 function openStore(){
@@ -53,6 +54,8 @@ function load(){
  $('lesson').replaceChildren(...data.courses[lang].lessons.map(l=>new Option(l.title,l.id)))
  if([...$('lesson').options].some(o=>o.value===prefs.lesson))$('lesson').value=prefs.lesson
  $('collection').replaceChildren(...Object.keys(data.plans).filter(k=>k.startsWith(lang+'-')&&!/-(numbers|phonetics)$/.test(k)).map(k=>new Option(k,k)))
+ Object.assign(prefs,practiceSettings(prefs))
+ showPractice(prefs)
  for(const id of fields)$(id).value=prefs[id]
  for(const box of $('known').querySelectorAll('input'))box.checked=prefs.known.includes(box.value)
  $('gaps').checked=false
@@ -62,7 +65,7 @@ function load(){
 function update(){
  prefs.lesson=$('lesson').value
  for(const id of fields)prefs[id]=$(id).value
- prefs.pause=Number(prefs.pause)
+
  prefs.known=[...$('known').querySelectorAll('input:checked')].map(b=>b.value)
  save()
  render()
@@ -112,9 +115,11 @@ function render(){
  $('imports').textContent=approved.size+' approved clips loaded across courses'
  $('rows').replaceChildren()
  const visible=batch.filter(r=>!$('gaps').checked||(!r.seconds&&!source(r)))
+ let lastLesson
  for(const row of visible){
   const article=node('article','')
-  if($('scope').value==='all'&&row.kind==='Lesson')article.append(node('h2',data.courses[base.lang].lessons.find(l=>l.id===row.lessonId).title))
+  if($('scope').value==='all'&&row.lessonId!==lastLesson)article.append(node('h2',data.courses[base.lang].lessons.find(l=>l.id===row.lessonId).title))
+  lastLesson=row.lessonId
   article.id='cue-'+row.id
   const take=source(row)
   article.append(node('small',row.kind+' · '+(row.seconds?row.seconds+' seconds':row.voice+' · '+(take?.status||'missing'))))
@@ -184,6 +189,7 @@ async function busy(fn){
   if(signal.aborted)status('Stopped. Completed takes are saved.')
   controller=null
   lock(false)
+  showPractice(prefs)
   $('now').textContent=''
   render()
  }
@@ -335,6 +341,7 @@ async function init(){
    $('known').append(label)
   }
  }
+ showPractice=practiceControls($('practiceOptions'),{},values=>{Object.assign(prefs,values);update()})
  for(const id of [...fields,'lesson','known'])$(id).onchange=update
  $('scope').onchange=$('gaps').onchange=render
  $('lang').onchange=load

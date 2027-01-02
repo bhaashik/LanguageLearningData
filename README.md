@@ -197,3 +197,9 @@ Select one lesson or the entire course and choose **Prepare audio export**. Ever
 - A ZIP is limited to 120 MiB to fit the learner's offline reader. Allow about 2.9 MB per minute of WAV audio and additional working memory. For larger courses or memory-constrained devices, export individual lessons.
 
 Run `python3 tests/production.py` after building. Set `EXPORT_TEST_ZIP` to a temporary file path to keep the synthetic lesson for testing in the learner.
+
+### Listening variations
+
+**Course production → Learning style** provides Listen and repeat, Recall the target, Recall the meaning, Two-way review, Dictation, Immersion and Quick revision. The sequence summary follows your settings. Target plays count the original plus repetitions. Choose 1, 2, 3 or 5. Place a 2, 4, 6 or 10 second pause before the answer or after the pair, or switch it off. Target only omits all English speech, including comparisons. Two-way review alternates the translation direction in course item order.
+
+With alternating voices the first and third plays use the selected target voice, the second and fourth use the other voice. The English voice remains independent. Each distinct voice needs a matching approved or reviewed take for WAV export. Changing a style leaves existing recordings and edits in local storage. A rendered WAV has fixed timing and voices. Select another style and render again for a different edition.

@@ -72,7 +72,97 @@ export function comparisons(lang,section,known=[],lessonId){
   if(Object.hasOwn(prompts,lessonId))table.en=prompts[lessonId];
   return Object.entries(table).filter(([key])=>known.includes(key)).map(([,text])=>text);
 }
-export function timeline(lessons,lang,known=[]){
+// Both apps start with the same canonical cues. Only the presentation order
+// changes. Keep the first Repeat and Recall IDs compatible with saved scripts.
+const orders={target:'Target first',english:'English first',alternating:'Alternate by item',hidden:'Target only'}
+const timing={after:'After the pair',before:'Before the answer'}
+const presets={
+ standard:['Listen and repeat','target',2,4,'after'],
+ recall:['Recall the target','english',1,6,'before'],
+ meaning:['Recall the meaning','target',1,4,'before'],
+ mixed:['Two-way review','alternating',1,4,'before'],
+ dictation:['Dictation','target',2,10,'before'],
+ immersion:['Immersion','hidden',1,0,'after'],
+ quick:['Quick revision','target',1,0,'after']
+}
+function preset(name){
+  const [,order,plays,pause,when]=presets[name]
+  return {order,plays,pause,when}
+}
+export function practiceSettings(value={}){
+  return {
+    order:Object.hasOwn(orders,value.order)?value.order:'target',
+    plays:[1,2,3,5].includes(value.plays)?value.plays:2,
+    pause:[0,2,4,6,10].includes(value.pause)?value.pause:4,
+    when:Object.hasOwn(timing,value.when)?value.when:'after',
+    swap:value.swap===true
+  }
+}
+export function sequence(cues,options,ordinal){
+  const {order,plays,pause,when,swap}=practiceSettings(options)
+  const listen=cues.find(c=>c.kind==='Listen')
+  const meaning=cues.find(c=>c.kind==='Meaning')
+  const english=order==='english'||(order==='alternating'&&ordinal%2===1)
+  const hidden=order==='hidden'
+  const out=hidden?[]:cues.filter(c=>c.kind==='Lesson'||c.kind==='Compare')
+  const gap=text=>{if(pause)out.push({kind:'Recall',text,seconds:pause})}
+  out.push(english?meaning:listen)
+  if(!hidden){
+    if(when==='before')gap(english?'Say it in the target language':'Recall the meaning')
+    out.push(english?listen:meaning)
+  }
+  if(hidden||when==='after')gap('Say it aloud')
+  for(let i=1;i<plays;i++){
+    const repeat={...listen,kind:'Repeat'}
+    if(i>1)repeat.variant=String(i)
+    if(swap&&i%2===1)repeat.alternate=true
+    out.push(repeat)
+  }
+  return out
+}
+
+export function practiceControls(root,initial,change){
+  function select(id,label,choices){
+    const field=document.createElement('label')
+    field.textContent=label+' '
+    const input=document.createElement('select')
+    input.id=id
+    for(const [key,name] of Object.entries(choices))input.add(new Option(name,key))
+    field.append(input)
+    root.append(field)
+    return input
+  }
+  const style=select('preset','Learning style',{...Object.fromEntries(Object.entries(presets).map(([k,v])=>[k,v[0]])),custom:'Custom'})
+  const order=select('order','Translation order',orders)
+  const plays=select('plays','Target plays per item',{1:1,2:2,3:3,5:5})
+  const pause=select('pause','Recall pause',{0:'Off',2:'2 s',4:'4 s',6:'6 s',10:'10 s'})
+  const when=select('when','Pause placement',timing)
+  const swap=select('swap','Target voice on repeats',{same:'Same voice',alternate:'Alternate voices'})
+  const summary=document.createElement('p')
+  root.append(summary)
+  function show(options){
+    const values=practiceSettings(options)
+    for(const input of [order,plays,pause,when])input.value=values[input.id]
+    swap.value=values.swap?'alternate':'same'
+    style.value=Object.keys(presets).find(k=>Object.entries(preset(k)).every(([key,v])=>values[key]===v))||'custom'
+    when.disabled=!values.pause||values.order==='hidden'
+    swap.disabled=values.plays===1
+    const describe=i=>sequence([{kind:'Listen'},{kind:'Meaning'}],values,i).map(c=>
+      c.seconds?c.seconds+' s':c.kind==='Meaning'?'English':'Target').join(' → ')
+    summary.textContent=describe(0)+(values.order==='alternating'?' / '+describe(1):'')
+  }
+  root.onchange=e=>{
+    const settings=practiceSettings({order:order.value,plays:+plays.value,pause:+pause.value,when:when.value,swap:swap.value==='alternate'})
+    if(e.target===style&&style.value!=='custom')Object.assign(settings,preset(style.value))
+    show(settings)
+    change(settings)
+  }
+  show(initial)
+  return show
+}
+
+export function timeline(lessons,lang,known=[],options={}){
+  let ordinal=0;
   return lessons.flatMap((lesson,unit)=>lesson.items.map((item,offset)=>{
     const id=JSON.stringify([lesson.id,item.id]);
     const cues=[];
@@ -85,7 +175,7 @@ export function timeline(lessons,lang,known=[]){
     say('Meaning',item.meaning,'en','translation-'+lang+'-'+item.id);
     cues.push({kind:'Recall',text:'Say it aloud',seconds:4});
     say('Repeat',item.ml,lang,item.id);
-    return {id,unit,offset,lesson,item,cues};
+    return {id,unit,offset,lesson,item,cues:sequence(cues,options,ordinal++)};
   }));
 }
 
