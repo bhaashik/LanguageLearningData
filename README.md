@@ -215,3 +215,11 @@ In **Course production**, choose **Selected lesson**, review every spoken line a
 Videos contain the reviewed audio mix, 1280 × 720 slides, visible cue text, available pronunciation guides and recall pauses. A translation appears alongside its prompt once both have been heard. Companion VTT files remain in the audio ZIP. Studio uses WebM with VP8 and Opus when supported and otherwise tries MP4. Browser support and seeking vary. A busy device can stretch real-time capture. Check timing before sharing, especially if Studio reports a discrepancy. No screen or microphone capture, uploads or extra AI calls are required. Treat each exported video as a copy of the included recordings.
 
 Run `node tests/video.mjs` and `python3 tests/production.py` after building. Set `EXPORT_TEST_VIDEO` to keep the test video.
+
+### Full-course video export
+
+Select **Entire course** in Course production. Once every spoken line is reviewed or approved, choose **Render course videos to folder** in desktop Chrome or Edge on HTTPS or localhost. Select a trusted local destination. Studio creates a unique subfolder containing numbered videos and a UTF-8 `course.m3u8` playlist for compatible players. The files include any private narration used in those lessons. Avoid shared or cloud-synced folders for private material.
+
+Keep the tab visible and allow the full listening time. Studio renders one lesson at a time, independent of the combined audio ZIP limit. The individual lesson limit still applies. Stop retains finished files and their playlist. A new run starts from lesson one in another folder. Browsers without folder access can still offer individual lesson downloads.
+
+Run `python3 tests/video-batch.py` after building to test two short lessons and interruption in Chromium's temporary storage.

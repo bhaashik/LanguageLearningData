@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 7I · Course video batches · Unreleased
+
+- Render reviewed lessons sequentially into a new local folder with an ordered playlist. Keep finished videos when interrupted and flag timing differences at completion.
+
 ## Phase 7H · Lesson video export
 
 - Render a reviewed lesson locally as a 720p video with synchronized captions, pronunciation guides and recall prompts. Preview, cancel, retry and download in Course production. Audio ZIPs and learner data remain unchanged.

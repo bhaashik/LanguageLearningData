@@ -97,7 +97,7 @@ export async function renderVideo(wav,track,signal,report){
     }
     frame=requestAnimationFrame(tick)
    }
-   recorder.start(1000)
+   recorder.start(250)
    source.start(start)
    tick()
    visibility()

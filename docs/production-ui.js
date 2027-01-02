@@ -1,3 +1,4 @@
+import {batchVideos} from './video-batch.js'
 import {renderVideo,videoType} from './video.js'
 import {renderCourse} from './course-audio.js'
 import {identity} from './compatibility.js'
@@ -112,6 +113,12 @@ function render(keepDownloads=false){
  $('coverage').textContent=ready+' of '+speech.length+' spoken cues reviewed or approved · '+count+' unique lines missing'
  $('generate').disabled=!count||!db
  $('prepare').disabled=ready!==speech.length
+ $('batch-panel').hidden=$('scope').value!=='all'
+ const supported=videoType()&&window.showDirectoryPicker
+ $('batch').disabled=!supported||ready!==speech.length
+ $('batch-note').textContent=supported?
+  'Save one video per lesson and a playlist in a new subfolder. Keep this tab visible throughout playback. Stop keeps completed videos.':
+  'Folder export requires a desktop browser with folder access and video recording, such as Chrome or Edge.'
  $('requirement').textContent=ready===speech.length?'Includes reviewed and approved audio. Keep private material local.':'Complete all spoken cues and review every draft to enable audio export.'
  $('imports').textContent=approved.size+' approved clips loaded across courses'
  $('rows').replaceChildren()
@@ -278,6 +285,29 @@ function downloadFile(file,label){
  $('downloads').append(link)
  return link.href
 }
+$('batch').onclick=run(async()=>{
+ let folder,result
+ const name='Bhaasa-'+base.lang+'-'+crypto.randomUUID()
+ try{
+  await busy(async signal=>{
+   const parent=await window.showDirectoryPicker({mode:'readwrite'})
+   signal.throwIfAborted()
+   folder=await parent.getDirectoryHandle(name,{create:true})
+   result=await batchVideos(base,selected(),source,folder,signal,(i,count,title,percent)=>{
+    const label='Lesson '+i+' / '+count+' · '+title+' · '+percent+'%'
+    $('now').textContent=label
+    $('batch-note').textContent=label
+   })
+  })
+ }catch(error){
+  if(error.name==='AbortError'&&!folder)return
+  throw Error(error.message+(folder?' Check completed files in '+name+'.':''))
+ }
+ if(!folder)return
+ const summary=result?'Saved '+result.done+' videos and playlist in ':'Stopped. Find completed files in '
+ const warning=result?.warnings.length?' Check timing in '+result.warnings.join(', ')+'.':''
+ status(summary+name+'.'+warning)
+})
 $('prepare').onclick=run(async()=>{
  let output
  await busy(async signal=>{
